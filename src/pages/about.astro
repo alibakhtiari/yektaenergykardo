@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CertificatesGallery from '../components/CertificatesGallery.astro';
+import { company, missionVision, orgUnits } from '../data/company';
+---
+
+<BaseLayout
+  title="معرفی شرکت"
+  description="معرفی شرکت یکتا انرژی سبز کاردو، اساسنامه، ساختار سازمانی، گواهینامه‌ها، ماموریت و چشم‌انداز"
+  currentPath="/about"
+>
+  <section class="border-b border-border bg-surface py-12 md:py-16">
+    <div class="site-container">
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <h1 class="text-3xl font-bold text-ink sm:text-4xl">معرفی {company.nameFa}</h1>
+          <p class="mt-4 text-base leading-8 text-ink-muted">
+            {company.aboutSummary}
+          </p>
+          <p class="mt-4 text-base leading-8 text-ink-muted">
+            این شرکت به‌عنوان واحد فناور مستقر در پارک علم و فناوری کردستان و دارنده جواز تاسیس تولید، طراحی و مونتاژ توربین بادی با ظرفیت سالیانه ۱۰۰ دستگاه از وزارت صنعت، معدن و تجارت فعالیت می‌کند.
+          </p>
+        </div>
+
+        <aside class="rounded-[var(--radius-outer)] border border-border bg-canvas p-6 lg:col-span-5">
+          <h2 class="text-base font-bold text-ink">شناسنامه حقوقی شرکت</h2>
+          <dl class="mt-4 divide-y divide-border text-sm tabular-nums">
+            <div class="flex items-center justify-between gap-4 py-3">
+              <dt class="text-ink-muted">نام رسمی</dt>
+              <dd class="font-semibold text-ink">{company.nameFa}</dd>
+            </div>
+            <div class="flex items-center justify-between gap-4 py-3">
+              <dt class="text-ink-muted">شماره ثبت</dt>
+              <dd class="font-semibold text-ink">{company.registrationNo}</dd>
+            </div>
+            <div class="flex items-center justify-between gap-4 py-3">
+              <dt class="text-ink-muted">شناسه ملی</dt>
+              <dd class="font-semibold text-ink">{company.nationalId}</dd>
+            </div>
+            <div class="flex items-center justify-between gap-4 py-3">
+              <dt class="text-ink-muted">سال تاسیس</dt>
+              <dd class="font-semibold text-ink">{company.foundedYear} ({company.yearsActive} سال سابقه)</dd>
+            </div>
+            <div class="flex flex-col gap-1 py-3">
+              <dt class="text-ink-muted">نشانی</dt>
+              <dd class="font-medium text-ink">{company.address}</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission & Vision -->
+  <section class="py-14 md:py-18">
+    <div class="site-container">
+      <h2 class="text-2xl font-bold text-ink sm:text-3xl">ماموریت و چشم‌انداز</h2>
+      <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <article class="rounded-[var(--radius-outer)] border border-border bg-surface p-6 sm:p-8">
+          <h3 class="text-lg font-bold text-accent">ماموریت شرکت</h3>
+          <p class="mt-3 text-base leading-8 text-ink-muted">{missionVision.mission}</p>
+        </article>
+        <article class="rounded-[var(--radius-outer)] border border-border bg-surface p-6 sm:p-8">
+          <h3 class="text-lg font-bold text-hydro">چشم‌انداز شرکت</h3>
+          <p class="mt-3 text-base leading-8 text-ink-muted">{missionVision.vision}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Organizational Structure -->
+  <section class="border-y border-border bg-surface py-14 md:py-18">
+    <div class="site-container">
+      <div class="max-w-[60ch]">
+        <h2 class="text-2xl font-bold text-ink sm:text-3xl">ساختار سازمانی</h2>
+        <p class="mt-2 text-base text-ink-muted">
+          ساختار واحدهای تخصصی شرکت بر مبنای اساسنامه مصوب و مجوزهای تولیدی و مهندسی.
+        </p>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {
+          orgUnits.map((unit, idx) => (
+            <div
+              class:list={[
+                'rounded-[var(--radius-card)] border border-border p-5',
+                idx === 0 ? 'bg-accent-tint/50 md:col-span-2 lg:col-span-3' : 'bg-canvas',
+              ]}
+            >
+              <h3 class="text-base font-bold text-ink">{unit.title}</h3>
+              <p class="mt-2 text-sm leading-7 text-ink-muted">{unit.description}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Statute & Certificates -->
+  <section id="certificates" class="py-14 md:py-18">
+    <div class="site-container">
+      <div class="max-w-[62ch]">
+        <h2 class="text-2xl font-bold text-ink sm:text-3xl">اساسنامه، مجوزها و گواهینامه‌ها</h2>
+        <p class="mt-2 text-base text-ink-muted">
+          برای مطالعه دقیق جزئیات هر سند یا مجوز رسمی، روی تصویر آن کلیک کنید تا با وضوح کامل باز شود.
+        </p>
+      </div>
+
+      <div class="mt-8">
+        <CertificatesGallery />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

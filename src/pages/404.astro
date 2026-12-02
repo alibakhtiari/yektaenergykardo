@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="صفحه مورد نظر یافت نشد" currentPath="/404">
+  <section class="py-20 md:py-28">
+    <div class="site-container text-center">
+      <p class="text-5xl font-bold text-accent tabular-nums">۴۰۴</p>
+      <h1 class="mt-4 text-2xl font-bold text-ink sm:text-3xl">صفحه مورد نظر یافت نشد</h1>
+      <p class="mx-auto mt-3 max-w-[46ch] text-base text-ink-muted">
+        نشانی واردشده ممکن است تغییر کرده باشد یا در وب‌سایت وجود نداشته باشد. می‌توانید به صفحه اصلی بازگردید.
+      </p>
+      <div class="mt-8 flex justify-center gap-3">
+        <a
+          href="/"
+          class="btn-interactive inline-flex min-h-[46px] items-center justify-center rounded-[var(--radius-control)] bg-accent px-6 text-sm font-semibold text-white hover:bg-accent-hover"
+        >
+          بازگشت به صفحه اصلی
+        </a>
+        <a
+          href="/contact"
+          class="btn-interactive inline-flex min-h-[46px] items-center justify-center rounded-[var(--radius-control)] border border-border-strong bg-surface px-6 text-sm font-semibold text-ink hover:bg-surface-subtle"
+        >
+          تماس با ما
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

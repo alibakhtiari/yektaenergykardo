@@ -1,0 +1,80 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WindTurbineExplorer from '../components/WindTurbineExplorer.astro';
+import { company, windTurbineAdvantages } from '../data/company';
+import brochureImg from '../assets/images/brochure-turbines.jpg';
+import hydroPeltonImg from '../assets/images/project-hydro-pelton.jpg';
+---
+
+<BaseLayout
+  title="توربین‌های بادی و آبی"
+  description="مشخصات فنی توربین‌های بادی محور عمودی از ۱ تا ۲۰ کیلووات و توربین‌های آبی شرکت یکتا انرژی سبز کاردو"
+  currentPath="/turbines"
+>
+  <section class="border-b border-border bg-surface py-12 md:py-16">
+    <div class="site-container">
+      <div class="max-w-[64ch]">
+        <h1 class="text-3xl font-bold text-ink sm:text-4xl">توربین‌های بادی محور عمودی و توربین‌های آبی</h1>
+        <p class="mt-4 text-base leading-8 text-ink-muted">
+          طراحی، مهندسی و تولید بومی توربین‌های بادی در ظرفیت‌های ۱ تا ۲۰ کیلووات و توربین‌های آبی متناسب با نیازهای صنعتی، کشاورزی و نیروگاهی در {company.nameFa}.
+        </p>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          windTurbineAdvantages.map((adv) => (
+            <div class="rounded-[var(--radius-card)] border border-border bg-canvas p-5">
+              <h2 class="text-base font-bold text-ink">{adv.title}</h2>
+              <p class="mt-2 text-sm leading-7 text-ink-muted">{adv.description}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14 md:py-18">
+    <div class="site-container">
+      <WindTurbineExplorer showFullTable={true} />
+    </div>
+  </section>
+
+  <section class="border-t border-border bg-surface py-14 md:py-18">
+    <div class="site-container grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+      <div class="lg:col-span-6">
+        <h2 class="text-2xl font-bold text-ink">توربین‌های آبی و تجهیزات تولید برق</h2>
+        <p class="mt-3 text-base leading-8 text-ink-muted">
+          علاوه بر توربین‌های بادی محور عمودی، شرکت در زمینه طراحی، ساخت و راه‌اندازی توربین‌های آبی (از جمله پروژه آبی اجراشده به ظرفیت ۳۰ کیلووات) و تجهیزات الکتریکی مرتبط با تولید، انتقال و توزیع برق فعالیت دارد.
+        </p>
+        <div class="mt-6 overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface-subtle">
+          <Image
+            src={hydroPeltonImg}
+            alt="توربین آبی پلتون و ژنراتور صنعتی یکتا انرژی سبز کاردو"
+            width={712}
+            height={949}
+            class="max-h-[440px] w-full object-cover"
+            loading="lazy"
+          />
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <h2 class="text-2xl font-bold text-ink">کاتالوگ فنی توربین‌های بادی</h2>
+        <p class="mt-3 text-base leading-8 text-ink-muted">
+          تصویر کاتالوگ اصلی مشخصات فنی و جدول پارامترهای شش مدل توربین بادی محور عمودی شرکت یکتا انرژی سبز کاردو.
+        </p>
+        <div class="mt-6 overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface-subtle p-3">
+          <Image
+            src={brochureImg}
+            alt="کاتالوگ پارامترهای فنی توربین‌های بادی یکتا انرژی سبز کاردو"
+            width={622}
+            height={858}
+            class="mx-auto max-h-[560px] w-auto rounded-[var(--radius-media)] object-contain"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

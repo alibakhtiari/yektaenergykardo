@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectsShowcase from '../components/ProjectsShowcase.astro';
+import { company, metrics } from '../data/company';
+---
+
+<BaseLayout
+  title="پروژه‌ها"
+  description="پروژه آبی ۳۰ کیلوواتی، ۳ دستگاه توربین بادی اجراشده و ۱۰ دستگاه توربین بادی در دست اقدام شرکت یکتا انرژی سبز کاردو"
+  currentPath="/projects"
+>
+  <section class="border-b border-border bg-surface py-12 md:py-16">
+    <div class="site-container">
+      <div class="max-w-[64ch]">
+        <h1 class="text-3xl font-bold text-ink sm:text-4xl">پروژه‌های اجراشده و در دست اقدام</h1>
+        <p class="mt-4 text-base leading-8 text-ink-muted">
+          گزارش مستند پروژه‌های آبی و بادی اجراشده و در حال اجرای {company.nameFa} طی {company.yearsActive} سال فعالیت از سال {company.foundedYear}.
+        </p>
+      </div>
+
+      <dl class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
+        {
+          metrics.map((item) => (
+            <div class="rounded-[var(--radius-card)] border border-border bg-canvas p-5">
+              <dt class="text-xs text-ink-muted">{item.label}</dt>
+              <dd class="mt-1.5 text-2xl font-bold text-ink tabular-nums">{item.value}</dd>
+              <dd class="mt-1 text-xs text-ink-muted">{item.detail}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="py-14 md:py-18">
+    <div class="site-container">
+      <ProjectsShowcase />
+
+      <div class="mt-12 rounded-[var(--radius-outer)] border border-border bg-surface p-6 sm:p-8">
+        <div class="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+          <div class="lg:col-span-8">
+            <h2 class="text-xl font-bold text-ink sm:text-2xl">امکان‌سنجی و طراحی مزارع بادی و آبی</h2>
+            <p class="mt-2 text-sm leading-7 text-ink-muted sm:text-base">
+              تیم مهندسی شرکت علاوه بر ساخت و نصب توربین، خدمات مشاوره در خصوص بهینه‌سازی مصرف انرژی، طراحی مزارع بادی و آبی و اجرای سیستم‌های برق صنعتی مرتبط با پروژه‌های نیروگاهی را ارائه می‌دهد.
+            </p>
+          </div>
+          <div class="lg:col-span-4 lg:text-end">
+            <a
+              href="/contact"
+              class="btn-interactive inline-flex min-h-[46px] items-center justify-center rounded-[var(--radius-control)] bg-accent px-6 text-sm font-semibold text-white hover:bg-accent-hover"
+            >
+              هماهنگی جلسه فنی
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

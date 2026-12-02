@@ -1,0 +1,298 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { localizePath, type Locale } from '../../i18n/config';
+import { getContent, sharedCompany } from '../../i18n/content';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getContent(locale);
+const c = t.contactSection;
+---
+
+<BaseLayout
+  title={t.meta.contactTitle}
+  description={t.meta.contactDescription}
+  currentPath={localizePath('/contact', locale)}
+  locale={locale}
+>
+  <section class="hero-grid-surface border-b border-border bg-surface py-12 md:py-16">
+    <div class="site-container">
+      <div class="max-w-[60ch]">
+        <h1 class="text-3xl font-bold text-ink sm:text-4xl">{c.pageTitle}</h1>
+        <p class="mt-4 text-base leading-8 text-ink-muted">{c.pageIntro}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14 md:py-18">
+    <div class="site-container grid grid-cols-1 gap-8 lg:grid-cols-12">
+      <div class="flex flex-col gap-6 lg:col-span-5" data-reveal>
+        <div class="rounded-[var(--radius-outer)] border border-border bg-surface p-6">
+          <h2 class="text-lg font-bold text-ink">{c.directTitle}</h2>
+          <dl class="mt-5 flex flex-col gap-4 text-sm tabular-nums">
+            <div class="flex flex-col gap-1 border-b border-border pb-4">
+              <dt class="text-xs text-ink-muted">{c.phoneLabel}</dt>
+              <dd>
+                <a href={sharedCompany.phoneHref} dir="ltr" class="inline-flex min-h-[36px] items-center text-base font-bold text-accent hover:text-accent-hover">
+                  {t.phoneDisplay}
+                </a>
+              </dd>
+            </div>
+
+            <div class="flex flex-col gap-1 border-b border-border pb-4">
+              <dt class="text-xs text-ink-muted">{c.mobileLabel}</dt>
+              <dd>
+                <a href={sharedCompany.mobileHref} dir="ltr" class="inline-flex min-h-[36px] items-center text-base font-bold text-accent hover:text-accent-hover">
+                  {t.mobileDisplay}
+                </a>
+              </dd>
+            </div>
+
+            <div class="flex flex-col gap-1 border-b border-border pb-4">
+              <dt class="text-xs text-ink-muted">{c.emailLabel}</dt>
+              <dd>
+                <a href={`mailto:${sharedCompany.email}`} dir="ltr" class="inline-flex min-h-[36px] items-center text-base font-bold text-accent hover:text-accent-hover">
+                  {sharedCompany.email}
+                </a>
+              </dd>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <dt class="text-xs text-ink-muted">{c.addressLabel}</dt>
+              <dd class="leading-7 font-medium text-ink">{t.address}</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="rounded-[var(--radius-outer)] border border-border bg-surface p-6">
+          <h2 class="text-base font-bold text-ink">{c.legalTitle}</h2>
+          <dl class="mt-4 flex flex-col gap-2.5 text-sm tabular-nums">
+            <div class="flex items-center justify-between gap-2">
+              <dt class="text-ink-muted">{c.companyLabel}</dt>
+              <dd class="font-semibold text-ink">{t.siteName}</dd>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <dt class="text-ink-muted">{t.aboutSection.regNoLabel}</dt>
+              <dd class="font-semibold text-ink">{t.registrationNo}</dd>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <dt class="text-ink-muted">{t.aboutSection.nationalIdLabel}</dt>
+              <dd class="font-semibold text-ink">{t.nationalId}</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <div
+        data-reveal
+        style="--reveal-delay: 80ms"
+        class="rounded-[var(--radius-outer)] border border-border bg-surface p-6 sm:p-8 lg:col-span-7"
+      >
+        <h2 class="text-xl font-bold text-ink">{c.formTitle}</h2>
+        <p class="mt-2 text-sm text-ink-muted">{c.formSubtitle}</p>
+
+        <form id="inquiry-form" class="mt-6 flex flex-col gap-5" novalidate>
+          <!-- Honeypot field for spam protection -->
+          <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="sender-name" class="block text-sm font-medium text-ink">{c.nameLabel}</label>
+              <input
+                id="sender-name"
+                name="name"
+                type="text"
+                required
+                autocomplete="name"
+                placeholder={c.namePlaceholder}
+                class="mt-1.5 block min-h-[46px] w-full rounded-[var(--radius-control)] border border-border-strong bg-canvas px-3.5 text-base text-ink placeholder:text-ink-muted/70 focus:border-accent focus:bg-surface"
+              />
+            </div>
+
+            <div>
+              <label for="sender-phone" class="block text-sm font-medium text-ink">{c.phoneFieldLabel}</label>
+              <input
+                id="sender-phone"
+                name="phone"
+                type="tel"
+                dir="ltr"
+                required
+                autocomplete="tel"
+                placeholder={c.phoneFieldPlaceholder}
+                class="mt-1.5 block min-h-[46px] w-full rounded-[var(--radius-control)] border border-border-strong bg-canvas px-3.5 text-end text-base text-ink placeholder:text-ink-muted/70 focus:border-accent focus:bg-surface"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="sender-email" class="block text-sm font-medium text-ink">{c.emailFieldLabel}</label>
+              <input
+                id="sender-email"
+                name="email"
+                type="email"
+                dir="ltr"
+                autocomplete="email"
+                placeholder={c.emailFieldPlaceholder}
+                class="mt-1.5 block min-h-[46px] w-full rounded-[var(--radius-control)] border border-border-strong bg-canvas px-3.5 text-end text-base text-ink placeholder:text-ink-muted/70 focus:border-accent focus:bg-surface"
+              />
+            </div>
+
+            <div>
+              <label for="inquiry-topic" class="block text-sm font-medium text-ink">{c.topicLabel}</label>
+              <select
+                id="inquiry-topic"
+                name="topic"
+                class="mt-1.5 block min-h-[46px] w-full rounded-[var(--radius-control)] border border-border-strong bg-canvas px-3.5 text-base text-ink focus:border-accent focus:bg-surface"
+              >
+                {c.topics.map((topic) => <option value={topic}>{topic}</option>)}
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="inquiry-details" class="block text-sm font-medium text-ink">{c.detailsLabel}</label>
+            <textarea
+              id="inquiry-details"
+              name="details"
+              rows="4"
+              required
+              placeholder={c.detailsPlaceholder}
+              class="mt-1.5 block w-full rounded-[var(--radius-control)] border border-border-strong bg-canvas p-3.5 text-base text-ink placeholder:text-ink-muted/70 focus:border-accent focus:bg-surface"
+            ></textarea>
+          </div>
+
+          <p id="form-error" role="alert" hidden class="rounded-[var(--radius-control)] border border-red-300 bg-red-50 px-4 py-3 text-sm font-medium text-red-800"></p>
+          <p id="form-status" role="status" hidden class="rounded-[var(--radius-control)] border border-accent/30 bg-accent-tint px-4 py-3 text-sm font-medium text-accent"></p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button
+              type="submit"
+              id="submit-inquiry-btn"
+              class="btn-interactive inline-flex min-h-[48px] items-center justify-center rounded-[var(--radius-control)] bg-accent px-6 text-sm font-semibold text-white hover:bg-accent-hover disabled:opacity-60"
+            >
+              {c.submitBtn}
+            </button>
+            <button
+              type="button"
+              id="copy-inquiry-btn"
+              class="btn-interactive inline-flex min-h-[48px] items-center justify-center rounded-[var(--radius-control)] border border-border-strong bg-surface px-5 text-sm font-semibold text-ink hover:bg-surface-subtle"
+            >
+              {c.copyBtn}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script
+  define:vars={{
+    validationError: c.validationError,
+    successMessage: c.successMessage,
+    fallbackError: c.fallbackError,
+    copiedMessage: c.copiedMessage,
+    submitLabel: c.submitBtn,
+    sendingLabel: c.sendingBtn,
+  }}
+>
+  const form = document.getElementById('inquiry-form');
+  const errorBox = document.getElementById('form-error');
+  const statusBox = document.getElementById('form-status');
+  const submitBtn = document.getElementById('submit-inquiry-btn');
+  const copyBtn = document.getElementById('copy-inquiry-btn');
+
+  function extractForm() {
+    if (!(form instanceof HTMLFormElement)) return null;
+    const data = new FormData(form);
+    const name = String(data.get('name') || '').trim();
+    const phone = String(data.get('phone') || '').trim();
+    const email = String(data.get('email') || '').trim();
+    const topic = String(data.get('topic') || '').trim();
+    const details = String(data.get('details') || '').trim();
+    const website = String(data.get('website') || '').trim();
+
+    if (!name || !phone || !details) {
+      if (errorBox) {
+        errorBox.textContent = validationError;
+        errorBox.hidden = false;
+      }
+      if (statusBox) statusBox.hidden = true;
+      return null;
+    }
+
+    if (errorBox) errorBox.hidden = true;
+    return { name, phone, email, topic, details, website };
+  }
+
+  if (form) {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const payload = extractForm();
+      if (!payload) return;
+
+      if (submitBtn instanceof HTMLButtonElement) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = sendingLabel;
+      }
+
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error('Request failed');
+        if (statusBox) {
+          statusBox.textContent = successMessage;
+          statusBox.hidden = false;
+        }
+        if (form instanceof HTMLFormElement) form.reset();
+      } catch {
+        if (errorBox) {
+          errorBox.textContent = fallbackError;
+          errorBox.hidden = false;
+        }
+      } finally {
+        if (submitBtn instanceof HTMLButtonElement) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = submitLabel;
+        }
+      }
+    });
+  }
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      const payload = extractForm();
+      if (!payload) return;
+      const text = [
+        `Topic: ${payload.topic}`,
+        `Name: ${payload.name}`,
+        `Phone: ${payload.phone}`,
+        payload.email ? `Email: ${payload.email}` : '',
+        '',
+        payload.details,
+      ]
+        .filter(Boolean)
+        .join('\n');
+
+      try {
+        await navigator.clipboard.writeText(text);
+        if (statusBox) {
+          statusBox.textContent = copiedMessage;
+          statusBox.hidden = false;
+        }
+      } catch {
+        if (errorBox) {
+          errorBox.textContent = fallbackError;
+          errorBox.hidden = false;
+        }
+      }
+    });
+  }
+</script>

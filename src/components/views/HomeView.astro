@@ -1,0 +1,296 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WindTurbineExplorer from '../WindTurbineExplorer.astro';
+import ProjectsShowcase from '../ProjectsShowcase.astro';
+import CertificatesGallery from '../CertificatesGallery.astro';
+import { localizePath, type Locale } from '../../i18n/config';
+import { getContent, sharedCompany } from '../../i18n/content';
+import windMountainImg from '../../assets/images/project-wind-mountain.jpg';
+import hydroPeltonImg from '../../assets/images/project-hydro-pelton.jpg';
+import windRooftopImg from '../../assets/images/project-wind-rooftop.jpg';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getContent(locale);
+const arrowDirClass = locale === 'fa' ? 'rotate-180' : '';
+---
+
+<BaseLayout
+  title={t.meta.homeTitle}
+  description={t.meta.homeDescription}
+  currentPath={localizePath('/', locale)}
+  locale={locale}
+>
+  <!-- Hero -->
+  <section class="hero-grid-surface border-b border-border bg-surface">
+    <div class="site-container py-12 md:py-16 lg:py-20">
+      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-6">
+          <h1 class="text-3xl font-bold leading-tight text-ink sm:text-4xl lg:text-[2.65rem] lg:leading-[1.28]">
+            {t.hero.title}
+          </h1>
+          <p class="mt-5 max-w-[54ch] text-base leading-8 text-ink-muted sm:text-lg">
+            {t.hero.description}
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href={localizePath('/contact', locale)}
+              class="btn-interactive inline-flex min-h-[48px] items-center justify-center rounded-[var(--radius-control)] bg-accent px-6 text-sm font-semibold text-white hover:bg-accent-hover sm:text-base"
+            >
+              {t.hero.primaryCta}
+            </a>
+            <a
+              href="#turbines"
+              class="btn-interactive inline-flex min-h-[48px] items-center justify-center rounded-[var(--radius-control)] border border-border-strong bg-surface px-6 text-sm font-semibold text-ink hover:bg-surface-subtle sm:text-base"
+            >
+              {t.hero.secondaryCta}
+            </a>
+          </div>
+
+          <dl class="mt-10 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-border pt-7 sm:grid-cols-4 lg:grid-cols-2">
+            {
+              t.metrics.map((item) => (
+                <div class="border-s-2 border-accent/45 ps-3.5">
+                  <dt class="text-xs text-ink-muted">{item.label}</dt>
+                  <dd class="mt-1 text-xl font-bold text-ink tabular-nums sm:text-2xl">{item.value}</dd>
+                  <dd class="mt-0.5 text-xs text-ink-muted">{item.detail}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="grid grid-cols-12 gap-3 sm:gap-4">
+            <figure class="media-zoom col-span-7 overflow-hidden rounded-[var(--radius-outer)] border border-border bg-surface-subtle">
+              <Image
+                src={windMountainImg}
+                alt={t.hero.photoCaption}
+                width={304}
+                height={540}
+                class="h-full max-h-[460px] w-full object-cover"
+                loading="eager"
+              />
+            </figure>
+
+            <div class="col-span-5 flex flex-col gap-3 sm:gap-4">
+              <figure class="media-zoom flex-1 overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface-subtle">
+                <Image
+                  src={hydroPeltonImg}
+                  alt={t.projectsSection.hydroTitle}
+                  width={712}
+                  height={949}
+                  class="h-full max-h-[222px] w-full object-cover"
+                  loading="eager"
+                />
+              </figure>
+              <figure class="media-zoom flex-1 overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface-subtle">
+                <Image
+                  src={windRooftopImg}
+                  alt={t.projectsSection.windTitle}
+                  width={304}
+                  height={540}
+                  class="h-full max-h-[222px] w-full object-cover"
+                  loading="eager"
+                />
+              </figure>
+            </div>
+          </div>
+          <p class="mt-3 text-xs text-ink-muted">{t.hero.photoCaption}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Domains & Services (Asymmetric 2+1 Industrial Grid) -->
+  <section id="services" class="py-16 md:py-20">
+    <div class="site-container">
+      <div class="max-w-[60ch]" data-reveal>
+        <h2 class="text-2xl font-bold text-ink sm:text-3xl">{t.servicesSection.title}</h2>
+        <p class="mt-3 text-base text-ink-muted">{t.servicesSection.description}</p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
+        {
+          t.servicesSection.items.map((service, idx) => {
+            const colClass =
+              idx === 0
+                ? 'lg:col-span-7'
+                : idx === 1
+                  ? 'lg:col-span-5'
+                  : 'lg:col-span-12';
+            const barClass =
+              service.tone === 'accent'
+                ? 'bg-accent'
+                : service.tone === 'hydro'
+                  ? 'bg-hydro'
+                  : 'bg-ink';
+
+            return (
+              <article
+                data-reveal
+                style={`--reveal-delay: ${idx * 70}ms`}
+                class:list={[
+                  'card-hover flex flex-col justify-between rounded-[var(--radius-outer)] border border-border bg-surface p-6 sm:p-8',
+                  colClass,
+                ]}
+              >
+                <div>
+                  <div class="flex items-center gap-3">
+                    <span class:list={['inline-block h-3 w-3 shrink-0 rounded-xs', barClass]} aria-hidden="true" />
+                    <h3 class="text-xl font-bold text-ink">{service.title}</h3>
+                  </div>
+                  <p class="mt-2 text-sm font-medium text-ink-muted">{service.subtitle}</p>
+                  <p class="mt-4 max-w-[68ch] text-sm leading-7 text-ink-muted sm:text-base">
+                    {service.description}
+                  </p>
+                </div>
+
+                <ul
+                  class:list={[
+                    'mt-6 grid gap-2.5 border-t border-border pt-5 text-sm text-ink',
+                    idx === 2 ? 'grid-cols-1 md:grid-cols-3' : 'grid-cols-1',
+                  ]}
+                >
+                  {service.highlights.map((point) => (
+                    <li class="flex items-start gap-2.5">
+                      <svg class="mt-1 h-4 w-4 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                      </svg>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Wind Turbines Technical Specifications -->
+  <section id="turbines" class="border-y border-border bg-surface-subtle/70 py-16 md:py-20">
+    <div class="site-container">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end" data-reveal>
+        <div class="max-w-[60ch]">
+          <h2 class="text-2xl font-bold text-ink sm:text-3xl">{t.turbinesSection.title}</h2>
+          <p class="mt-3 text-base text-ink-muted">{t.turbinesSection.description}</p>
+        </div>
+        <a
+          href={localizePath('/turbines', locale)}
+          class="group inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent-hover"
+        >
+          <span>{t.turbinesSection.viewAll}</span>
+          <svg class:list={['h-4 w-4 transition-transform group-hover:translate-x-0.5', arrowDirClass]} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          t.turbinesSection.advantages.map((adv, idx) => (
+            <div
+              data-reveal
+              style={`--reveal-delay: ${idx * 60}ms`}
+              class="card-hover rounded-[var(--radius-card)] border border-border bg-surface p-5"
+            >
+              <h3 class="text-base font-bold text-ink">{adv.title}</h3>
+              <p class="mt-2 text-sm leading-7 text-ink-muted">{adv.description}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="mt-8">
+        <WindTurbineExplorer showFullTable={true} locale={locale} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Executed & In-Progress Projects -->
+  <section id="projects" class="py-16 md:py-20">
+    <div class="site-container">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end" data-reveal>
+        <div class="max-w-[60ch]">
+          <h2 class="text-2xl font-bold text-ink sm:text-3xl">{t.projectsSection.title}</h2>
+          <p class="mt-3 text-base text-ink-muted">{t.projectsSection.description}</p>
+        </div>
+        <a
+          href={localizePath('/projects', locale)}
+          class="group inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent-hover"
+        >
+          <span>{t.projectsSection.viewAll}</span>
+          <svg class:list={['h-4 w-4 transition-transform group-hover:translate-x-0.5', arrowDirClass]} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="mt-8">
+        <ProjectsShowcase locale={locale} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Official Certificates, Permits & Statute -->
+  <section id="credentials" class="border-t border-border bg-surface-subtle/70 py-16 md:py-20">
+    <div class="site-container">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end" data-reveal>
+        <div class="max-w-[62ch]">
+          <h2 class="text-2xl font-bold text-ink sm:text-3xl">{t.credentialsSection.title}</h2>
+          <p class="mt-3 text-base text-ink-muted">{t.credentialsSection.description}</p>
+        </div>
+        <a
+          href={localizePath('/about', locale)}
+          class="group inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent-hover"
+        >
+          <span>{t.credentialsSection.viewAll}</span>
+          <svg class:list={['h-4 w-4 transition-transform group-hover:translate-x-0.5', arrowDirClass]} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="mt-8">
+        <CertificatesGallery locale={locale} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Direct Engineering Consultation CTA -->
+  <section class="border-t border-border bg-surface py-16 md:py-20">
+    <div class="site-container">
+      <div
+        data-reveal
+        class="grid grid-cols-1 items-center gap-8 rounded-[var(--radius-outer)] border border-border bg-canvas p-6 sm:p-10 lg:grid-cols-12"
+      >
+        <div class="lg:col-span-7">
+          <h2 class="text-2xl font-bold text-ink sm:text-3xl">{t.ctaBand.title}</h2>
+          <p class="mt-3 max-w-[56ch] text-base leading-8 text-ink-muted">{t.ctaBand.description}</p>
+        </div>
+        <div class="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:flex-col xl:flex-row xl:justify-end">
+          <a
+            href={localizePath('/contact', locale)}
+            class="btn-interactive inline-flex min-h-[48px] items-center justify-center rounded-[var(--radius-control)] bg-accent px-6 text-sm font-semibold text-white hover:bg-accent-hover"
+          >
+            {t.ctaBand.primaryCta}
+          </a>
+          <a
+            href={sharedCompany.mobileHref}
+            class="btn-interactive inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[var(--radius-control)] border border-border-strong bg-surface px-5 text-sm font-semibold text-ink hover:bg-surface-subtle tabular-nums"
+          >
+            <span>{t.ctaBand.directCall}</span>
+            <span dir="ltr">{t.mobileDisplay}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

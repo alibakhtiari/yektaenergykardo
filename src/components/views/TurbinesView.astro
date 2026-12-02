@@ -1,0 +1,88 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WindTurbineExplorer from '../WindTurbineExplorer.astro';
+import { localizePath, type Locale } from '../../i18n/config';
+import { getContent } from '../../i18n/content';
+import brochureImg from '../../assets/images/brochure-turbines.jpg';
+import hydroPeltonImg from '../../assets/images/project-hydro-pelton.jpg';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getContent(locale);
+const ts = t.turbinesSection;
+---
+
+<BaseLayout
+  title={t.meta.turbinesTitle}
+  description={t.meta.turbinesDescription}
+  currentPath={localizePath('/turbines', locale)}
+  locale={locale}
+>
+  <section class="hero-grid-surface border-b border-border bg-surface py-12 md:py-16">
+    <div class="site-container">
+      <div class="max-w-[64ch]">
+        <h1 class="text-3xl font-bold text-ink sm:text-4xl">{ts.pageTitle}</h1>
+        <p class="mt-4 text-base leading-8 text-ink-muted">{ts.pageIntro}</p>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          ts.advantages.map((adv, idx) => (
+            <div
+              data-reveal
+              style={`--reveal-delay: ${idx * 60}ms`}
+              class="card-hover rounded-[var(--radius-card)] border border-border bg-canvas p-5"
+            >
+              <h2 class="text-base font-bold text-ink">{adv.title}</h2>
+              <p class="mt-2 text-sm leading-7 text-ink-muted">{adv.description}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14 md:py-18">
+    <div class="site-container">
+      <WindTurbineExplorer showFullTable={true} locale={locale} />
+    </div>
+  </section>
+
+  <section class="border-t border-border bg-surface py-14 md:py-18">
+    <div class="site-container grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+      <div class="lg:col-span-6" data-reveal>
+        <h2 class="text-2xl font-bold text-ink">{ts.hydroTitle}</h2>
+        <p class="mt-3 text-base leading-8 text-ink-muted">{ts.hydroDescription}</p>
+        <div class="media-zoom mt-6 overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface-subtle">
+          <Image
+            src={hydroPeltonImg}
+            alt={ts.hydroTitle}
+            width={712}
+            height={949}
+            class="max-h-[440px] w-full object-cover"
+            loading="lazy"
+          />
+        </div>
+      </div>
+
+      <div class="lg:col-span-6" data-reveal style="--reveal-delay: 80ms">
+        <h2 class="text-2xl font-bold text-ink">{ts.brochureTitle}</h2>
+        <p class="mt-3 text-base leading-8 text-ink-muted">{ts.brochureDescription}</p>
+        <div class="mt-6 overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface-subtle p-3">
+          <Image
+            src={brochureImg}
+            alt={ts.brochureTitle}
+            width={622}
+            height={858}
+            class="mx-auto max-h-[560px] w-auto rounded-[var(--radius-media)] object-contain"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

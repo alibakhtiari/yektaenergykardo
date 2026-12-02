@@ -589,7 +589,7 @@ export const content = {
         'Domestic engineering and manufacturing of vertical-axis wind turbines (1 kW to 20 kW) and hydro turbines for industrial, agricultural, and off-grid power generation.',
       hydroTitle: 'Hydro Turbines & Generation Equipment',
       hydroDescription:
-        'Alongside vertical-axis wind turbines, Yekta Energy Sabz Kardo designs, fabricates, and commissions hydro turbines — including a completed 30 kW hydro project — and related power generation electrical equipment.',
+        'Alongside vertical-axis wind turbines, Yekta Energy Sabz Kardo designs, fabricates, and commissions hydro turbines (including a completed 30 kW hydro project) and related power generation electrical equipment.',
       brochureTitle: 'Original Engineering Brochure',
       brochureDescription:
         'Official technical specification sheet covering all six vertical-axis wind turbine models manufactured by Yekta Energy Sabz Kardo.',

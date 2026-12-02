@@ -2,57 +2,94 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { company } from '../data/company';
+import { getDir, switchLocalePath, type Locale } from '../i18n/config';
+import { getContent, sharedCompany } from '../i18n/content';
 
 interface Props {
   title: string;
   description?: string;
   currentPath?: string;
+  locale?: Locale;
 }
 
 const {
   title,
-  description = company.aboutSummary,
+  description,
   currentPath = Astro.url.pathname,
+  locale = 'fa',
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, company.url);
-const fullTitle = title.includes(company.nameFa) ? title : `${title} | ${company.nameFa}`;
+const t = getContent(locale);
+const dir = getDir(locale);
+const metaDescription = description ?? t.meta.homeDescription;
+const canonicalURL = new URL(Astro.url.pathname, sharedCompany.url);
+const faAlternateURL = new URL(switchLocalePath(currentPath, 'fa'), sharedCompany.url);
+const enAlternateURL = new URL(switchLocalePath(currentPath, 'en'), sharedCompany.url);
+const fullTitle = title.includes(t.siteName) ? title : `${title} | ${t.siteName}`;
 ---
 
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang={locale} dir={dir}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <title>{fullTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={metaDescription} />
     <link rel="canonical" href={canonicalURL} />
+    <link rel="alternate" hreflang="fa" href={faAlternateURL} />
+    <link rel="alternate" hreflang="en" href={enAlternateURL} />
+    <link rel="alternate" hreflang="x-default" href={faAlternateURL} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#0F6E43" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="fa_IR" />
-    <meta property="og:site_name" content={company.nameFa} />
+    <meta property="og:locale" content={locale === 'fa' ? 'fa_IR' : 'en_US'} />
+    <meta property="og:site_name" content={t.siteName} />
     <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={metaDescription} />
     <meta property="og:url" content={canonicalURL} />
+
+    <script is:inline>
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('js-reveal');
+      }
+    </script>
   </head>
   <body class="flex min-h-[100dvh] flex-col bg-canvas text-ink">
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:start-4 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
     >
-      پرش به محتوای اصلی
+      {t.skipToContent}
     </a>
 
-    <Header currentPath={currentPath} />
+    <Header currentPath={currentPath} locale={locale} />
 
     <main id="main-content" class="flex-1">
       <slot />
     </main>
 
-    <Footer />
+    <Footer locale={locale} />
+
+    <script>
+      const elements = document.querySelectorAll('[data-reveal]');
+      if (elements.length > 0 && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.setAttribute('data-reveal', 'visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+        );
+        elements.forEach((el) => observer.observe(el));
+      } else {
+        elements.forEach((el) => el.setAttribute('data-reveal', 'visible'));
+      }
+    </script>
   </body>
 </html>

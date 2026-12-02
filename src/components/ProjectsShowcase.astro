@@ -3,15 +3,28 @@ import { Image } from 'astro:assets';
 import windMountainImg from '../assets/images/project-wind-mountain.jpg';
 import hydroPeltonImg from '../assets/images/project-hydro-pelton.jpg';
 import windRooftopImg from '../assets/images/project-wind-rooftop.jpg';
+import type { Locale } from '../i18n/config';
+import { getContent } from '../i18n/content';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'fa' } = Astro.props;
+const p = getContent(locale).projectsSection;
 ---
 
 <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
-  <article class="flex flex-col overflow-hidden rounded-[var(--radius-outer)] border border-border bg-surface lg:col-span-7">
+  <article
+    data-reveal
+    style="--reveal-delay: 0ms"
+    class="card-hover flex flex-col overflow-hidden rounded-[var(--radius-outer)] border border-border bg-surface lg:col-span-7"
+  >
     <div class="grid grid-cols-1 sm:grid-cols-12">
-      <div class="aspect-[4/3] overflow-hidden bg-surface-subtle sm:col-span-6 sm:aspect-auto">
+      <div class="media-zoom aspect-[4/3] overflow-hidden bg-surface-subtle sm:col-span-6 sm:aspect-auto">
         <Image
           src={hydroPeltonImg}
-          alt="توربین آبی پلتون و ژنراتور پروژه آبی ۳۰ کیلوواتی یکتا انرژی سبز کاردو"
+          alt={p.hydroTitle}
           width={712}
           height={949}
           class="h-full w-full object-cover"
@@ -21,44 +34,46 @@ import windRooftopImg from '../assets/images/project-wind-rooftop.jpg';
       <div class="flex flex-col justify-between gap-5 p-6 sm:col-span-6">
         <div>
           <span class="inline-flex rounded-[var(--radius-badge)] bg-hydro-tint px-2.5 py-1 text-xs font-semibold text-hydro">
-            پروژه اجراشده | انرژی آبی
+            {p.hydroBadge}
           </span>
-          <h3 class="mt-3 text-xl font-bold text-ink">پروژه نیروگاه آبی ۳۰ کیلووات</h3>
-          <p class="mt-3 text-sm leading-7 text-ink-muted">
-            طراحی، ساخت و راه‌اندازی توربین آبی به ظرفیت ۳۰ کیلووات به همراه مجموعه چرخ پلتون، انتقال نیرو و ژنراتور صنعتی برای تولید پایدار برق آبی.
-          </p>
+          <h3 class="mt-3 text-xl font-bold text-ink">{p.hydroTitle}</h3>
+          <p class="mt-3 text-sm leading-7 text-ink-muted">{p.hydroDescription}</p>
         </div>
 
         <dl class="grid grid-cols-2 gap-3 border-t border-border pt-4 text-sm tabular-nums">
           <div>
-            <dt class="text-xs text-ink-muted">ظرفیت نامی</dt>
-            <dd class="mt-0.5 font-bold text-ink">۳۰ کیلووات</dd>
+            <dt class="text-xs text-ink-muted">{p.capacityLabel}</dt>
+            <dd class="mt-0.5 font-bold text-ink">{p.capacityValue}</dd>
           </div>
           <div>
-            <dt class="text-xs text-ink-muted">وضعیت</dt>
-            <dd class="mt-0.5 font-bold text-hydro">اجراشده</dd>
+            <dt class="text-xs text-ink-muted">{p.statusLabel}</dt>
+            <dd class="mt-0.5 font-bold text-hydro">{p.statusCompleted}</dd>
           </div>
         </dl>
       </div>
     </div>
   </article>
 
-  <article class="flex flex-col overflow-hidden rounded-[var(--radius-outer)] border border-border bg-surface lg:col-span-5">
+  <article
+    data-reveal
+    style="--reveal-delay: 90ms"
+    class="card-hover flex flex-col overflow-hidden rounded-[var(--radius-outer)] border border-border bg-surface lg:col-span-5"
+  >
     <div class="grid grid-cols-2 gap-1 bg-border">
-      <div class="aspect-[3/4] overflow-hidden bg-surface-subtle">
+      <div class="media-zoom aspect-[3/4] overflow-hidden bg-surface-subtle">
         <Image
           src={windMountainImg}
-          alt="توربین بادی محور عمودی یکتا انرژی سبز نصب‌شده در منطقه کوهستانی"
+          alt={p.windTitle}
           width={304}
           height={540}
           class="h-full w-full object-cover"
           loading="lazy"
         />
       </div>
-      <div class="aspect-[3/4] overflow-hidden bg-surface-subtle">
+      <div class="media-zoom aspect-[3/4] overflow-hidden bg-surface-subtle">
         <Image
           src={windRooftopImg}
-          alt="توربین بادی محور عمودی نصب‌شده روی بام در سنندج"
+          alt={p.windTitle}
           width={304}
           height={540}
           class="h-full w-full object-cover"
@@ -70,22 +85,20 @@ import windRooftopImg from '../assets/images/project-wind-rooftop.jpg';
     <div class="flex flex-1 flex-col justify-between gap-4 p-6">
       <div>
         <span class="inline-flex rounded-[var(--radius-badge)] bg-accent-tint px-2.5 py-1 text-xs font-semibold text-accent">
-          انرژی بادی | محور عمودی
+          {p.windBadge}
         </span>
-        <h3 class="mt-3 text-xl font-bold text-ink">۳ توربین بادی اجراشده و ۱۰ دستگاه در دست اقدام</h3>
-        <p class="mt-2 text-sm leading-7 text-ink-muted">
-          طراحی، ساخت و نصب ۳ دستگاه توربین بادی کم‌صدا روی بام و سایت‌های بادی و اجرای ۱۰ دستگاه توربین بادی جدید در برنامه جاری شرکت.
-        </p>
+        <h3 class="mt-3 text-xl font-bold text-ink">{p.windTitle}</h3>
+        <p class="mt-2 text-sm leading-7 text-ink-muted">{p.windDescription}</p>
       </div>
 
       <dl class="grid grid-cols-2 gap-3 border-t border-border pt-4 text-sm tabular-nums">
         <div>
-          <dt class="text-xs text-ink-muted">اجراشده</dt>
-          <dd class="mt-0.5 font-bold text-ink">۳ دستگاه</dd>
+          <dt class="text-xs text-ink-muted">{p.installedLabel}</dt>
+          <dd class="mt-0.5 font-bold text-ink">{p.installedValue}</dd>
         </div>
         <div>
-          <dt class="text-xs text-ink-muted">در دست اقدام</dt>
-          <dd class="mt-0.5 font-bold text-accent">۱۰ دستگاه</dd>
+          <dt class="text-xs text-ink-muted">{p.inProgressLabel}</dt>
+          <dd class="mt-0.5 font-bold text-accent">{p.inProgressValue}</dd>
         </div>
       </dl>
     </div>

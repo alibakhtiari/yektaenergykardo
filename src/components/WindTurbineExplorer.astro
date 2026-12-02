@@ -1,26 +1,29 @@
 ---
-import { windTurbineModels, windTurbineCommonSpecs } from '../data/company';
+import { localizePath, type Locale } from '../i18n/config';
+import { getContent, windTurbineModels } from '../i18n/content';
 
 interface Props {
   showFullTable?: boolean;
+  locale?: Locale;
 }
 
-const { showFullTable = true } = Astro.props;
-const defaultModel = windTurbineModels[3]; // WT-5K balanced default
+const { showFullTable = true, locale = 'fa' } = Astro.props;
+const t = getContent(locale);
+const ex = t.turbinesSection.explorer;
+const defaultModel = windTurbineModels[3]; // WT-5K
+const contactHref = localizePath('/contact', locale);
 ---
 
-<div class="flex flex-col gap-8" data-turbine-explorer>
-  <div class="rounded-[var(--radius-outer)] border border-border bg-surface p-5 sm:p-7">
+<div class="flex flex-col gap-8" data-turbine-explorer data-blade-suffix={ex.bladeCountSuffix}>
+  <div class="rounded-[var(--radius-outer)] border border-border bg-surface p-5 sm:p-7" data-reveal>
     <div class="flex flex-col gap-4 border-b border-border pb-5 lg:flex-row lg:items-center lg:justify-between">
       <div>
-        <h3 class="text-lg font-bold text-ink sm:text-xl">انتخاب و بررسی مدل توربین بادی محور عمودی</h3>
-        <p class="mt-1 text-sm text-ink-muted">
-          برای مشاهده مشخصات فنی هر ظرفیت از ۱ تا ۲۰ کیلووات، مدل مورد نظر را انتخاب کنید.
-        </p>
+        <h3 class="text-lg font-bold text-ink sm:text-xl">{ex.title}</h3>
+        <p class="mt-1 text-sm text-ink-muted">{ex.subtitle}</p>
       </div>
       <div
         role="tablist"
-        aria-label="مدل‌های توربین بادی"
+        aria-label={ex.title}
         class="flex flex-wrap gap-2"
       >
         {
@@ -35,7 +38,7 @@ const defaultModel = windTurbineModels[3]; // WT-5K balanced default
                 class:list={[
                   'min-h-[44px] rounded-[var(--radius-control)] border px-3.5 text-sm font-semibold tabular-nums',
                   selected
-                    ? 'border-accent bg-accent text-white'
+                    ? 'border-accent bg-accent text-white shadow-xs'
                     : 'border-border bg-canvas text-ink hover:border-border-strong hover:bg-surface-subtle',
                 ]}
               >
@@ -48,10 +51,10 @@ const defaultModel = windTurbineModels[3]; // WT-5K balanced default
     </div>
 
     <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
-      <div class="flex flex-col justify-between rounded-[var(--radius-card)] border border-border bg-surface-subtle/60 p-5 lg:col-span-4">
+      <div class="flex flex-col justify-between rounded-[var(--radius-card)] bg-surface-subtle/75 p-5 lg:col-span-4">
         <div>
           <div class="flex items-baseline justify-between gap-2">
-            <span class="text-sm font-medium text-ink-muted">مدل انتخاب‌شده</span>
+            <span class="text-sm font-medium text-ink-muted">{ex.selectedModel}</span>
             <span
               dir="ltr"
               data-spec-model
@@ -65,57 +68,57 @@ const defaultModel = windTurbineModels[3]; // WT-5K balanced default
             <span dir="ltr" data-spec-rated class="text-3xl font-bold text-ink sm:text-4xl tabular-nums">
               {defaultModel.ratedPower}
             </span>
-            <span class="text-sm text-ink-muted">توان نامی مجاز</span>
+            <span class="text-sm text-ink-muted">{ex.ratedPowerLabel}</span>
           </div>
           <p class="mt-1 text-sm text-ink-muted tabular-nums">
-            حداکثر توان خروجی:{' '}
+            {ex.maxPowerLabel}{' '}
             <strong dir="ltr" data-spec-max class="font-semibold text-ink">{defaultModel.maxPower}</strong>
           </p>
         </div>
 
         <div class="mt-6 border-t border-border pt-4">
           <a
-            href="/contact"
+            href={contactHref}
             class="btn-interactive flex min-h-[44px] w-full items-center justify-center rounded-[var(--radius-control)] bg-accent px-4 text-sm font-semibold text-white hover:bg-accent-hover"
           >
-            استعلام مهندسی این مدل
+            {ex.inquireCta}
           </a>
         </div>
       </div>
 
-      <dl class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:col-span-8">
-        <div class="rounded-[var(--radius-card)] border border-border bg-canvas/60 p-4">
-          <dt class="text-xs text-ink-muted">قطر توربین</dt>
+      <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-card)] border border-border bg-border sm:grid-cols-3 lg:col-span-8">
+        <div class="bg-surface p-4">
+          <dt class="text-xs text-ink-muted">{ex.diameter}</dt>
           <dd dir="ltr" data-spec-diameter class="mt-1.5 text-end text-lg font-bold text-ink tabular-nums">
             {defaultModel.diameter}
           </dd>
         </div>
-        <div class="rounded-[var(--radius-card)] border border-border bg-canvas/60 p-4">
-          <dt class="text-xs text-ink-muted">ارتفاع پره‌ها</dt>
+        <div class="bg-surface p-4">
+          <dt class="text-xs text-ink-muted">{ex.bladeHeight}</dt>
           <dd dir="ltr" data-spec-height class="mt-1.5 text-end text-lg font-bold text-ink tabular-nums">
             {defaultModel.bladeHeight}
           </dd>
         </div>
-        <div class="rounded-[var(--radius-card)] border border-border bg-canvas/60 p-4">
-          <dt class="text-xs text-ink-muted">تعداد پره‌ها</dt>
+        <div class="bg-surface p-4">
+          <dt class="text-xs text-ink-muted">{ex.bladeCount}</dt>
           <dd data-spec-blades class="mt-1.5 text-lg font-bold text-ink tabular-nums">
-            {defaultModel.bladeCount} عدد
+            {defaultModel.bladeCount} {ex.bladeCountSuffix}
           </dd>
         </div>
-        <div class="rounded-[var(--radius-card)] border border-border bg-canvas/60 p-4">
-          <dt class="text-xs text-ink-muted">ولتاژ خروجی مجاز</dt>
+        <div class="bg-surface p-4">
+          <dt class="text-xs text-ink-muted">{ex.outputVoltage}</dt>
           <dd dir="ltr" data-spec-voltage class="mt-1.5 text-end text-base font-bold text-ink tabular-nums">
             {defaultModel.outputVoltage}
           </dd>
         </div>
-        <div class="rounded-[var(--radius-card)] border border-border bg-canvas/60 p-4">
-          <dt class="text-xs text-ink-muted">وزن بدون برج</dt>
+        <div class="bg-surface p-4">
+          <dt class="text-xs text-ink-muted">{ex.weightWithoutTower}</dt>
           <dd dir="ltr" data-spec-weight class="mt-1.5 text-end text-lg font-bold text-ink tabular-nums">
             {defaultModel.weightWithoutTower}
           </dd>
         </div>
-        <div class="rounded-[var(--radius-card)] border border-border bg-canvas/60 p-4">
-          <dt class="text-xs text-ink-muted">سرعت باد (شروع / مجاز / ایمن)</dt>
+        <div class="bg-surface p-4">
+          <dt class="text-xs text-ink-muted">{ex.windSpeeds}</dt>
           <dd dir="ltr" data-spec-winds class="mt-1.5 text-end text-sm font-bold text-ink tabular-nums">
             {defaultModel.cutInSpeed} / {defaultModel.ratedWindSpeed} / {defaultModel.survivalWindSpeed}
           </dd>
@@ -125,7 +128,7 @@ const defaultModel = windTurbineModels[3]; // WT-5K balanced default
 
     <div class="mt-6 grid grid-cols-1 gap-3 border-t border-border pt-5 sm:grid-cols-2 lg:grid-cols-3">
       {
-        windTurbineCommonSpecs.map((spec) => (
+        t.turbinesSection.commonSpecs.map((spec) => (
           <div class="flex flex-col gap-0.5 text-sm">
             <span class="text-xs text-ink-muted">{spec.label}</span>
             <span class="font-medium text-ink">{spec.value}</span>
@@ -137,25 +140,23 @@ const defaultModel = windTurbineModels[3]; // WT-5K balanced default
 
   {
     showFullTable && (
-      <div class="rounded-[var(--radius-outer)] border border-border bg-surface">
+      <div class="rounded-[var(--radius-outer)] border border-border bg-surface" data-reveal>
         <div class="border-b border-border px-5 py-4 sm:px-6">
-          <h3 class="text-base font-bold text-ink sm:text-lg">جدول کامل مقایسه پارامترهای توربین‌های بادی</h3>
-          <p class="mt-0.5 text-xs text-ink-muted">
-            مقادیر فنی مطابق کاتالوگ مهندسی شرکت یکتا انرژی سبز کاردو (جنس پره‌ها: آلومینیوم - فولاد، حداکثر دور: ۵۰۰ دور در دقیقه)
-          </p>
+          <h3 class="text-base font-bold text-ink sm:text-lg">{ex.tableTitle}</h3>
+          <p class="mt-0.5 text-xs text-ink-muted">{ex.tableSubtitle}</p>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full min-w-[680px] border-collapse text-start text-sm tabular-nums">
             <thead>
               <tr class="border-b border-border bg-surface-subtle text-ink">
-                <th scope="col" class="px-4 py-3.5 text-start font-semibold">مدل</th>
-                <th scope="col" class="px-4 py-3.5 text-start font-semibold">توان نامی</th>
-                <th scope="col" class="px-4 py-3.5 text-start font-semibold">توان ماکزیمم</th>
-                <th scope="col" class="px-4 py-3.5 text-start font-semibold">قطر توربین</th>
-                <th scope="col" class="px-4 py-3.5 text-start font-semibold">ارتفاع پره‌ها</th>
-                <th scope="col" class="px-4 py-3.5 text-start font-semibold">تعداد پره</th>
-                <th scope="col" class="px-4 py-3.5 text-start font-semibold">ولتاژ خروجی</th>
-                <th scope="col" class="px-4 py-3.5 text-start font-semibold">وزن بدون برج</th>
+                <th scope="col" class="px-4 py-3.5 text-start font-semibold">{ex.columns.model}</th>
+                <th scope="col" class="px-4 py-3.5 text-start font-semibold">{ex.columns.rated}</th>
+                <th scope="col" class="px-4 py-3.5 text-start font-semibold">{ex.columns.max}</th>
+                <th scope="col" class="px-4 py-3.5 text-start font-semibold">{ex.columns.diameter}</th>
+                <th scope="col" class="px-4 py-3.5 text-start font-semibold">{ex.columns.height}</th>
+                <th scope="col" class="px-4 py-3.5 text-start font-semibold">{ex.columns.blades}</th>
+                <th scope="col" class="px-4 py-3.5 text-start font-semibold">{ex.columns.voltage}</th>
+                <th scope="col" class="px-4 py-3.5 text-start font-semibold">{ex.columns.weight}</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-border">
@@ -194,6 +195,7 @@ const defaultModel = windTurbineModels[3]; // WT-5K balanced default
 
 <script define:vars={{ windTurbineModels }}>
   document.querySelectorAll('[data-turbine-explorer]').forEach((root) => {
+    const suffix = root.getAttribute('data-blade-suffix') || '';
     const buttons = root.querySelectorAll('[data-model-btn]');
     const rows = root.querySelectorAll('[data-table-row]');
 
@@ -218,7 +220,7 @@ const defaultModel = windTurbineModels[3]; // WT-5K balanced default
       if (fields.max) fields.max.textContent = found.maxPower;
       if (fields.diameter) fields.diameter.textContent = found.diameter;
       if (fields.height) fields.height.textContent = found.bladeHeight;
-      if (fields.blades) fields.blades.textContent = `${found.bladeCount} عدد`;
+      if (fields.blades) fields.blades.textContent = `${found.bladeCount} ${suffix}`.trim();
       if (fields.voltage) fields.voltage.textContent = found.outputVoltage;
       if (fields.weight) fields.weight.textContent = found.weightWithoutTower;
       if (fields.winds) {
@@ -231,6 +233,7 @@ const defaultModel = windTurbineModels[3]; // WT-5K balanced default
         btn.classList.toggle('border-accent', active);
         btn.classList.toggle('bg-accent', active);
         btn.classList.toggle('text-white', active);
+        btn.classList.toggle('shadow-xs', active);
         btn.classList.toggle('border-border', !active);
         btn.classList.toggle('bg-canvas', !active);
         btn.classList.toggle('text-ink', !active);

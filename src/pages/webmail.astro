@@ -1,0 +1,689 @@
+---
+import { env } from 'cloudflare:workers';
+import '../styles/global.css';
+import { getAuthenticatedSession } from '../lib/webmail-auth';
+import { sharedCompany } from '../i18n/content';
+
+export const prerender = false;
+
+const session = await getAuthenticatedSession(Astro.request, env);
+const langParam = Astro.url.searchParams.get('lang');
+const locale = langParam === 'en' ? 'en' : 'fa';
+const dir = locale === 'fa' ? 'rtl' : 'ltr';
+const isFa = locale === 'fa';
+---
+
+<!doctype html>
+<html lang={locale} dir={dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{isFa ? 'وب‌میل سازمانی | یکتا انرژی سبز کاردو' : 'Webmail | Yekta Energy Sabz Kardo'}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0F6E43" />
+  </head>
+  <body class="min-h-[100dvh] bg-canvas text-ink">
+    {
+      !session ? (
+        <main class="flex min-h-[100dvh] items-center justify-center px-4 py-12 hero-grid-surface">
+          <div class="w-full max-w-md rounded-[var(--radius-outer)] border border-border bg-surface p-7 shadow-sm sm:p-8">
+            <div class="flex items-center justify-between gap-3 border-b border-border pb-5">
+              <div>
+                <h1 class="text-xl font-bold text-ink">
+                  {isFa ? 'وب‌میل سازمانی' : 'Corporate Webmail'}
+                </h1>
+                <p class="mt-1 text-xs text-ink-muted" dir="ltr">{sharedCompany.domain}</p>
+              </div>
+              <a
+                href={isFa ? '/webmail?lang=en' : '/webmail'}
+                class="inline-flex min-h-[40px] items-center rounded-[var(--radius-control)] border border-border bg-canvas px-3 text-xs font-semibold text-ink hover:bg-surface-subtle"
+              >
+                {isFa ? 'EN' : 'فارسی'}
+              </a>
+            </div>
+
+            <form id="webmail-login-form" class="mt-6 flex flex-col gap-4" novalidate>
+              <div>
+                <label for="login-email" class="block text-sm font-medium text-ink">
+                  {isFa ? 'نشانی ایمیل (نام کاربری)' : 'Email Address (Username)'}
+                </label>
+                <input
+                  id="login-email"
+                  name="email"
+                  type="email"
+                  dir="ltr"
+                  required
+                  autocomplete="username"
+                  placeholder="info@yektaenergykardo.ir"
+                  class="mt-1.5 block min-h-[46px] w-full rounded-[var(--radius-control)] border border-border-strong bg-canvas px-3.5 text-start text-base text-ink placeholder:text-ink-muted/70 focus:border-accent focus:bg-surface"
+                />
+              </div>
+
+              <div>
+                <label for="login-password" class="block text-sm font-medium text-ink">
+                  {isFa ? 'رمز عبور' : 'Password'}
+                </label>
+                <input
+                  id="login-password"
+                  name="password"
+                  type="password"
+                  dir="ltr"
+                  required
+                  autocomplete="current-password"
+                  placeholder="••••••••••••"
+                  class="mt-1.5 block min-h-[46px] w-full rounded-[var(--radius-control)] border border-border-strong bg-canvas px-3.5 text-start text-base text-ink placeholder:text-ink-muted/70 focus:border-accent focus:bg-surface"
+                />
+              </div>
+
+              <p id="login-error" role="alert" hidden class="rounded-[var(--radius-control)] border border-red-300 bg-red-50 px-3.5 py-2.5 text-sm font-medium text-red-800"></p>
+
+              <button
+                type="submit"
+                id="login-submit-btn"
+                class="btn-interactive mt-1 inline-flex min-h-[48px] w-full items-center justify-center rounded-[var(--radius-control)] bg-accent px-5 text-sm font-semibold text-white hover:bg-accent-hover disabled:opacity-60"
+              >
+                {isFa ? 'ورود به صندوق ایمیل' : 'Sign In to Mailbox'}
+              </button>
+            </form>
+
+            <div class="mt-6 flex items-center justify-between border-t border-border pt-4 text-xs text-ink-muted">
+              <a href={isFa ? '/' : '/en'} class="font-medium text-accent hover:text-accent-hover">
+                {isFa ? 'بازگشت به وب‌سایت اصلی' : 'Back to main website'}
+              </a>
+              <span>Cloudflare Email Workers</span>
+            </div>
+          </div>
+        </main>
+      ) : (
+        <div
+          id="webmail-app"
+          data-mailbox={session.email}
+          data-locale={locale}
+          class="flex min-h-[100dvh] flex-col"
+        >
+          <header class="sticky top-0 z-30 border-b border-border bg-surface">
+            <div class="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+              <div class="flex items-center gap-3">
+                <a href={isFa ? '/' : '/en'} class="text-base font-bold text-ink hover:text-accent">
+                  {isFa ? 'یکتا انرژی سبز کاردو' : 'Yekta Energy Sabz Kardo'}
+                </a>
+                <span class="hidden rounded-[var(--radius-badge)] bg-accent-tint px-2.5 py-1 text-xs font-semibold text-accent sm:inline-flex" dir="ltr">
+                  {session.email}
+                </span>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  id="open-compose-btn"
+                  class="btn-interactive inline-flex min-h-[42px] items-center gap-2 rounded-[var(--radius-control)] bg-accent px-4 text-sm font-semibold text-white hover:bg-accent-hover"
+                >
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" />
+                  </svg>
+                  <span>{isFa ? 'ارسال ایمیل' : 'Compose'}</span>
+                </button>
+                <button
+                  type="button"
+                  id="refresh-mail-btn"
+                  aria-label={isFa ? 'بروزرسانی پیام‌ها' : 'Refresh messages'}
+                  class="inline-flex min-h-[42px] min-w-[42px] items-center justify-center rounded-[var(--radius-control)] border border-border bg-canvas text-ink hover:bg-surface-subtle"
+                >
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6" />
+                  </svg>
+                </button>
+                <a
+                  href={isFa ? '/webmail?lang=en' : '/webmail'}
+                  class="inline-flex min-h-[42px] items-center rounded-[var(--radius-control)] border border-border bg-canvas px-3 text-xs font-semibold text-ink hover:bg-surface-subtle"
+                >
+                  {isFa ? 'EN' : 'فارسی'}
+                </a>
+                <button
+                  type="button"
+                  id="logout-btn"
+                  class="inline-flex min-h-[42px] items-center rounded-[var(--radius-control)] border border-border bg-surface px-3.5 text-xs font-semibold text-ink-muted hover:border-border-strong hover:text-ink"
+                >
+                  {isFa ? 'خروج' : 'Sign Out'}
+                </button>
+              </div>
+            </div>
+          </header>
+
+          <div class="mx-auto grid w-full max-w-[1440px] flex-1 grid-cols-1 gap-4 p-4 sm:p-6 lg:grid-cols-12">
+            <!-- Folders Sidebar -->
+            <aside class="flex flex-row gap-2 overflow-x-auto lg:col-span-2 lg:flex-col">
+              <button
+                type="button"
+                data-folder-btn="inbox"
+                aria-pressed="true"
+                class="flex min-h-[44px] shrink-0 items-center justify-between gap-3 rounded-[var(--radius-control)] border border-accent bg-accent-tint px-3.5 text-sm font-semibold text-accent"
+              >
+                <span>{isFa ? 'صندوق ورودی' : 'Inbox'}</span>
+                <span data-count-unread class="rounded-[var(--radius-badge)] bg-accent px-2 py-0.5 text-xs text-white tabular-nums">0</span>
+              </button>
+              <button
+                type="button"
+                data-folder-btn="sent"
+                aria-pressed="false"
+                class="flex min-h-[44px] shrink-0 items-center justify-between gap-3 rounded-[var(--radius-control)] border border-border bg-surface px-3.5 text-sm font-medium text-ink hover:bg-surface-subtle"
+              >
+                <span>{isFa ? 'ارسال‌شده‌ها' : 'Sent'}</span>
+                <span data-count-sent class="text-xs text-ink-muted tabular-nums">0</span>
+              </button>
+              <button
+                type="button"
+                data-folder-btn="trash"
+                aria-pressed="false"
+                class="flex min-h-[44px] shrink-0 items-center justify-between gap-3 rounded-[var(--radius-control)] border border-border bg-surface px-3.5 text-sm font-medium text-ink hover:bg-surface-subtle"
+              >
+                <span>{isFa ? 'زباله‌دان' : 'Trash'}</span>
+                <span data-count-trash class="text-xs text-ink-muted tabular-nums">0</span>
+              </button>
+            </aside>
+
+            <!-- Message List -->
+            <section class="flex flex-col overflow-hidden rounded-[var(--radius-outer)] border border-border bg-surface lg:col-span-4">
+              <div class="border-b border-border p-3">
+                <input
+                  type="search"
+                  id="mail-search-input"
+                  placeholder={isFa ? 'جستجو در موضوع، فرستنده یا متن...' : 'Search subject, sender, or body...'}
+                  class="block min-h-[42px] w-full rounded-[var(--radius-control)] border border-border bg-canvas px-3 text-sm text-ink placeholder:text-ink-muted/70 focus:border-accent focus:bg-surface"
+                />
+              </div>
+              <div id="mail-list" class="flex-1 divide-y divide-border overflow-y-auto" style="max-block-size: calc(100dvh - 210px);">
+                <p class="p-6 text-center text-sm text-ink-muted">
+                  {isFa ? 'در حال بارگذاری پیام‌ها...' : 'Loading messages...'}
+                </p>
+              </div>
+            </section>
+
+            <!-- Message Reader -->
+            <section class="flex flex-col overflow-hidden rounded-[var(--radius-outer)] border border-border bg-surface lg:col-span-6">
+              <div id="mail-reader-empty" class="flex flex-1 flex-col items-center justify-center p-10 text-center text-sm text-ink-muted">
+                <p>{isFa ? 'برای مشاهده محتوای پیام، یک ایمیل را از فهرست انتخاب کنید.' : 'Select a message from the list to read it.'}</p>
+              </div>
+
+              <div id="mail-reader" hidden class="flex flex-1 flex-col">
+                <div class="flex flex-wrap items-start justify-between gap-4 border-b border-border p-5">
+                  <div class="min-w-0 flex-1">
+                    <h2 id="reader-subject" class="text-lg font-bold text-ink"></h2>
+                    <dl class="mt-2 flex flex-col gap-1 text-xs text-ink-muted">
+                      <div class="flex flex-wrap gap-1.5">
+                        <dt class="font-semibold text-ink">{isFa ? 'از:' : 'From:'}</dt>
+                        <dd id="reader-from" dir="ltr"></dd>
+                      </div>
+                      <div class="flex flex-wrap gap-1.5">
+                        <dt class="font-semibold text-ink">{isFa ? 'به:' : 'To:'}</dt>
+                        <dd id="reader-to" dir="ltr"></dd>
+                      </div>
+                      <div id="reader-cc-wrap" hidden class="flex flex-wrap gap-1.5">
+                        <dt class="font-semibold text-ink">CC:</dt>
+                        <dd id="reader-cc" dir="ltr"></dd>
+                      </div>
+                      <div class="flex flex-wrap gap-1.5">
+                        <dt class="font-semibold text-ink">{isFa ? 'تاریخ:' : 'Date:'}</dt>
+                        <dd id="reader-date" class="tabular-nums"></dd>
+                      </div>
+                    </dl>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      id="reader-reply-btn"
+                      class="btn-interactive inline-flex min-h-[40px] items-center rounded-[var(--radius-control)] bg-accent px-3.5 text-xs font-semibold text-white hover:bg-accent-hover"
+                    >
+                      {isFa ? 'پاسخ' : 'Reply'}
+                    </button>
+                    <button
+                      type="button"
+                      id="reader-toggle-read-btn"
+                      class="inline-flex min-h-[40px] items-center rounded-[var(--radius-control)] border border-border bg-canvas px-3 text-xs font-medium text-ink hover:bg-surface-subtle"
+                    >
+                      {isFa ? 'علامت خوانده‌نشده' : 'Mark Unread'}
+                    </button>
+                    <button
+                      type="button"
+                      id="reader-delete-btn"
+                      class="inline-flex min-h-[40px] items-center rounded-[var(--radius-control)] border border-red-200 bg-red-50 px-3 text-xs font-semibold text-red-700 hover:bg-red-100"
+                    >
+                      {isFa ? 'حذف' : 'Delete'}
+                    </button>
+                  </div>
+                </div>
+
+                <div
+                  id="reader-body"
+                  class="flex-1 overflow-y-auto p-5 text-sm leading-7 text-ink"
+                  style="max-block-size: calc(100dvh - 300px);"
+                ></div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Compose Modal -->
+          <dialog id="compose-dialog" class="cert-dialog w-full max-w-2xl" aria-labelledby="compose-title">
+            <div class="flex items-center justify-between border-b border-border bg-surface px-5 py-4">
+              <h2 id="compose-title" class="text-base font-bold text-ink">
+                {isFa ? 'ارسال ایمیل جدید' : 'Compose New Email'}
+              </h2>
+              <button
+                type="button"
+                id="close-compose-btn"
+                aria-label={isFa ? 'بستن' : 'Close'}
+                class="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-[var(--radius-control)] border border-border bg-canvas text-ink hover:bg-surface-subtle"
+              >
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+
+            <form id="compose-form" class="flex flex-col gap-4 bg-surface p-5" novalidate>
+              <input type="hidden" name="inReplyTo" id="compose-in-reply-to" />
+              <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div>
+                  <label for="compose-to" class="block text-xs font-semibold text-ink">{isFa ? 'گیرنده (To)' : 'To'}</label>
+                  <input
+                    id="compose-to"
+                    name="to"
+                    type="text"
+                    dir="ltr"
+                    required
+                    placeholder="recipient@example.com"
+                    class="mt-1 block min-h-[44px] w-full rounded-[var(--radius-control)] border border-border-strong bg-canvas px-3 text-sm text-ink focus:border-accent focus:bg-surface"
+                  />
+                </div>
+                <div>
+                  <label for="compose-cc" class="block text-xs font-semibold text-ink">{isFa ? 'رونوشت (CC - اختیاری)' : 'CC (optional)'}</label>
+                  <input
+                    id="compose-cc"
+                    name="cc"
+                    type="text"
+                    dir="ltr"
+                    placeholder="cc@example.com"
+                    class="mt-1 block min-h-[44px] w-full rounded-[var(--radius-control)] border border-border-strong bg-canvas px-3 text-sm text-ink focus:border-accent focus:bg-surface"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="compose-subject" class="block text-xs font-semibold text-ink">{isFa ? 'موضوع' : 'Subject'}</label>
+                <input
+                  id="compose-subject"
+                  name="subject"
+                  type="text"
+                  required
+                  class="mt-1 block min-h-[44px] w-full rounded-[var(--radius-control)] border border-border-strong bg-canvas px-3 text-sm text-ink focus:border-accent focus:bg-surface"
+                />
+              </div>
+
+              <div>
+                <label for="compose-text" class="block text-xs font-semibold text-ink">{isFa ? 'متن پیام' : 'Message'}</label>
+                <textarea
+                  id="compose-text"
+                  name="text"
+                  rows="7"
+                  required
+                  class="mt-1 block w-full rounded-[var(--radius-control)] border border-border-strong bg-canvas p-3 text-sm text-ink focus:border-accent focus:bg-surface"
+                ></textarea>
+              </div>
+
+              <p id="compose-error" role="alert" hidden class="rounded-[var(--radius-control)] border border-red-300 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-800"></p>
+              <p id="compose-status" role="status" hidden class="rounded-[var(--radius-control)] border border-accent/30 bg-accent-tint px-3.5 py-2.5 text-xs font-medium text-accent"></p>
+
+              <div class="flex items-center justify-end gap-2 pt-1">
+                <button
+                  type="button"
+                  id="cancel-compose-btn"
+                  class="inline-flex min-h-[44px] items-center rounded-[var(--radius-control)] border border-border bg-canvas px-4 text-sm font-medium text-ink hover:bg-surface-subtle"
+                >
+                  {isFa ? 'انصراف' : 'Cancel'}
+                </button>
+                <button
+                  type="submit"
+                  id="send-email-btn"
+                  class="btn-interactive inline-flex min-h-[44px] items-center rounded-[var(--radius-control)] bg-accent px-5 text-sm font-semibold text-white hover:bg-accent-hover disabled:opacity-60"
+                >
+                  {isFa ? 'ارسال ایمیل' : 'Send Email'}
+                </button>
+              </div>
+            </form>
+          </dialog>
+        </div>
+      )
+    }
+
+    <script>
+      // Login flow
+      const loginForm = document.getElementById('webmail-login-form');
+      if (loginForm instanceof HTMLFormElement) {
+        const errEl = document.getElementById('login-error');
+        const btnEl = document.getElementById('login-submit-btn');
+        loginForm.addEventListener('submit', async (event) => {
+          event.preventDefault();
+          const data = new FormData(loginForm);
+          const email = String(data.get('email') || '').trim();
+          const password = String(data.get('password') || '');
+          if (errEl) errEl.hidden = true;
+          if (btnEl instanceof HTMLButtonElement) btnEl.disabled = true;
+
+          try {
+            const res = await fetch('/api/webmail/login', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ email, password }),
+            });
+            const json = await res.json();
+            if (!res.ok) {
+              if (errEl) {
+                errEl.textContent = json.error || 'Authentication failed.';
+                errEl.hidden = false;
+              }
+              return;
+            }
+            window.location.reload();
+          } catch {
+            if (errEl) {
+              errEl.textContent = 'Network error. Please try again.';
+              errEl.hidden = false;
+            }
+          } finally {
+            if (btnEl instanceof HTMLButtonElement) btnEl.disabled = false;
+          }
+        });
+      }
+
+      // Authenticated webmail client
+      const appEl = document.getElementById('webmail-app');
+      if (appEl) {
+        const isFa = appEl.getAttribute('data-locale') === 'fa';
+        let currentFolder = 'inbox';
+        let currentQuery = '';
+        let currentMessage = null;
+
+        const listEl = document.getElementById('mail-list');
+        const searchInput = document.getElementById('mail-search-input');
+        const readerEmpty = document.getElementById('mail-reader-empty');
+        const readerEl = document.getElementById('mail-reader');
+        const subjectEl = document.getElementById('reader-subject');
+        const fromEl = document.getElementById('reader-from');
+        const toEl = document.getElementById('reader-to');
+        const ccWrap = document.getElementById('reader-cc-wrap');
+        const ccEl = document.getElementById('reader-cc');
+        const dateEl = document.getElementById('reader-date');
+        const bodyEl = document.getElementById('reader-body');
+        const replyBtn = document.getElementById('reader-reply-btn');
+        const toggleReadBtn = document.getElementById('reader-toggle-read-btn');
+        const deleteBtn = document.getElementById('reader-delete-btn');
+        const refreshBtn = document.getElementById('refresh-mail-btn');
+        const logoutBtn = document.getElementById('logout-btn');
+
+        const composeDialog = document.getElementById('compose-dialog');
+        const openComposeBtn = document.getElementById('open-compose-btn');
+        const closeComposeBtn = document.getElementById('close-compose-btn');
+        const cancelComposeBtn = document.getElementById('cancel-compose-btn');
+        const composeForm = document.getElementById('compose-form');
+        const composeError = document.getElementById('compose-error');
+        const composeStatus = document.getElementById('compose-status');
+        const sendEmailBtn = document.getElementById('send-email-btn');
+
+        const countUnread = document.querySelector('[data-count-unread]');
+        const countSent = document.querySelector('[data-count-sent]');
+        const countTrash = document.querySelector('[data-count-trash]');
+
+        function escapeHtml(str) {
+          return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;');
+        }
+
+        function formatDate(iso) {
+          try {
+            return new Intl.DateTimeFormat(isFa ? 'fa-IR' : 'en-US', {
+              dateStyle: 'medium',
+              timeStyle: 'short',
+            }).format(new Date(iso));
+          } catch {
+            return iso;
+          }
+        }
+
+        async function loadMessages() {
+          if (!listEl) return;
+          listEl.innerHTML = `<p class="p-6 text-center text-sm text-ink-muted">${isFa ? 'در حال بارگذاری...' : 'Loading...'}</p>`;
+          try {
+            const params = new URLSearchParams({ folder: currentFolder });
+            if (currentQuery) params.set('q', currentQuery);
+            const res = await fetch(`/api/webmail/messages?${params.toString()}`);
+            if (res.status === 401) {
+              window.location.reload();
+              return;
+            }
+            const data = await res.json();
+            if (countUnread) countUnread.textContent = String(data.counts?.unread ?? 0);
+            if (countSent) countSent.textContent = String(data.counts?.sent ?? 0);
+            if (countTrash) countTrash.textContent = String(data.counts?.trash ?? 0);
+
+            const items = data.items || [];
+            if (items.length === 0) {
+              listEl.innerHTML = `<p class="p-6 text-center text-sm text-ink-muted">${isFa ? 'پیامی در این پوشه وجود ندارد.' : 'No messages in this folder.'}</p>`;
+              return;
+            }
+
+            listEl.innerHTML = '';
+            items.forEach((msg) => {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              const isSelected = currentMessage && currentMessage.id === msg.id;
+              btn.className = [
+                'flex w-full flex-col gap-1 p-4 text-start transition-colors hover:bg-surface-subtle/70',
+                isSelected ? 'bg-accent-tint/60' : '',
+              ].join(' ');
+              const peer = currentFolder === 'sent' ? msg.to_addr : (msg.from_name || msg.from_addr);
+              btn.innerHTML = `
+                <div class="flex items-center justify-between gap-2">
+                  <span class="flex items-center gap-2 truncate text-xs ${msg.is_read ? 'font-medium text-ink-muted' : 'font-bold text-ink'}">
+                    ${msg.is_read ? '' : '<span class="inline-block h-2 w-2 shrink-0 rounded-full bg-accent"></span>'}
+                    <span dir="ltr" class="truncate">${escapeHtml(peer)}</span>
+                  </span>
+                  <span class="shrink-0 text-[11px] text-ink-muted tabular-nums">${escapeHtml(formatDate(msg.created_at))}</span>
+                </div>
+                <p class="truncate text-sm ${msg.is_read ? 'font-medium text-ink' : 'font-bold text-ink'}">${escapeHtml(msg.subject)}</p>
+                <p class="truncate text-xs text-ink-muted">${escapeHtml(msg.text_body || '')}</p>
+              `;
+              btn.addEventListener('click', () => openMessage(msg.id));
+              listEl.appendChild(btn);
+            });
+          } catch {
+            listEl.innerHTML = `<p class="p-6 text-center text-sm text-red-700">${isFa ? 'خطا در دریافت پیام‌ها.' : 'Failed to load messages.'}</p>`;
+          }
+        }
+
+        async function openMessage(id) {
+          const res = await fetch(`/api/webmail/messages/${encodeURIComponent(id)}`);
+          if (!res.ok) return;
+          const { message } = await res.json();
+          currentMessage = message;
+
+          if (readerEmpty) readerEmpty.hidden = true;
+          if (readerEl) readerEl.hidden = false;
+          if (subjectEl) subjectEl.textContent = message.subject;
+          if (fromEl) fromEl.textContent = message.from_name ? `${message.from_name} <${message.from_addr}>` : message.from_addr;
+          if (toEl) toEl.textContent = message.to_addr;
+          if (ccWrap && ccEl) {
+            ccWrap.hidden = !message.cc_addr;
+            ccEl.textContent = message.cc_addr || '';
+          }
+          if (dateEl) dateEl.textContent = formatDate(message.created_at);
+          if (bodyEl) {
+            if (message.html_body) {
+              bodyEl.innerHTML = message.html_body;
+            } else {
+              bodyEl.innerHTML = `<pre class="whitespace-pre-wrap font-sans text-sm leading-7 text-ink">${escapeHtml(message.text_body || '')}</pre>`;
+            }
+          }
+          loadMessages();
+        }
+
+        document.querySelectorAll('[data-folder-btn]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const folder = btn.getAttribute('data-folder-btn');
+            if (!folder) return;
+            currentFolder = folder;
+            currentMessage = null;
+            if (readerEmpty) readerEmpty.hidden = false;
+            if (readerEl) readerEl.hidden = true;
+
+            document.querySelectorAll('[data-folder-btn]').forEach((b) => {
+              const active = b.getAttribute('data-folder-btn') === folder;
+              b.setAttribute('aria-pressed', String(active));
+              b.classList.toggle('border-accent', active);
+              b.classList.toggle('bg-accent-tint', active);
+              b.classList.toggle('text-accent', active);
+              b.classList.toggle('font-semibold', active);
+              b.classList.toggle('border-border', !active);
+              b.classList.toggle('bg-surface', !active);
+              b.classList.toggle('text-ink', !active);
+            });
+            loadMessages();
+          });
+        });
+
+        let searchTimer;
+        if (searchInput instanceof HTMLInputElement) {
+          searchInput.addEventListener('input', () => {
+            clearTimeout(searchTimer);
+            searchTimer = setTimeout(() => {
+              currentQuery = searchInput.value.trim();
+              loadMessages();
+            }, 240);
+          });
+        }
+
+        if (refreshBtn) refreshBtn.addEventListener('click', () => loadMessages());
+
+        if (logoutBtn) {
+          logoutBtn.addEventListener('click', async () => {
+            await fetch('/api/webmail/logout', { method: 'POST' });
+            window.location.reload();
+          });
+        }
+
+        if (toggleReadBtn) {
+          toggleReadBtn.addEventListener('click', async () => {
+            if (!currentMessage) return;
+            await fetch(`/api/webmail/messages/${encodeURIComponent(currentMessage.id)}`, {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ is_read: false }),
+            });
+            loadMessages();
+          });
+        }
+
+        if (deleteBtn) {
+          deleteBtn.addEventListener('click', async () => {
+            if (!currentMessage) return;
+            await fetch(`/api/webmail/messages/${encodeURIComponent(currentMessage.id)}`, {
+              method: 'DELETE',
+            });
+            currentMessage = null;
+            if (readerEmpty) readerEmpty.hidden = false;
+            if (readerEl) readerEl.hidden = true;
+            loadMessages();
+          });
+        }
+
+        function openCompose(prefill = {}) {
+          if (!(composeDialog instanceof HTMLDialogElement)) return;
+          const toInput = document.getElementById('compose-to');
+          const ccInput = document.getElementById('compose-cc');
+          const subjInput = document.getElementById('compose-subject');
+          const textInput = document.getElementById('compose-text');
+          const replyInput = document.getElementById('compose-in-reply-to');
+          if (toInput instanceof HTMLInputElement) toInput.value = prefill.to || '';
+          if (ccInput instanceof HTMLInputElement) ccInput.value = prefill.cc || '';
+          if (subjInput instanceof HTMLInputElement) subjInput.value = prefill.subject || '';
+          if (textInput instanceof HTMLTextAreaElement) textInput.value = prefill.text || '';
+          if (replyInput instanceof HTMLInputElement) replyInput.value = prefill.inReplyTo || '';
+          if (composeError) composeError.hidden = true;
+          if (composeStatus) composeStatus.hidden = true;
+          composeDialog.showModal();
+        }
+
+        if (openComposeBtn) openComposeBtn.addEventListener('click', () => openCompose());
+        if (replyBtn) {
+          replyBtn.addEventListener('click', () => {
+            if (!currentMessage) return;
+            const subj = currentMessage.subject.startsWith('Re:') ? currentMessage.subject : `Re: ${currentMessage.subject}`;
+            openCompose({
+              to: currentMessage.from_addr,
+              subject: subj,
+              inReplyTo: currentMessage.message_id || '',
+            });
+          });
+        }
+
+        [closeComposeBtn, cancelComposeBtn].forEach((btn) => {
+          if (btn && composeDialog instanceof HTMLDialogElement) {
+            btn.addEventListener('click', () => composeDialog.close());
+          }
+        });
+
+        if (composeForm instanceof HTMLFormElement) {
+          composeForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const fd = new FormData(composeForm);
+            if (composeError) composeError.hidden = true;
+            if (composeStatus) composeStatus.hidden = true;
+            if (sendEmailBtn instanceof HTMLButtonElement) sendEmailBtn.disabled = true;
+
+            try {
+              const res = await fetch('/api/webmail/send', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  to: fd.get('to'),
+                  cc: fd.get('cc'),
+                  subject: fd.get('subject'),
+                  text: fd.get('text'),
+                  inReplyTo: fd.get('inReplyTo'),
+                }),
+              });
+              const json = await res.json();
+              if (!res.ok) {
+                if (composeError) {
+                  composeError.textContent = json.error || 'Failed to send email.';
+                  composeError.hidden = false;
+                }
+                return;
+              }
+              if (composeStatus) {
+                composeStatus.textContent = isFa ? 'ایمیل با موفقیت ارسال شد.' : 'Email sent successfully.';
+                composeStatus.hidden = false;
+              }
+              setTimeout(() => {
+                if (composeDialog instanceof HTMLDialogElement) composeDialog.close();
+                loadMessages();
+              }, 700);
+            } catch {
+              if (composeError) {
+                composeError.textContent = isFa ? 'خطا در ارتباط با سرور.' : 'Network error while sending email.';
+                composeError.hidden = false;
+              }
+            } finally {
+              if (sendEmailBtn instanceof HTMLButtonElement) sendEmailBtn.disabled = false;
+            }
+          });
+        }
+
+        loadMessages();
+      }
+    </script>
+  </body>
+</html>

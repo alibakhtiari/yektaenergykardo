@@ -1,0 +1,259 @@
+---
+import { windTurbineModels, windTurbineCommonSpecs } from '../data/company';
+
+interface Props {
+  showFullTable?: boolean;
+}
+
+const { showFullTable = true } = Astro.props;
+const defaultModel = windTurbineModels[3]; // WT-5K balanced default
+---
+
+<div class="flex flex-col gap-8" data-turbine-explorer>
+  <div class="rounded-[var(--radius-outer)] border border-border bg-surface p-5 sm:p-7">
+    <div class="flex flex-col gap-4 border-b border-border pb-5 lg:flex-row lg:items-center lg:justify-between">
+      <div>
+        <h3 class="text-lg font-bold text-ink sm:text-xl">انتخاب و بررسی مدل توربین بادی محور عمودی</h3>
+        <p class="mt-1 text-sm text-ink-muted">
+          برای مشاهده مشخصات فنی هر ظرفیت از ۱ تا ۲۰ کیلووات، مدل مورد نظر را انتخاب کنید.
+        </p>
+      </div>
+      <div
+        role="tablist"
+        aria-label="مدل‌های توربین بادی"
+        class="flex flex-wrap gap-2"
+      >
+        {
+          windTurbineModels.map((item) => {
+            const selected = item.model === defaultModel.model;
+            return (
+              <button
+                type="button"
+                role="tab"
+                aria-selected={selected ? 'true' : 'false'}
+                data-model-btn={item.model}
+                class:list={[
+                  'min-h-[44px] rounded-[var(--radius-control)] border px-3.5 text-sm font-semibold tabular-nums',
+                  selected
+                    ? 'border-accent bg-accent text-white'
+                    : 'border-border bg-canvas text-ink hover:border-border-strong hover:bg-surface-subtle',
+                ]}
+              >
+                <span dir="ltr">{item.model}</span>
+              </button>
+            );
+          })
+        }
+      </div>
+    </div>
+
+    <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div class="flex flex-col justify-between rounded-[var(--radius-card)] border border-border bg-surface-subtle/60 p-5 lg:col-span-4">
+        <div>
+          <div class="flex items-baseline justify-between gap-2">
+            <span class="text-sm font-medium text-ink-muted">مدل انتخاب‌شده</span>
+            <span
+              dir="ltr"
+              data-spec-model
+              class="rounded-[var(--radius-badge)] bg-accent-tint px-2.5 py-1 text-sm font-bold text-accent tabular-nums"
+            >
+              {defaultModel.model}
+            </span>
+          </div>
+
+          <div class="mt-5 flex items-baseline gap-2">
+            <span dir="ltr" data-spec-rated class="text-3xl font-bold text-ink sm:text-4xl tabular-nums">
+              {defaultModel.ratedPower}
+            </span>
+            <span class="text-sm text-ink-muted">توان نامی مجاز</span>
+          </div>
+          <p class="mt-1 text-sm text-ink-muted tabular-nums">
+            حداکثر توان خروجی:{' '}
+            <strong dir="ltr" data-spec-max class="font-semibold text-ink">{defaultModel.maxPower}</strong>
+          </p>
+        </div>
+
+        <div class="mt-6 border-t border-border pt-4">
+          <a
+            href="/contact"
+            class="btn-interactive flex min-h-[44px] w-full items-center justify-center rounded-[var(--radius-control)] bg-accent px-4 text-sm font-semibold text-white hover:bg-accent-hover"
+          >
+            استعلام مهندسی این مدل
+          </a>
+        </div>
+      </div>
+
+      <dl class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:col-span-8">
+        <div class="rounded-[var(--radius-card)] border border-border bg-canvas/60 p-4">
+          <dt class="text-xs text-ink-muted">قطر توربین</dt>
+          <dd dir="ltr" data-spec-diameter class="mt-1.5 text-end text-lg font-bold text-ink tabular-nums">
+            {defaultModel.diameter}
+          </dd>
+        </div>
+        <div class="rounded-[var(--radius-card)] border border-border bg-canvas/60 p-4">
+          <dt class="text-xs text-ink-muted">ارتفاع پره‌ها</dt>
+          <dd dir="ltr" data-spec-height class="mt-1.5 text-end text-lg font-bold text-ink tabular-nums">
+            {defaultModel.bladeHeight}
+          </dd>
+        </div>
+        <div class="rounded-[var(--radius-card)] border border-border bg-canvas/60 p-4">
+          <dt class="text-xs text-ink-muted">تعداد پره‌ها</dt>
+          <dd data-spec-blades class="mt-1.5 text-lg font-bold text-ink tabular-nums">
+            {defaultModel.bladeCount} عدد
+          </dd>
+        </div>
+        <div class="rounded-[var(--radius-card)] border border-border bg-canvas/60 p-4">
+          <dt class="text-xs text-ink-muted">ولتاژ خروجی مجاز</dt>
+          <dd dir="ltr" data-spec-voltage class="mt-1.5 text-end text-base font-bold text-ink tabular-nums">
+            {defaultModel.outputVoltage}
+          </dd>
+        </div>
+        <div class="rounded-[var(--radius-card)] border border-border bg-canvas/60 p-4">
+          <dt class="text-xs text-ink-muted">وزن بدون برج</dt>
+          <dd dir="ltr" data-spec-weight class="mt-1.5 text-end text-lg font-bold text-ink tabular-nums">
+            {defaultModel.weightWithoutTower}
+          </dd>
+        </div>
+        <div class="rounded-[var(--radius-card)] border border-border bg-canvas/60 p-4">
+          <dt class="text-xs text-ink-muted">سرعت باد (شروع / مجاز / ایمن)</dt>
+          <dd dir="ltr" data-spec-winds class="mt-1.5 text-end text-sm font-bold text-ink tabular-nums">
+            {defaultModel.cutInSpeed} / {defaultModel.ratedWindSpeed} / {defaultModel.survivalWindSpeed}
+          </dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="mt-6 grid grid-cols-1 gap-3 border-t border-border pt-5 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        windTurbineCommonSpecs.map((spec) => (
+          <div class="flex flex-col gap-0.5 text-sm">
+            <span class="text-xs text-ink-muted">{spec.label}</span>
+            <span class="font-medium text-ink">{spec.value}</span>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  {
+    showFullTable && (
+      <div class="rounded-[var(--radius-outer)] border border-border bg-surface">
+        <div class="border-b border-border px-5 py-4 sm:px-6">
+          <h3 class="text-base font-bold text-ink sm:text-lg">جدول کامل مقایسه پارامترهای توربین‌های بادی</h3>
+          <p class="mt-0.5 text-xs text-ink-muted">
+            مقادیر فنی مطابق کاتالوگ مهندسی شرکت یکتا انرژی سبز کاردو (جنس پره‌ها: آلومینیوم - فولاد، حداکثر دور: ۵۰۰ دور در دقیقه)
+          </p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[680px] border-collapse text-start text-sm tabular-nums">
+            <thead>
+              <tr class="border-b border-border bg-surface-subtle text-ink">
+                <th scope="col" class="px-4 py-3.5 text-start font-semibold">مدل</th>
+                <th scope="col" class="px-4 py-3.5 text-start font-semibold">توان نامی</th>
+                <th scope="col" class="px-4 py-3.5 text-start font-semibold">توان ماکزیمم</th>
+                <th scope="col" class="px-4 py-3.5 text-start font-semibold">قطر توربین</th>
+                <th scope="col" class="px-4 py-3.5 text-start font-semibold">ارتفاع پره‌ها</th>
+                <th scope="col" class="px-4 py-3.5 text-start font-semibold">تعداد پره</th>
+                <th scope="col" class="px-4 py-3.5 text-start font-semibold">ولتاژ خروجی</th>
+                <th scope="col" class="px-4 py-3.5 text-start font-semibold">وزن بدون برج</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border">
+              {
+                windTurbineModels.map((row) => {
+                  const selected = row.model === defaultModel.model;
+                  return (
+                    <tr
+                      data-table-row={row.model}
+                      class:list={[
+                        'cursor-pointer transition-colors hover:bg-accent-tint/50',
+                        selected ? 'bg-accent-tint/70' : '',
+                      ]}
+                    >
+                      <th scope="row" class="px-4 py-3.5 text-start font-bold text-accent">
+                        <span dir="ltr">{row.model}</span>
+                      </th>
+                      <td class="px-4 py-3.5"><span dir="ltr">{row.ratedPower}</span></td>
+                      <td class="px-4 py-3.5"><span dir="ltr">{row.maxPower}</span></td>
+                      <td class="px-4 py-3.5"><span dir="ltr">{row.diameter}</span></td>
+                      <td class="px-4 py-3.5"><span dir="ltr">{row.bladeHeight}</span></td>
+                      <td class="px-4 py-3.5">{row.bladeCount}</td>
+                      <td class="px-4 py-3.5"><span dir="ltr">{row.outputVoltage}</span></td>
+                      <td class="px-4 py-3.5"><span dir="ltr">{row.weightWithoutTower}</span></td>
+                    </tr>
+                  );
+                })
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    )
+  }
+</div>
+
+<script define:vars={{ windTurbineModels }}>
+  document.querySelectorAll('[data-turbine-explorer]').forEach((root) => {
+    const buttons = root.querySelectorAll('[data-model-btn]');
+    const rows = root.querySelectorAll('[data-table-row]');
+
+    const fields = {
+      model: root.querySelector('[data-spec-model]'),
+      rated: root.querySelector('[data-spec-rated]'),
+      max: root.querySelector('[data-spec-max]'),
+      diameter: root.querySelector('[data-spec-diameter]'),
+      height: root.querySelector('[data-spec-height]'),
+      blades: root.querySelector('[data-spec-blades]'),
+      voltage: root.querySelector('[data-spec-voltage]'),
+      weight: root.querySelector('[data-spec-weight]'),
+      winds: root.querySelector('[data-spec-winds]'),
+    };
+
+    function selectModel(modelCode) {
+      const found = windTurbineModels.find((m) => m.model === modelCode);
+      if (!found) return;
+
+      if (fields.model) fields.model.textContent = found.model;
+      if (fields.rated) fields.rated.textContent = found.ratedPower;
+      if (fields.max) fields.max.textContent = found.maxPower;
+      if (fields.diameter) fields.diameter.textContent = found.diameter;
+      if (fields.height) fields.height.textContent = found.bladeHeight;
+      if (fields.blades) fields.blades.textContent = `${found.bladeCount} عدد`;
+      if (fields.voltage) fields.voltage.textContent = found.outputVoltage;
+      if (fields.weight) fields.weight.textContent = found.weightWithoutTower;
+      if (fields.winds) {
+        fields.winds.textContent = `${found.cutInSpeed} / ${found.ratedWindSpeed} / ${found.survivalWindSpeed}`;
+      }
+
+      buttons.forEach((btn) => {
+        const active = btn.getAttribute('data-model-btn') === modelCode;
+        btn.setAttribute('aria-selected', String(active));
+        btn.classList.toggle('border-accent', active);
+        btn.classList.toggle('bg-accent', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-border', !active);
+        btn.classList.toggle('bg-canvas', !active);
+        btn.classList.toggle('text-ink', !active);
+      });
+
+      rows.forEach((row) => {
+        const active = row.getAttribute('data-table-row') === modelCode;
+        row.classList.toggle('bg-accent-tint/70', active);
+      });
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const code = btn.getAttribute('data-model-btn');
+        if (code) selectModel(code);
+      });
+    });
+
+    rows.forEach((row) => {
+      row.addEventListener('click', () => {
+        const code = row.getAttribute('data-table-row');
+        if (code) selectModel(code);
+      });
+    });
+  });
+</script>

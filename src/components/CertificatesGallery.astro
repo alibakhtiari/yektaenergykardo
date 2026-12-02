@@ -1,0 +1,155 @@
+---
+import { Image, getImage } from 'astro:assets';
+import certTechPark from '../assets/images/cert-tech-park.png';
+import certLicense from '../assets/images/cert-establishment-license.png';
+import certAward from '../assets/images/cert-energy-award.jpg';
+import docStatute from '../assets/images/doc-statute.jpg';
+
+const techParkFull = await getImage({ src: certTechPark, format: 'webp', width: 1200 });
+const licenseFull = await getImage({ src: certLicense, format: 'webp', width: 1200 });
+const awardFull = await getImage({ src: certAward, format: 'webp', width: 1200 });
+const statuteFull = await getImage({ src: docStatute, format: 'webp', width: 1200 });
+
+const credentials = [
+  {
+    id: 'tech-park',
+    title: 'مجوز واحد فناوری',
+    issuer: 'پارک علم و فناوری کردستان',
+    code: 'شماره ۱۴۰۴۲۱۲۰۰۴۲۹۳',
+    summary: 'مجوز فعالیت به‌عنوان واحد فناور در زمینه تخصصی ماشین‌آلات و تجهیزات پیشرفته (قرارداد شماره ۰۱/۲۳۲/ص).',
+    image: certTechPark,
+    fullSrc: techParkFull.src,
+    alt: 'مجوز واحد فناوری شرکت یکتا انرژی سبز کاردو از پارک علم و فناوری کردستان',
+  },
+  {
+    id: 'establishment-license',
+    title: 'جواز تاسیس واحد صنعتی',
+    issuer: 'وزارت صنعت، معدن و تجارت استان کردستان',
+    code: 'شماره ۳۹۹/۲۸۷۸۵ | مورخ ۱۴۰۲/۱۱/۳۰',
+    summary: 'ویژه تولید، طراحی و مونتاژ توربین بادی با ظرفیت سالیانه ۱۰۰ دستگاه در شهرستان سنندج.',
+    image: certLicense,
+    fullSrc: licenseFull.src,
+    alt: 'جواز تاسیس تولید، طراحی و مونتاژ توربین بادی وزارت صمت',
+  },
+  {
+    id: 'energy-award',
+    title: 'گواهینامه طرح برگزیده و نشان برنز',
+    issuer: 'وزارت نفت | شورای عالی انرژی کشور',
+    code: 'شماره ۱۴۶۲۹۳ | مورخ ۱۴۰۳/۰۳/۲۳',
+    summary: 'کسب نشان برنز اولین رتبه‌بندی شرکت‌ها و فعالان متخصص حوزه مدیریت بهینه‌سازی مصرف انرژی.',
+    image: certAward,
+    fullSrc: awardFull.src,
+    alt: 'گواهینامه طرح برگزیده و نشان برنز مدیریت بهینه‌سازی مصرف انرژی وزارت نفت',
+  },
+  {
+    id: 'statute',
+    title: 'اساسنامه رسمی شرکت',
+    issuer: 'اداره ثبت شرکت‌ها و موسسات غیرتجاری سنندج',
+    code: 'شماره ثبت ۱۰۵۲۸ | شناسه ملی ۱۴۰۰۶۱۳۶۶۶۲',
+    summary: 'اساسنامه شرکت یکتا انرژی سبز کاردو (با مسئولیت محدود) ثبت‌شده در سال ۱۳۹۵ با موضوع فعالیت انرژی‌های تجدیدپذیر و بهینه‌سازی مصرف انرژی.',
+    image: docStatute,
+    fullSrc: statuteFull.src,
+    alt: 'اساسنامه رسمی شرکت یکتا انرژی سبز کاردو',
+  },
+];
+---
+
+<div class="grid grid-cols-1 gap-6 sm:grid-cols-2" data-cert-gallery>
+  {
+    credentials.map((cred) => (
+      <article class="flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface">
+        <button
+          type="button"
+          data-open-cert
+          data-cert-src={cred.fullSrc}
+          data-cert-title={cred.title}
+          data-cert-issuer={cred.issuer}
+          data-cert-code={cred.code}
+          aria-label={`بزرگ‌نمایی سند ${cred.title}`}
+          class="group relative block aspect-[16/11] w-full overflow-hidden border-b border-border bg-surface-subtle p-3 text-start focus-visible:outline-offset-[-3px]"
+        >
+          <Image
+            src={cred.image}
+            alt={cred.alt}
+            width={640}
+            class="h-full w-full rounded-[var(--radius-media)] object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+            loading="lazy"
+          />
+          <span class="absolute bottom-3 start-3 inline-flex items-center gap-1.5 rounded-[var(--radius-badge)] bg-surface/95 px-2.5 py-1.5 text-xs font-semibold text-ink shadow-xs border border-border">
+            <svg class="h-3.5 w-3.5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path stroke-linecap="round" d="m21 21-4.3-4.3M11 8v6M8 11h6" />
+            </svg>
+            مشاهده با وضوح کامل
+          </span>
+        </button>
+
+        <div class="flex flex-1 flex-col justify-between gap-3 p-5">
+          <div>
+            <h3 class="text-base font-bold text-ink">{cred.title}</h3>
+            <p class="mt-1 text-xs font-medium text-accent">{cred.issuer}</p>
+            <p class="mt-2.5 text-sm leading-7 text-ink-muted">{cred.summary}</p>
+          </div>
+          <p class="border-t border-border pt-3 text-xs text-ink-muted tabular-nums">{cred.code}</p>
+        </div>
+      </article>
+    ))
+  }
+</div>
+
+<dialog id="cert-lightbox" class="cert-dialog" aria-labelledby="cert-dialog-title">
+  <div class="flex items-center justify-between gap-4 border-b border-border bg-surface px-5 py-4">
+    <div>
+      <h3 id="cert-dialog-title" class="text-base font-bold text-ink"></h3>
+      <p id="cert-dialog-meta" class="mt-0.5 text-xs text-ink-muted tabular-nums"></p>
+    </div>
+    <button
+      type="button"
+      id="cert-dialog-close"
+      aria-label="بستن پنجره سند"
+      class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[var(--radius-control)] border border-border bg-canvas text-ink hover:bg-surface-subtle"
+    >
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+  <div class="max-h-[76dvh] overflow-auto bg-surface-subtle p-4 sm:p-6">
+    <img
+      id="cert-dialog-img"
+      src=""
+      alt=""
+      class="mx-auto max-h-[70dvh] w-auto rounded-[var(--radius-media)] bg-white object-contain shadow-sm"
+    />
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('cert-lightbox') as HTMLDialogElement | null;
+  const imgEl = document.getElementById('cert-dialog-img') as HTMLImageElement | null;
+  const titleEl = document.getElementById('cert-dialog-title');
+  const metaEl = document.getElementById('cert-dialog-meta');
+  const closeBtn = document.getElementById('cert-dialog-close');
+
+  if (dialog && imgEl && titleEl && metaEl && closeBtn) {
+    document.querySelectorAll('[data-open-cert]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const src = btn.getAttribute('data-cert-src') || '';
+        const title = btn.getAttribute('data-cert-title') || '';
+        const issuer = btn.getAttribute('data-cert-issuer') || '';
+        const code = btn.getAttribute('data-cert-code') || '';
+
+        imgEl.src = src;
+        imgEl.alt = title;
+        titleEl.textContent = title;
+        metaEl.textContent = `${issuer} — ${code}`;
+        dialog.showModal();
+      });
+    });
+
+    closeBtn.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  }
+</script>

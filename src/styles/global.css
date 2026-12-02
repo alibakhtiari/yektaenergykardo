@@ -1,0 +1,129 @@
+@import "tailwindcss";
+@import "@fontsource-variable/vazirmatn";
+
+@theme {
+  --font-sans: "Vazirmatn Variable", "Vazirmatn", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+
+  --color-canvas: #F7F9F8;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #EDF2EF;
+  --color-surface-deep: #101E19;
+
+  --color-ink: #101E19;
+  --color-ink-muted: #465952;
+  --color-ink-on-dark: #F4F8F6;
+  --color-ink-on-dark-muted: #B6C7C0;
+
+  --color-accent: #0F6E43;
+  --color-accent-hover: #0A4F30;
+  --color-accent-tint: #E4F2EB;
+
+  --color-hydro: #1D5B79;
+  --color-hydro-tint: #E6F1F6;
+
+  --color-border: #D8E2DD;
+  --color-border-strong: #B9C9C1;
+
+  --radius-outer: 1rem;
+  --radius-card: 0.75rem;
+  --radius-media: 0.5rem;
+  --radius-control: 0.625rem;
+  --radius-badge: 0.375rem;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    overflow-x: clip;
+    scroll-behavior: smooth;
+    text-size-adjust: 100%;
+    caret-color: var(--color-accent);
+  }
+
+  body {
+    margin: 0;
+    min-block-size: 100dvh;
+    overflow-x: clip;
+    line-height: 1.8;
+    font-size: 1rem;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--color-accent-tint);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+    line-height: 1.35;
+    letter-spacing: 0;
+    color: var(--color-ink);
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  a, button {
+    transition-property: color, background-color, border-color, transform, opacity, box-shadow;
+    transition-duration: 180ms;
+    transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  button:active:not(:disabled),
+  a.btn-interactive:active {
+    transform: scale(0.98);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.site-container {
+  inline-size: min(100% - clamp(2rem, 5vw, 4rem), 1200px);
+  margin-inline: auto;
+}
+
+/* Native dialog styling for certificate lightbox */
+dialog.cert-dialog {
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-outer);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  max-inline-size: min(92vw, 960px);
+  max-block-size: 90dvh;
+  box-shadow: 0 24px 48px -12px rgba(16, 30, 25, 0.32);
+  overflow: hidden;
+}
+
+dialog.cert-dialog::backdrop {
+  background: rgba(16, 30, 25, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

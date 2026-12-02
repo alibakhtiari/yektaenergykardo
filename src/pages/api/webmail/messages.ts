@@ -1,6 +1,9 @@
 import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
-import { getAuthenticatedSession } from '../../../lib/webmail-auth';
+import {
+  getAuthenticatedSession,
+  WEBMAIL_SECURITY_HEADERS,
+} from '../../../lib/webmail-auth';
 import { listEmails, type MailFolder } from '../../../lib/webmail-db';
 
 export const prerender = false;
@@ -12,7 +15,7 @@ export const GET: APIRoute = async ({ request }) => {
   if (!session) {
     return new Response(JSON.stringify({ error: 'Unauthorized' }), {
       status: 401,
-      headers: { 'Content-Type': 'application/json' },
+      headers: WEBMAIL_SECURITY_HEADERS,
     });
   }
 
@@ -23,7 +26,7 @@ export const GET: APIRoute = async ({ request }) => {
         items: [],
         counts: { inbox: 0, unread: 0, sent: 0, trash: 0 },
       }),
-      { status: 503, headers: { 'Content-Type': 'application/json' } }
+      { status: 503, headers: WEBMAIL_SECURITY_HEADERS }
     );
   }
 
@@ -35,9 +38,6 @@ export const GET: APIRoute = async ({ request }) => {
   const result = await listEmails(env.DB, session.email, folder, q);
   return new Response(JSON.stringify({ mailbox: session.email, folder, ...result }), {
     status: 200,
-    headers: {
-      'Content-Type': 'application/json',
-      'Cache-Control': 'no-store',
-    },
+    headers: WEBMAIL_SECURITY_HEADERS,
   });
 };

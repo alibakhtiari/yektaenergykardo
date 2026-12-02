@@ -11,6 +11,11 @@ const langParam = Astro.url.searchParams.get('lang');
 const locale = langParam === 'en' ? 'en' : 'fa';
 const dir = locale === 'fa' ? 'rtl' : 'ltr';
 const isFa = locale === 'fa';
+
+Astro.response.headers.set('X-Frame-Options', 'DENY');
+Astro.response.headers.set('X-Content-Type-Options', 'nosniff');
+Astro.response.headers.set('Referrer-Policy', 'no-referrer');
+Astro.response.headers.set('Cache-Control', 'no-store');
 ---
 
 <!doctype html>
@@ -521,10 +526,20 @@ const isFa = locale === 'fa';
           }
           if (dateEl) dateEl.textContent = formatDate(message.created_at);
           if (bodyEl) {
+            bodyEl.textContent = '';
             if (message.html_body) {
-              bodyEl.innerHTML = message.html_body;
+              const frame = document.createElement('iframe');
+              frame.setAttribute('sandbox', '');
+              frame.setAttribute('referrerpolicy', 'no-referrer');
+              frame.setAttribute('title', isFa ? 'متن پیام ایمیل' : 'Email message content');
+              frame.className = 'min-h-[380px] w-full rounded-lg border border-border bg-white';
+              frame.srcdoc = `<!doctype html><html><head><meta charset="utf-8"><style>body{margin:16px;font-family:system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.7;color:#101E19;word-break:break-word}img{max-width:100%;height:auto}a{color:#0F6E43}</style></head><body>${message.html_body}</body></html>`;
+              bodyEl.appendChild(frame);
             } else {
-              bodyEl.innerHTML = `<pre class="whitespace-pre-wrap font-sans text-sm leading-7 text-ink">${escapeHtml(message.text_body || '')}</pre>`;
+              const pre = document.createElement('pre');
+              pre.className = 'whitespace-pre-wrap font-sans text-sm leading-7 text-ink';
+              pre.textContent = message.text_body || '';
+              bodyEl.appendChild(pre);
             }
           }
           loadMessages();

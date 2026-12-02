@@ -1,6 +1,10 @@
 import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
-import { getAuthenticatedSession } from '../../../../lib/webmail-auth';
+import {
+  getAuthenticatedSession,
+  isSameOriginRequest,
+  WEBMAIL_SECURITY_HEADERS,
+} from '../../../../lib/webmail-auth';
 import { getEmailById, type MailFolder } from '../../../../lib/webmail-db';
 
 export const prerender = false;
@@ -10,13 +14,13 @@ export const GET: APIRoute = async ({ request, params }) => {
   if (!session) {
     return new Response(JSON.stringify({ error: 'Unauthorized' }), {
       status: 401,
-      headers: { 'Content-Type': 'application/json' },
+      headers: WEBMAIL_SECURITY_HEADERS,
     });
   }
   if (!env.DB || !params.id) {
     return new Response(JSON.stringify({ error: 'Not found' }), {
       status: 404,
-      headers: { 'Content-Type': 'application/json' },
+      headers: WEBMAIL_SECURITY_HEADERS,
     });
   }
 
@@ -24,7 +28,7 @@ export const GET: APIRoute = async ({ request, params }) => {
   if (!message) {
     return new Response(JSON.stringify({ error: 'Message not found' }), {
       status: 404,
-      headers: { 'Content-Type': 'application/json' },
+      headers: WEBMAIL_SECURITY_HEADERS,
     });
   }
 
@@ -37,25 +41,29 @@ export const GET: APIRoute = async ({ request, params }) => {
 
   return new Response(JSON.stringify({ message }), {
     status: 200,
-    headers: {
-      'Content-Type': 'application/json',
-      'Cache-Control': 'no-store',
-    },
+    headers: WEBMAIL_SECURITY_HEADERS,
   });
 };
 
 export const PATCH: APIRoute = async ({ request, params }) => {
+  if (!isSameOriginRequest(request)) {
+    return new Response(JSON.stringify({ error: 'Cross-origin request rejected.' }), {
+      status: 403,
+      headers: WEBMAIL_SECURITY_HEADERS,
+    });
+  }
+
   const session = await getAuthenticatedSession(request, env);
   if (!session) {
     return new Response(JSON.stringify({ error: 'Unauthorized' }), {
       status: 401,
-      headers: { 'Content-Type': 'application/json' },
+      headers: WEBMAIL_SECURITY_HEADERS,
     });
   }
   if (!env.DB || !params.id) {
     return new Response(JSON.stringify({ error: 'Bad request' }), {
       status: 400,
-      headers: { 'Content-Type': 'application/json' },
+      headers: WEBMAIL_SECURITY_HEADERS,
     });
   }
 
@@ -73,22 +81,29 @@ export const PATCH: APIRoute = async ({ request, params }) => {
 
   return new Response(JSON.stringify({ ok: true }), {
     status: 200,
-    headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+    headers: WEBMAIL_SECURITY_HEADERS,
   });
 };
 
 export const DELETE: APIRoute = async ({ request, params }) => {
+  if (!isSameOriginRequest(request)) {
+    return new Response(JSON.stringify({ error: 'Cross-origin request rejected.' }), {
+      status: 403,
+      headers: WEBMAIL_SECURITY_HEADERS,
+    });
+  }
+
   const session = await getAuthenticatedSession(request, env);
   if (!session) {
     return new Response(JSON.stringify({ error: 'Unauthorized' }), {
       status: 401,
-      headers: { 'Content-Type': 'application/json' },
+      headers: WEBMAIL_SECURITY_HEADERS,
     });
   }
   if (!env.DB || !params.id) {
     return new Response(JSON.stringify({ error: 'Bad request' }), {
       status: 400,
-      headers: { 'Content-Type': 'application/json' },
+      headers: WEBMAIL_SECURITY_HEADERS,
     });
   }
 
@@ -99,7 +114,7 @@ export const DELETE: APIRoute = async ({ request, params }) => {
   if (!existing) {
     return new Response(JSON.stringify({ error: 'Not found' }), {
       status: 404,
-      headers: { 'Content-Type': 'application/json' },
+      headers: WEBMAIL_SECURITY_HEADERS,
     });
   }
 
@@ -115,6 +130,6 @@ export const DELETE: APIRoute = async ({ request, params }) => {
 
   return new Response(JSON.stringify({ ok: true }), {
     status: 200,
-    headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+    headers: WEBMAIL_SECURITY_HEADERS,
   });
 };

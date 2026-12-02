@@ -1,10 +1,18 @@
 import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
+import { isSameOriginRequest, WEBMAIL_SECURITY_HEADERS } from '../../lib/webmail-auth';
 import { insertEmail } from '../../lib/webmail-db';
 
 export const prerender = false;
 
 export const POST: APIRoute = async ({ request }) => {
+  if (!isSameOriginRequest(request)) {
+    return new Response(JSON.stringify({ error: 'Cross-origin request rejected.' }), {
+      status: 403,
+      headers: WEBMAIL_SECURITY_HEADERS,
+    });
+  }
+
   try {
     const body = (await request.json()) as {
       name?: string;
@@ -19,25 +27,25 @@ export const POST: APIRoute = async ({ request }) => {
     if (body.website && body.website.trim().length > 0) {
       return new Response(JSON.stringify({ ok: true }), {
         status: 200,
-        headers: { 'Content-Type': 'application/json' },
+        headers: WEBMAIL_SECURITY_HEADERS,
       });
     }
 
-    const name = String(body.name || '').trim();
-    const phone = String(body.phone || '').trim();
-    const senderEmail = String(body.email || '').trim();
-    const topic = String(body.topic || 'Website Consultation Inquiry').trim();
-    const details = String(body.details || '').trim();
+    const name = String(body.name || '').trim().slice(0, 120);
+    const phone = String(body.phone || '').trim().slice(0, 40);
+    const senderEmail = String(body.email || '').trim().slice(0, 160);
+    const topic = String(body.topic || 'Website Consultation Inquiry').trim().slice(0, 200);
+    const details = String(body.details || '').trim().slice(0, 4000);
 
     if (!name || !phone || !details) {
       return new Response(
         JSON.stringify({ error: 'Name, phone, and project summary are required.' }),
-        { status: 400, headers: { 'Content-Type': 'application/json' } }
+        { status: 400, headers: WEBMAIL_SECURITY_HEADERS }
       );
     }
 
     const targetMailbox = (env.DEFAULT_MAILBOX || 'info@yektaenergykardo.ir').toLowerCase();
-    const subject = `[Website Inquiry] ${topic} — ${name}`;
+    const subject = `[Website Inquiry] ${topic} (${name})`;
     const textBody = [
       `Name: ${name}`,
       `Phone: ${phone}`,
@@ -82,18 +90,18 @@ export const POST: APIRoute = async ({ request }) => {
     if (!persisted && !emailed) {
       return new Response(
         JSON.stringify({ error: 'Mail storage and email delivery bindings are not configured yet.' }),
-        { status: 503, headers: { 'Content-Type': 'application/json' } }
+        { status: 503, headers: WEBMAIL_SECURITY_HEADERS }
       );
     }
 
     return new Response(JSON.stringify({ ok: true, persisted, emailed }), {
       status: 200,
-      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+      headers: WEBMAIL_SECURITY_HEADERS,
     });
   } catch {
-    return new Response(
-      JSON.stringify({ error: 'Invalid request payload.' }),
-      { status: 400, headers: { 'Content-Type': 'application/json' } }
-    );
+    return new Response(JSON.stringify({ error: 'Invalid request payload.' }), {
+      status: 400,
+      headers: WEBMAIL_SECURITY_HEADERS,
+    });
   }
 };

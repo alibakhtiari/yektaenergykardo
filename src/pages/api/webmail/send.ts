@@ -1,6 +1,10 @@
 import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
-import { getAuthenticatedSession } from '../../../lib/webmail-auth';
+import {
+  getAuthenticatedSession,
+  isSameOriginRequest,
+  WEBMAIL_SECURITY_HEADERS,
+} from '../../../lib/webmail-auth';
 import { insertEmail } from '../../../lib/webmail-db';
 
 export const prerender = false;
@@ -10,15 +14,23 @@ function parseAddressList(raw: string | undefined): string[] {
   return raw
     .split(',')
     .map((item) => item.trim())
-    .filter((item) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(item));
+    .filter((item) => item.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(item))
+    .slice(0, 20);
 }
 
 export const POST: APIRoute = async ({ request }) => {
+  if (!isSameOriginRequest(request)) {
+    return new Response(JSON.stringify({ error: 'Cross-origin request rejected.' }), {
+      status: 403,
+      headers: WEBMAIL_SECURITY_HEADERS,
+    });
+  }
+
   const session = await getAuthenticatedSession(request, env);
   if (!session) {
     return new Response(JSON.stringify({ error: 'Unauthorized' }), {
       status: 401,
-      headers: { 'Content-Type': 'application/json' },
+      headers: WEBMAIL_SECURITY_HEADERS,
     });
   }
 
@@ -27,7 +39,7 @@ export const POST: APIRoute = async ({ request }) => {
       JSON.stringify({
         error: 'Cloudflare send_email binding (EMAIL) is not configured.',
       }),
-      { status: 503, headers: { 'Content-Type': 'application/json' } }
+      { status: 503, headers: WEBMAIL_SECURITY_HEADERS }
     );
   }
 
@@ -42,14 +54,14 @@ export const POST: APIRoute = async ({ request }) => {
 
     const toList = parseAddressList(body.to);
     const ccList = parseAddressList(body.cc);
-    const subject = String(body.subject || '').trim();
-    const text = String(body.text || '').trim();
-    const inReplyTo = String(body.inReplyTo || '').trim();
+    const subject = String(body.subject || '').trim().slice(0, 300);
+    const text = String(body.text || '').trim().slice(0, 100_000);
+    const inReplyTo = String(body.inReplyTo || '').trim().replace(/[\r\n]/g, '').slice(0, 255);
 
     if (toList.length === 0 || !subject || !text) {
       return new Response(
         JSON.stringify({ error: 'Valid recipient email, subject, and message body are required.' }),
-        { status: 400, headers: { 'Content-Type': 'application/json' } }
+        { status: 400, headers: WEBMAIL_SECURITY_HEADERS }
       );
     }
 
@@ -92,13 +104,13 @@ export const POST: APIRoute = async ({ request }) => {
 
     return new Response(JSON.stringify({ ok: true, messageId: sentMessageId }), {
       status: 200,
-      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+      headers: WEBMAIL_SECURITY_HEADERS,
     });
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Failed to send email.';
     return new Response(JSON.stringify({ error: message }), {
       status: 500,
-      headers: { 'Content-Type': 'application/json' },
+      headers: WEBMAIL_SECURITY_HEADERS,
     });
   }
 };

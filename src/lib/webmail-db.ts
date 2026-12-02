@@ -28,15 +28,27 @@ export interface FolderCounts {
   trash: number;
 }
 
+const MAX_BODY_CHARS = 512_000;
+const MAX_SUBJECT_CHARS = 500;
+
+function truncate(value: string, max: number): string {
+  return value.length > max ? value.slice(0, max) : value;
+}
+
+function escapeLikePattern(query: string): string {
+  return query.replace(/[\\%_]/g, (ch) => `\\${ch}`);
+}
+
 export function sanitizeEmailHtml(rawHtml: string): string {
   if (!rawHtml) return '';
-  return rawHtml
+  return truncate(rawHtml, MAX_BODY_CHARS)
     .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
     .replace(/<style\b[^<]*(?:(?!<\/style>)<[^<]*)*<\/style>/gi, '')
-    .replace(/<(iframe|object|embed|form|meta|link|base)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
-    .replace(/<(iframe|object|embed|form|meta|link|base)\b[^>]*\/?>/gi, '')
+    .replace(/<(iframe|object|embed|form|meta|link|base|svg|math|applet)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
+    .replace(/<(iframe|object|embed|form|meta|link|base|svg|math|applet)\b[^>]*\/?>/gi, '')
     .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
-    .replace(/(href|src)\s*=\s*(['"])\s*javascript:[^'"]*\2/gi, '$1="#"');
+    .replace(/\ssrcdoc\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+    .replace(/(href|src)\s*=\s*(['"])\s*(javascript|vbscript|data):[^'"]*\2/gi, '$1="#"');
 }
 
 export async function insertEmail(
@@ -66,17 +78,17 @@ export async function insertEmail(
     )
     .bind(
       id,
-      params.mailbox.toLowerCase(),
+      truncate(params.mailbox.toLowerCase(), 254),
       params.folder,
-      params.fromAddr,
-      params.fromName ?? '',
-      params.toAddr,
-      params.ccAddr ?? '',
-      params.subject || '(No Subject)',
-      params.textBody ?? '',
-      params.htmlBody ?? '',
-      params.messageId ?? '',
-      params.inReplyTo ?? '',
+      truncate(params.fromAddr, 254),
+      truncate(params.fromName ?? '', 200),
+      truncate(params.toAddr, 1000),
+      truncate(params.ccAddr ?? '', 1000),
+      truncate(params.subject || '(No Subject)', MAX_SUBJECT_CHARS),
+      truncate(params.textBody ?? '', MAX_BODY_CHARS),
+      truncate(params.htmlBody ?? '', MAX_BODY_CHARS),
+      truncate(params.messageId ?? '', 255),
+      truncate(params.inReplyTo ?? '', 255),
       params.isRead ? 1 : 0
     )
     .run();
@@ -91,7 +103,8 @@ export async function listEmails(
   limit = 50
 ): Promise<{ items: StoredEmail[]; counts: FolderCounts }> {
   const normalized = mailbox.toLowerCase();
-  const trimmed = query.trim();
+  const trimmed = query.trim().slice(0, 120);
+  const safeLimit = Math.min(Math.max(limit, 1), 100);
 
   const itemsQuery = trimmed
     ? db
@@ -101,11 +114,16 @@ export async function listEmails(
                   message_id, in_reply_to, is_read, created_at
            FROM emails
            WHERE mailbox = ?1 AND folder = ?2
-             AND (subject LIKE ?3 OR from_addr LIKE ?3 OR to_addr LIKE ?3 OR text_body LIKE ?3)
+             AND (
+               subject LIKE ?3 ESCAPE '\\'
+               OR from_addr LIKE ?3 ESCAPE '\\'
+               OR to_addr LIKE ?3 ESCAPE '\\'
+               OR text_body LIKE ?3 ESCAPE '\\'
+             )
            ORDER BY created_at DESC
            LIMIT ?4`
         )
-        .bind(normalized, folder, `%${trimmed}%`, limit)
+        .bind(normalized, folder, `%${escapeLikePattern(trimmed)}%`, safeLimit)
     : db
         .prepare(
           `SELECT id, mailbox, folder, from_addr, from_name, to_addr, cc_addr,
@@ -116,7 +134,7 @@ export async function listEmails(
            ORDER BY created_at DESC
            LIMIT ?3`
         )
-        .bind(normalized, folder, limit);
+        .bind(normalized, folder, safeLimit);
 
   const countsQuery = db
     .prepare(

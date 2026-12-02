@@ -8,13 +8,31 @@ import { handle } from '@astrojs/cloudflare/handler';
 import PostalMime from 'postal-mime';
 import { insertEmail } from './lib/webmail-db';
 
+const MIME_LIMIT_ERRORS = new Set([
+  'EMAXNESTINGDEPTH',
+  'EMAXHEADERSIZE',
+  'EMAXPARTCOUNT',
+  'EMAXFORWARDEDADDRESSES',
+]);
+
 export default {
   async fetch(request: Request, env: CloudflareEnv, ctx: ExecutionContext): Promise<Response> {
     return handle(request, env, ctx);
   },
 
   async email(message: ForwardableEmailMessage, env: CloudflareEnv, _ctx: ExecutionContext): Promise<void> {
-    const parsed = await PostalMime.parse(message.raw);
+    let parsed;
+    try {
+      parsed = await PostalMime.parse(message.raw);
+    } catch (err) {
+      const code = err && typeof err === 'object' && 'code' in err ? String(err.code) : '';
+      if (MIME_LIMIT_ERRORS.has(code)) {
+        message.setReject('Message rejected: MIME structure exceeds safety limits.');
+        return;
+      }
+      throw err;
+    }
+
     const recipient = (message.to || env.DEFAULT_MAILBOX || 'info@yektaenergykardo.ir').toLowerCase();
     const fromAddr = parsed.from?.address || message.from || 'unknown@sender';
     const fromName = parsed.from?.name || '';

@@ -12,6 +12,14 @@ export interface WebmailSession {
   exp: number;
 }
 
+export const WEBMAIL_SECURITY_HEADERS: Record<string, string> = {
+  'Content-Type': 'application/json',
+  'Cache-Control': 'no-store',
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'no-referrer',
+};
+
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 
@@ -57,6 +65,19 @@ function timingSafeEqual(a: Uint8Array, b: Uint8Array): boolean {
   return diff === 0;
 }
 
+export function isSameOriginRequest(request: Request): boolean {
+  const origin = request.headers.get('origin');
+  const url = new URL(request.url);
+  if (origin) {
+    return origin === url.origin;
+  }
+  const secFetchSite = request.headers.get('sec-fetch-site');
+  if (secFetchSite && secFetchSite !== 'same-origin' && secFetchSite !== 'none') {
+    return false;
+  }
+  return true;
+}
+
 export async function hashPassword(password: string): Promise<string> {
   const salt = crypto.getRandomValues(new Uint8Array(16));
   const key = await crypto.subtle.importKey('raw', encoder.encode(password), 'PBKDF2', false, ['deriveBits']);
@@ -85,7 +106,6 @@ export async function verifyPassword(password: string, stored: string): Promise<
     return timingSafeEqual(new Uint8Array(derived), expected);
   }
 
-  // Constant-time comparison via SHA-256 digest when env secret stores plaintext for quick bootstrap
   const [a, b] = await Promise.all([
     crypto.subtle.digest('SHA-256', encoder.encode(password)),
     crypto.subtle.digest('SHA-256', encoder.encode(stored)),
@@ -178,7 +198,6 @@ export async function authenticateMailbox(
   const email = emailInput.trim().toLowerCase();
   if (!email || !password) return null;
 
-  // 1. Check D1 mailboxes table if bound
   if (env.DB) {
     try {
       const row = await env.DB.prepare('SELECT email, password_hash FROM mailboxes WHERE lower(email) = ?1')
@@ -192,7 +211,6 @@ export async function authenticateMailbox(
     }
   }
 
-  // 2. Check Cloudflare secret WEBMAIL_USERS JSON map: {"info@yektaenergykardo.ir":"<password-or-pbkdf2-hash>"}
   if (env.WEBMAIL_USERS) {
     try {
       const users = JSON.parse(env.WEBMAIL_USERS) as Record<string, string>;

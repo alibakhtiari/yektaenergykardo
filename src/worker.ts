@@ -1,0 +1,47 @@
+/**
+ * Custom Cloudflare Worker entrypoint combining:
+ * 1. Astro 7 SSR + Static Assets (`fetch`) via @astrojs/cloudflare/handler
+ * 2. Cloudflare Email Routing receiver (`email`) parsing RFC 5322 messages with postal-mime into D1
+ */
+
+import { handle } from '@astrojs/cloudflare/handler';
+import PostalMime from 'postal-mime';
+import { insertEmail } from './lib/webmail-db';
+
+export default {
+  async fetch(request: Request, env: CloudflareEnv, ctx: ExecutionContext): Promise<Response> {
+    return handle(request, env, ctx);
+  },
+
+  async email(message: ForwardableEmailMessage, env: CloudflareEnv, _ctx: ExecutionContext): Promise<void> {
+    const parsed = await PostalMime.parse(message.raw);
+    const recipient = (message.to || env.DEFAULT_MAILBOX || 'info@yektaenergykardo.ir').toLowerCase();
+    const fromAddr = parsed.from?.address || message.from || 'unknown@sender';
+    const fromName = parsed.from?.name || '';
+    const ccAddr = (parsed.cc ?? [])
+      .map((entry) => entry.address)
+      .filter(Boolean)
+      .join(', ');
+
+    if (env.DB) {
+      await insertEmail(env.DB, {
+        mailbox: recipient,
+        folder: 'inbox',
+        fromAddr,
+        fromName,
+        toAddr: recipient,
+        ccAddr,
+        subject: parsed.subject || message.headers.get('subject') || '(No Subject)',
+        textBody: parsed.text || '',
+        htmlBody: parsed.html || '',
+        messageId: parsed.messageId || message.headers.get('message-id') || '',
+        inReplyTo: parsed.inReplyTo || message.headers.get('in-reply-to') || '',
+        isRead: false,
+      });
+    }
+
+    if (env.FORWARD_BACKUP_EMAIL) {
+      await message.forward(env.FORWARD_BACKUP_EMAIL);
+    }
+  },
+};

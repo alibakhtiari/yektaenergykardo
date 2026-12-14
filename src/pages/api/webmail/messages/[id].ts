@@ -9,6 +9,15 @@ import { getEmailById, type MailFolder } from '../../../../lib/webmail-db';
 
 export const prerender = false;
 
+const VALID_FOLDERS = new Set<MailFolder>([
+  'inbox',
+  'sent',
+  'drafts',
+  'archive',
+  'spam',
+  'trash',
+]);
+
 export const GET: APIRoute = async ({ request, params }) => {
   const session = await getAuthenticatedSession(request, env);
   if (!session) {
@@ -67,13 +76,23 @@ export const PATCH: APIRoute = async ({ request, params }) => {
     });
   }
 
-  const body = (await request.json()) as { is_read?: boolean; folder?: MailFolder };
+  const body = (await request.json()) as {
+    is_read?: boolean;
+    is_starred?: boolean;
+    folder?: MailFolder;
+  };
+
   if (typeof body.is_read === 'boolean') {
     await env.DB.prepare('UPDATE emails SET is_read = ?1 WHERE id = ?2 AND mailbox = ?3')
       .bind(body.is_read ? 1 : 0, params.id, session.email)
       .run();
   }
-  if (body.folder && ['inbox', 'sent', 'trash'].includes(body.folder)) {
+  if (typeof body.is_starred === 'boolean') {
+    await env.DB.prepare('UPDATE emails SET is_starred = ?1 WHERE id = ?2 AND mailbox = ?3')
+      .bind(body.is_starred ? 1 : 0, params.id, session.email)
+      .run();
+  }
+  if (body.folder && VALID_FOLDERS.has(body.folder)) {
     await env.DB.prepare('UPDATE emails SET folder = ?1 WHERE id = ?2 AND mailbox = ?3')
       .bind(body.folder, params.id, session.email)
       .run();
@@ -118,7 +137,7 @@ export const DELETE: APIRoute = async ({ request, params }) => {
     });
   }
 
-  if (existing.folder === 'trash') {
+  if (existing.folder === 'trash' || existing.folder === 'drafts' || existing.folder === 'spam') {
     await env.DB.prepare('DELETE FROM emails WHERE id = ?1 AND mailbox = ?2')
       .bind(params.id, session.email)
       .run();

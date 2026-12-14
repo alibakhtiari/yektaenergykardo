@@ -6,7 +6,7 @@
 
 import { handle } from '@astrojs/cloudflare/handler';
 import PostalMime from 'postal-mime';
-import { insertEmail } from './lib/webmail-db';
+import { getMailboxSettings, insertEmail } from './lib/webmail-db';
 
 const MIME_LIMIT_ERRORS = new Set([
   'EMAXNESTINGDEPTH',
@@ -17,6 +17,11 @@ const MIME_LIMIT_ERRORS = new Set([
 
 export default {
   async fetch(request: Request, env: CloudflareEnv, ctx: ExecutionContext): Promise<Response> {
+    const url = new URL(request.url);
+    if (url.protocol === 'http:' && url.hostname !== 'localhost' && url.hostname !== '127.0.0.1') {
+      url.protocol = 'https:';
+      return Response.redirect(url.toString(), 301);
+    }
     return handle(request, env, ctx);
   },
 
@@ -41,6 +46,7 @@ export default {
       .filter(Boolean)
       .join(', ');
 
+    let forwardTarget = env.FORWARD_BACKUP_EMAIL || '';
     if (env.DB) {
       await insertEmail(env.DB, {
         mailbox: recipient,
@@ -56,10 +62,19 @@ export default {
         inReplyTo: parsed.inReplyTo || message.headers.get('in-reply-to') || '',
         isRead: false,
       });
+
+      const settings = await getMailboxSettings(env.DB, recipient);
+      if (settings.auto_forward && settings.backup_email) {
+        forwardTarget = settings.backup_email;
+      }
     }
 
-    if (env.FORWARD_BACKUP_EMAIL) {
-      await message.forward(env.FORWARD_BACKUP_EMAIL);
+    if (forwardTarget) {
+      try {
+        await message.forward(forwardTarget);
+      } catch (err) {
+        console.error('Failed to forward backup email:', err);
+      }
     }
   },
 };

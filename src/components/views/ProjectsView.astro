@@ -19,9 +19,9 @@ const p = t.projectsSection;
   currentPath={localizePath('/projects', locale)}
   locale={locale}
 >
-  <section class="hero-grid-surface border-b border-border bg-surface py-12 md:py-16">
+  <section class="hero-grid-surface border-b border-border bg-surface py-10 md:py-12">
     <div class="site-container">
-      <div class="max-w-[64ch]">
+      <div class="mx-auto max-w-[72ch] text-center">
         <h1 class="text-3xl font-bold text-ink sm:text-4xl">{p.title}</h1>
         <p class="mt-4 text-base leading-8 text-ink-muted">{p.pageIntro}</p>
       </div>
@@ -34,6 +34,29 @@ const p = t.projectsSection;
               style={`--reveal-delay: ${idx * 60}ms`}
               class="card-hover rounded-[var(--radius-card)] border border-border bg-canvas p-5"
             >
+              <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-control)] bg-accent-tint text-accent">
+                {idx === 0 && (
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <path d="M16 2v4M8 2v4M3 10h18" />
+                  </svg>
+                )}
+                {idx === 1 && (
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                  </svg>
+                )}
+                {idx === 2 && (
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2" />
+                  </svg>
+                )}
+                {idx === 3 && (
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83" />
+                  </svg>
+                )}
+              </div>
               <dt class="text-xs text-ink-muted">{item.label}</dt>
               <dd class="mt-1.5 text-2xl font-bold text-ink tabular-nums">{item.value}</dd>
               <dd class="mt-1 text-xs text-ink-muted">{item.detail}</dd>

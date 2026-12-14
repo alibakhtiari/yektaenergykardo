@@ -22,9 +22,9 @@ const ts = t.turbinesSection;
   currentPath={localizePath('/turbines', locale)}
   locale={locale}
 >
-  <section class="hero-grid-surface border-b border-border bg-surface py-12 md:py-16">
+  <section class="hero-grid-surface border-b border-border bg-surface py-10 md:py-12">
     <div class="site-container">
-      <div class="max-w-[64ch]">
+      <div class="mx-auto max-w-[72ch] text-center">
         <h1 class="text-3xl font-bold text-ink sm:text-4xl">{ts.pageTitle}</h1>
         <p class="mt-4 text-base leading-8 text-ink-muted">{ts.pageIntro}</p>
       </div>
@@ -37,6 +37,30 @@ const ts = t.turbinesSection;
               style={`--reveal-delay: ${idx * 60}ms`}
               class="card-hover rounded-[var(--radius-card)] border border-border bg-canvas p-5"
             >
+              <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-control)] bg-accent-tint text-accent">
+                {idx === 0 && (
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+                  </svg>
+                )}
+                {idx === 1 && (
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2" />
+                  </svg>
+                )}
+                {idx === 2 && (
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                  </svg>
+                )}
+                {idx === 3 && (
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  </svg>
+                )}
+              </div>
               <h2 class="text-base font-bold text-ink">{adv.title}</h2>
               <p class="mt-2 text-sm leading-7 text-ink-muted">{adv.description}</p>
             </div>

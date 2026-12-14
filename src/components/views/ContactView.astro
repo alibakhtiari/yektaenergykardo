@@ -18,23 +18,33 @@ const c = t.contactSection;
   currentPath={localizePath('/contact', locale)}
   locale={locale}
 >
-  <section class="hero-grid-surface border-b border-border bg-surface py-12 md:py-16">
+  <section class="hero-grid-surface border-b border-border bg-surface py-10 md:py-12">
     <div class="site-container">
-      <div class="max-w-[60ch]">
+      <div class="mx-auto max-w-[72ch] text-center">
         <h1 class="text-3xl font-bold text-ink sm:text-4xl">{c.pageTitle}</h1>
-        <p class="mt-4 text-base leading-8 text-ink-muted">{c.pageIntro}</p>
+        <p class="mt-3 text-base leading-8 text-ink-muted">{c.pageIntro}</p>
       </div>
     </div>
   </section>
 
-  <section class="py-14 md:py-18">
+  <section class="py-10 md:py-14">
     <div class="site-container grid grid-cols-1 gap-8 lg:grid-cols-12">
       <div class="flex flex-col gap-6 lg:col-span-5" data-reveal>
         <div class="rounded-[var(--radius-outer)] border border-border bg-surface p-6">
-          <h2 class="text-lg font-bold text-ink">{c.directTitle}</h2>
+          <h2 class="flex items-center gap-2 text-lg font-bold text-ink">
+            <svg class="h-5 w-5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <span>{c.directTitle}</span>
+          </h2>
           <dl class="mt-5 flex flex-col gap-4 text-sm tabular-nums">
             <div class="flex flex-col gap-1 border-b border-border pb-4">
-              <dt class="text-xs text-ink-muted">{c.phoneLabel}</dt>
+              <dt class="flex items-center gap-1.5 text-xs text-ink-muted">
+                <svg class="h-3.5 w-3.5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+                <span>{c.phoneLabel}</span>
+              </dt>
               <dd>
                 <a href={sharedCompany.phoneHref} dir="ltr" class="inline-flex min-h-[36px] items-center text-base font-bold text-accent hover:text-accent-hover">
                   {t.phoneDisplay}
@@ -43,7 +53,13 @@ const c = t.contactSection;
             </div>
 
             <div class="flex flex-col gap-1 border-b border-border pb-4">
-              <dt class="text-xs text-ink-muted">{c.mobileLabel}</dt>
+              <dt class="flex items-center gap-1.5 text-xs text-ink-muted">
+                <svg class="h-3.5 w-3.5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="5" y="2" width="14" height="20" rx="2" />
+                  <line x1="12" y1="18" x2="12.01" y2="18" />
+                </svg>
+                <span>{c.mobileLabel}</span>
+              </dt>
               <dd>
                 <a href={sharedCompany.mobileHref} dir="ltr" class="inline-flex min-h-[36px] items-center text-base font-bold text-accent hover:text-accent-hover">
                   {t.mobileDisplay}
@@ -52,7 +68,13 @@ const c = t.contactSection;
             </div>
 
             <div class="flex flex-col gap-1 border-b border-border pb-4">
-              <dt class="text-xs text-ink-muted">{c.emailLabel}</dt>
+              <dt class="flex items-center gap-1.5 text-xs text-ink-muted">
+                <svg class="h-3.5 w-3.5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <span>{c.emailLabel}</span>
+              </dt>
               <dd>
                 <a href={`mailto:${sharedCompany.email}`} dir="ltr" class="inline-flex min-h-[36px] items-center text-base font-bold text-accent hover:text-accent-hover">
                   {sharedCompany.email}
@@ -61,14 +83,26 @@ const c = t.contactSection;
             </div>
 
             <div class="flex flex-col gap-1">
-              <dt class="text-xs text-ink-muted">{c.addressLabel}</dt>
+              <dt class="flex items-center gap-1.5 text-xs text-ink-muted">
+                <svg class="h-3.5 w-3.5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span>{c.addressLabel}</span>
+              </dt>
               <dd class="leading-7 font-medium text-ink">{t.address}</dd>
             </div>
           </dl>
         </div>
 
         <div class="rounded-[var(--radius-outer)] border border-border bg-surface p-6">
-          <h2 class="text-base font-bold text-ink">{c.legalTitle}</h2>
+          <h2 class="flex items-center gap-2 text-base font-bold text-ink">
+            <svg class="h-4 w-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+            </svg>
+            <span>{c.legalTitle}</span>
+          </h2>
           <dl class="mt-4 flex flex-col gap-2.5 text-sm tabular-nums">
             <div class="flex items-center justify-between gap-2">
               <dt class="text-ink-muted">{c.companyLabel}</dt>
@@ -91,38 +125,45 @@ const c = t.contactSection;
         style="--reveal-delay: 80ms"
         class="rounded-[var(--radius-outer)] border border-border bg-surface p-6 sm:p-8 lg:col-span-7"
       >
-        <h2 class="text-xl font-bold text-ink">{c.formTitle}</h2>
+        <h2 id="contact-form-title" class="text-xl font-bold text-ink">{c.formTitle}</h2>
         <p class="mt-2 text-sm text-ink-muted">{c.formSubtitle}</p>
 
-        <form id="inquiry-form" class="mt-6 flex flex-col gap-5" novalidate>
+        <form id="inquiry-form" aria-labelledby="contact-form-title" class="mt-6 flex flex-col gap-5" novalidate>
           <!-- Honeypot field for spam protection -->
           <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
 
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label for="sender-name" class="block text-sm font-medium text-ink">{c.nameLabel}</label>
+              <label for="sender-name" class="block text-sm font-medium text-ink">
+                {c.nameLabel} <span class="text-red-600" aria-hidden="true">*</span>
+              </label>
               <input
                 id="sender-name"
                 name="name"
                 type="text"
                 required
                 autocomplete="name"
+                enterkeyhint="next"
                 placeholder={c.namePlaceholder}
-                class="mt-1.5 block min-h-[46px] w-full rounded-[var(--radius-control)] border border-border-strong bg-canvas px-3.5 text-base text-ink placeholder:text-ink-muted/70 focus:border-accent focus:bg-surface"
+                class="mt-1.5 block min-h-[48px] w-full rounded-[var(--radius-control)] border border-border-strong bg-canvas px-3.5 text-base text-ink placeholder:text-ink-muted/70 focus:border-accent focus:bg-surface"
               />
             </div>
 
             <div>
-              <label for="sender-phone" class="block text-sm font-medium text-ink">{c.phoneFieldLabel}</label>
+              <label for="sender-phone" class="block text-sm font-medium text-ink">
+                {c.phoneFieldLabel} <span class="text-red-600" aria-hidden="true">*</span>
+              </label>
               <input
                 id="sender-phone"
                 name="phone"
                 type="tel"
                 dir="ltr"
+                inputmode="tel"
                 required
                 autocomplete="tel"
+                enterkeyhint="next"
                 placeholder={c.phoneFieldPlaceholder}
-                class="mt-1.5 block min-h-[46px] w-full rounded-[var(--radius-control)] border border-border-strong bg-canvas px-3.5 text-end text-base text-ink placeholder:text-ink-muted/70 focus:border-accent focus:bg-surface"
+                class="mt-1.5 block min-h-[48px] w-full rounded-[var(--radius-control)] border border-border-strong bg-canvas px-3.5 text-end text-base text-ink placeholder:text-ink-muted/70 focus:border-accent focus:bg-surface"
               />
             </div>
           </div>
@@ -135,9 +176,14 @@ const c = t.contactSection;
                 name="email"
                 type="email"
                 dir="ltr"
+                inputmode="email"
                 autocomplete="email"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                enterkeyhint="next"
                 placeholder={c.emailFieldPlaceholder}
-                class="mt-1.5 block min-h-[46px] w-full rounded-[var(--radius-control)] border border-border-strong bg-canvas px-3.5 text-end text-base text-ink placeholder:text-ink-muted/70 focus:border-accent focus:bg-surface"
+                class="mt-1.5 block min-h-[48px] w-full rounded-[var(--radius-control)] border border-border-strong bg-canvas px-3.5 text-end text-base text-ink placeholder:text-ink-muted/70 focus:border-accent focus:bg-surface"
               />
             </div>
 
@@ -146,7 +192,7 @@ const c = t.contactSection;
               <select
                 id="inquiry-topic"
                 name="topic"
-                class="mt-1.5 block min-h-[46px] w-full rounded-[var(--radius-control)] border border-border-strong bg-canvas px-3.5 text-base text-ink focus:border-accent focus:bg-surface"
+                class="mt-1.5 block min-h-[48px] w-full rounded-[var(--radius-control)] border border-border-strong bg-canvas px-3.5 text-base text-ink focus:border-accent focus:bg-surface"
               >
                 {c.topics.map((topic) => <option value={topic}>{topic}</option>)}
               </select>
@@ -154,12 +200,15 @@ const c = t.contactSection;
           </div>
 
           <div>
-            <label for="inquiry-details" class="block text-sm font-medium text-ink">{c.detailsLabel}</label>
+            <label for="inquiry-details" class="block text-sm font-medium text-ink">
+              {c.detailsLabel} <span class="text-red-600" aria-hidden="true">*</span>
+            </label>
             <textarea
               id="inquiry-details"
               name="details"
               rows="4"
               required
+              enterkeyhint="done"
               placeholder={c.detailsPlaceholder}
               class="mt-1.5 block w-full rounded-[var(--radius-control)] border border-border-strong bg-canvas p-3.5 text-base text-ink placeholder:text-ink-muted/70 focus:border-accent focus:bg-surface"
             ></textarea>
@@ -216,18 +265,49 @@ const c = t.contactSection;
     const details = String(data.get('details') || '').trim();
     const website = String(data.get('website') || '').trim();
 
-    if (!name || !phone || !details) {
+    const requiredChecks = [
+      { id: 'sender-name', valid: Boolean(name) },
+      { id: 'sender-phone', valid: Boolean(phone) },
+      { id: 'inquiry-details', valid: Boolean(details) },
+    ];
+
+    let firstInvalid = null;
+    requiredChecks.forEach(({ id, valid }) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.setAttribute('aria-invalid', valid ? 'false' : 'true');
+        if (!valid && !firstInvalid) firstInvalid = el;
+      }
+    });
+
+    if (firstInvalid) {
       if (errorBox) {
         errorBox.textContent = validationError;
         errorBox.hidden = false;
       }
       if (statusBox) statusBox.hidden = true;
+      firstInvalid.focus();
       return null;
     }
 
     if (errorBox) errorBox.hidden = true;
     return { name, phone, email, topic, details, website };
   }
+
+  ['sender-name', 'sender-phone', 'inquiry-details'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('blur', () => {
+      const val = 'value' in el ? String(el.value || '').trim() : '';
+      if (val.length > 0) el.setAttribute('aria-invalid', 'false');
+    });
+    el.addEventListener('input', () => {
+      if (el.getAttribute('aria-invalid') === 'true') {
+        const val = 'value' in el ? String(el.value || '').trim() : '';
+        if (val.length > 0) el.setAttribute('aria-invalid', 'false');
+      }
+    });
+  });
 
   if (form) {
     form.addEventListener('submit', async (event) => {

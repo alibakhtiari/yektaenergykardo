@@ -1,7 +1,8 @@
 import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
-import { isSameOriginRequest, WEBMAIL_SECURITY_HEADERS } from '../../lib/webmail-auth';
+import { checkRateLimit, getClientIp, isSameOriginRequest, WEBMAIL_SECURITY_HEADERS } from '../../lib/webmail-auth';
 import { insertEmail } from '../../lib/webmail-db';
+import { hasOutboundEmailProvider, sendOutboundEmail } from '../../lib/webmail-email';
 
 export const prerender = false;
 
@@ -9,6 +10,15 @@ export const POST: APIRoute = async ({ request }) => {
   if (!isSameOriginRequest(request)) {
     return new Response(JSON.stringify({ error: 'Cross-origin request rejected.' }), {
       status: 403,
+      headers: WEBMAIL_SECURITY_HEADERS,
+    });
+  }
+
+  const ip = getClientIp(request);
+  const allowed = await checkRateLimit(env.SESSION, `rl:contact:${ip}`, 6, 600);
+  if (!allowed) {
+    return new Response(JSON.stringify({ error: 'Too many requests. Please try again later.' }), {
+      status: 429,
       headers: WEBMAIL_SECURITY_HEADERS,
     });
   }
@@ -72,11 +82,12 @@ export const POST: APIRoute = async ({ request }) => {
     }
 
     let emailed = false;
-    if (env.EMAIL) {
+    if (hasOutboundEmailProvider(env)) {
       try {
-        await env.EMAIL.send({
-          from: { email: targetMailbox, name: 'Yekta Website Form' },
-          to: targetMailbox,
+        await sendOutboundEmail(env, {
+          fromEmail: targetMailbox,
+          fromName: 'Yekta Website Form',
+          to: [targetMailbox],
           ...(senderEmail && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(senderEmail) ? { replyTo: senderEmail } : {}),
           subject,
           text: textBody,

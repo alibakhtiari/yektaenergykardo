@@ -3,7 +3,7 @@ import { getImage } from 'astro:assets';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { getDir, switchLocalePath, type Locale } from '../i18n/config';
+import { getDir, localizePath, switchLocalePath, type Locale } from '../i18n/config';
 import { getContent, sharedCompany } from '../i18n/content';
 import heroShareImg from '../assets/images/project-wind-mountain.jpg';
 
@@ -65,6 +65,8 @@ const orgJsonLd = {
     <link rel="alternate" hreflang="en" href={enAlternateURL} />
     <link rel="alternate" hreflang="x-default" href={faAlternateURL} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#0F6E43" />
 
     <meta property="og:type" content="website" />
@@ -98,11 +100,83 @@ const orgJsonLd = {
 
     <Header currentPath={currentPath} locale={locale} />
 
-    <main id="main-content" class="flex-1">
+    <div id="scroll-sentinel" class="pointer-events-none h-px w-full" aria-hidden="true"></div>
+
+    <main id="main-content" class="flex-1" tabindex="-1">
       <slot />
     </main>
 
     <Footer locale={locale} />
+
+    <!-- Floating Contact / Call & Back-to-Top Actions -->
+    <div
+      class="fixed bottom-4 end-4 z-40 flex flex-col items-end gap-2.5 sm:bottom-6 sm:end-6"
+      aria-label={locale === 'fa' ? 'دسترسی سریع' : 'Quick actions'}
+    >
+      <button
+        type="button"
+        id="back-to-top-btn"
+        aria-label={locale === 'fa' ? 'بازگشت به بالا' : 'Back to top'}
+        title={locale === 'fa' ? 'بازگشت به بالا' : 'Back to top'}
+        class="back-to-top-btn inline-flex h-12 w-12 items-center justify-center rounded-full border border-border-strong bg-surface text-ink shadow-md hover:border-accent hover:bg-surface-subtle hover:text-accent"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M5 12l7-7 7 7" />
+        </svg>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <a
+          href={sharedCompany.phoneHref}
+          aria-label={locale === 'fa' ? `تماس تلفنی ${t.phoneDisplay}` : `Call ${t.phoneDisplay}`}
+          title={locale === 'fa' ? 'تماس تلفنی' : 'Call us'}
+          class="btn-interactive inline-flex h-12 w-12 items-center justify-center rounded-full border border-border-strong bg-surface text-accent shadow-md hover:border-accent hover:bg-accent-tint"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+        </a>
+
+        <a
+          href={localizePath('/contact', locale)}
+          class="btn-interactive inline-flex h-12 items-center gap-2 rounded-full bg-accent px-4 text-sm font-semibold text-white shadow-md hover:bg-accent-hover"
+        >
+          <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+          <span>{locale === 'fa' ? 'مشاوره و تماس' : 'Contact Us'}</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Site-wide Fullscreen Image Lightbox -->
+    <dialog
+      id="site-image-lightbox"
+      class="cert-dialog w-[calc(100vw-1.5rem)] max-w-[96vw] border-0 bg-surface-deep/95 text-white"
+      aria-labelledby="site-lightbox-caption"
+    >
+      <div class="flex items-center justify-between gap-4 border-b border-white/10 px-4 py-3 sm:px-5">
+        <p id="site-lightbox-caption" class="truncate text-sm font-medium text-ink-on-dark"></p>
+        <button
+          type="button"
+          id="site-lightbox-close"
+          aria-label={locale === 'fa' ? 'بستن تصویر' : 'Close image'}
+          class="inline-flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-[var(--radius-control)] border border-white/20 bg-white/10 text-white hover:bg-white/20"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="flex max-h-[84dvh] items-center justify-center overflow-auto p-3 sm:p-5">
+        <img
+          id="site-lightbox-img"
+          src=""
+          alt=""
+          class="max-h-[78dvh] w-auto max-w-full rounded-[var(--radius-media)] object-contain shadow-lg"
+        />
+      </div>
+    </dialog>
 
     <script>
       const elements = document.querySelectorAll('[data-reveal]');
@@ -121,6 +195,63 @@ const orgJsonLd = {
         elements.forEach((el) => observer.observe(el));
       } else {
         elements.forEach((el) => el.setAttribute('data-reveal', 'visible'));
+      }
+
+      const sentinel = document.getElementById('scroll-sentinel');
+      const backToTopBtn = document.getElementById('back-to-top-btn');
+      if (sentinel && 'IntersectionObserver' in window) {
+        const scrollObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              const scrolled = !entry.isIntersecting;
+              document.body.classList.toggle('is-scrolled', scrolled);
+              if (!scrolled && backToTopBtn && document.activeElement === backToTopBtn) {
+                document.getElementById('main-content')?.focus({ preventScroll: true });
+              }
+            });
+          },
+          { rootMargin: '240px 0px 0px 0px', threshold: 0 }
+        );
+        scrollObserver.observe(sentinel);
+      }
+
+      if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', () => {
+          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+        });
+      }
+
+      const siteLightbox = document.getElementById('site-image-lightbox');
+      const siteLightboxImg = document.getElementById('site-lightbox-img');
+      const siteLightboxCaption = document.getElementById('site-lightbox-caption');
+      const siteLightboxClose = document.getElementById('site-lightbox-close');
+      const mainContentEl = document.getElementById('main-content');
+
+      if (
+        mainContentEl &&
+        siteLightbox instanceof HTMLDialogElement &&
+        siteLightboxImg instanceof HTMLImageElement &&
+        siteLightboxCaption &&
+        siteLightboxClose
+      ) {
+        mainContentEl.addEventListener('click', (event) => {
+          const target = event.target;
+          if (!(target instanceof HTMLImageElement)) return;
+          if (target.hasAttribute('data-no-lightbox')) return;
+          if (target.closest('[data-open-cert]')) return;
+          if (target.closest('a')) return;
+
+          siteLightboxImg.src = target.currentSrc || target.src;
+          siteLightboxImg.alt = target.alt || '';
+          siteLightboxCaption.textContent = target.alt || '';
+          siteLightbox.showModal();
+        });
+
+        siteLightboxClose.addEventListener('click', () => siteLightbox.close());
+        siteLightbox.addEventListener('click', (event) => {
+          if (event.target === siteLightbox) siteLightbox.close();
+        });
       }
     </script>
   </body>

@@ -86,6 +86,37 @@
   a.btn-interactive:active {
     transform: scale(0.98);
   }
+
+  input:user-invalid,
+  textarea:user-invalid,
+  select:user-invalid {
+    border-color: #dc2626;
+  }
+
+  footer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 420px;
+  }
+}
+
+/* Scroll-aware floating back-to-top button */
+.back-to-top-btn {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 220ms ease, transform 220ms ease, visibility 220ms ease, background-color 200ms ease;
+}
+
+.is-scrolled .back-to-top-btn {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+main img:not([data-no-lightbox]) {
+  cursor: zoom-in;
 }
 
 .tabular-nums {

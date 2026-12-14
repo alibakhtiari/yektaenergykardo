@@ -39,12 +39,10 @@ const t = getContent(locale);
       <div class="lg:col-span-3">
         <h3 class="text-sm font-semibold text-ink-on-dark">{t.footer.sectionsTitle}</h3>
         <ul class="mt-4 flex flex-col gap-1.5 text-sm text-ink-on-dark-muted">
-          <li><a href={localizePath('/', locale)} class="inline-flex min-h-[36px] items-center hover:text-white">{t.nav.home}</a></li>
           <li><a href={localizePath('/turbines', locale)} class="inline-flex min-h-[36px] items-center hover:text-white">{t.nav.turbines}</a></li>
           <li><a href={localizePath('/projects', locale)} class="inline-flex min-h-[36px] items-center hover:text-white">{t.nav.projects}</a></li>
           <li><a href={localizePath('/about', locale)} class="inline-flex min-h-[36px] items-center hover:text-white">{t.nav.about}</a></li>
           <li><a href={localizePath('/contact', locale)} class="inline-flex min-h-[36px] items-center hover:text-white">{t.nav.contact}</a></li>
-          <li><a href="/webmail" class="inline-flex min-h-[36px] items-center text-ink-on-dark-muted/85 hover:text-white">{t.nav.webmail}</a></li>
         </ul>
       </div>
 
@@ -72,7 +70,19 @@ const t = getContent(locale);
 
     <div class="mt-10 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-ink-on-dark-muted sm:flex-row sm:items-center sm:justify-between">
       <p>© {t.copyrightYear} {t.fullName}. {t.footer.rights}</p>
-      <p dir="ltr" class="text-start sm:text-end">{sharedCompany.domain}</p>
+      <p class="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <span>
+          {locale === 'fa' ? 'طراحی و توسعه:' : 'Designed & Developed by'}{' '}
+          <a
+            href={locale === 'fa' ? 'https://webabc.ir/fa' : 'https://webabc.ir/en'}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-semibold text-ink-on-dark underline decoration-white/30 underline-offset-4 hover:text-white hover:decoration-white"
+          >
+            {locale === 'fa' ? 'وب‌ای‌بی‌سی (webabc.ir)' : 'WebABC (webabc.ir)'}
+          </a>
+        </span>
+      </p>
     </div>
   </div>
 </footer>

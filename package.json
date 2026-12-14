@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.10",
+    "@astrojs/sitemap": "^3.7.7",
     "@fontsource-variable/vazirmatn": "^5.2.8",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.14",
@@ -22,7 +23,7 @@
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^4.20261124.0",
+    "@cloudflare/workers-types": "^5.20261203.1",
     "wrangler": "^4.170.0"
   }
 }

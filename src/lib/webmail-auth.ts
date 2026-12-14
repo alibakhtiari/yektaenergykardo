@@ -72,10 +72,7 @@ export function isSameOriginRequest(request: Request): boolean {
     return origin === url.origin;
   }
   const secFetchSite = request.headers.get('sec-fetch-site');
-  if (secFetchSite && secFetchSite !== 'same-origin' && secFetchSite !== 'none') {
-    return false;
-  }
-  return true;
+  return secFetchSite === 'same-origin';
 }
 
 export async function hashPassword(password: string): Promise<string> {
@@ -203,8 +200,8 @@ export async function authenticateMailbox(
       const row = await env.DB.prepare('SELECT email, password_hash FROM mailboxes WHERE lower(email) = ?1')
         .bind(email)
         .first<{ email: string; password_hash: string }>();
-      if (row && (await verifyPassword(password, row.password_hash))) {
-        return row.email.toLowerCase();
+      if (row) {
+        return (await verifyPassword(password, row.password_hash)) ? row.email.toLowerCase() : null;
       }
     } catch {
       // Fall through to env secret map if table is not migrated yet
@@ -216,7 +213,20 @@ export async function authenticateMailbox(
       const users = JSON.parse(env.WEBMAIL_USERS) as Record<string, string>;
       const matchKey = Object.keys(users).find((k) => k.toLowerCase() === email);
       if (matchKey && (await verifyPassword(password, users[matchKey]))) {
-        return matchKey.toLowerCase();
+        const normalized = matchKey.toLowerCase();
+        if (env.DB) {
+          try {
+            await env.DB.prepare(
+              `INSERT OR IGNORE INTO mailboxes (email, display_name, password_hash)
+               VALUES (?1, ?2, ?3)`
+            )
+              .bind(normalized, 'یکتا انرژی سبز کاردو', users[matchKey])
+              .run();
+          } catch {
+            // Non-fatal if migration hasn't run yet
+          }
+        }
+        return normalized;
       }
     } catch {
       // Invalid JSON in WEBMAIL_USERS
@@ -224,6 +234,36 @@ export async function authenticateMailbox(
   }
 
   return null;
+}
+
+export async function checkRateLimit(
+  kv: KVNamespace | undefined,
+  key: string,
+  maxRequests: number,
+  windowSeconds: number
+): Promise<boolean> {
+  if (!kv) return true;
+  try {
+    const raw = await kv.get(key);
+    const count = raw ? Number(raw) : 0;
+    if (Number.isFinite(count) && count >= maxRequests) {
+      return false;
+    }
+    await kv.put(key, String((Number.isFinite(count) ? count : 0) + 1), {
+      expirationTtl: windowSeconds,
+    });
+    return true;
+  } catch {
+    return true;
+  }
+}
+
+export function getClientIp(request: Request): string {
+  return (
+    request.headers.get('cf-connecting-ip') ||
+    request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+    'unknown'
+  );
 }
 
 export async function getAuthenticatedSession(

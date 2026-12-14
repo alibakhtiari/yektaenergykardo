@@ -3,7 +3,9 @@ import { env } from 'cloudflare:workers';
 import {
   authenticateMailbox,
   buildSessionCookie,
+  checkRateLimit,
   createSessionToken,
+  getClientIp,
   isSameOriginRequest,
   WEBMAIL_SECURITY_HEADERS,
 } from '../../../lib/webmail-auth';
@@ -14,6 +16,15 @@ export const POST: APIRoute = async ({ request }) => {
   if (!isSameOriginRequest(request)) {
     return new Response(JSON.stringify({ error: 'Cross-origin request rejected.' }), {
       status: 403,
+      headers: WEBMAIL_SECURITY_HEADERS,
+    });
+  }
+
+  const ip = getClientIp(request);
+  const allowed = await checkRateLimit(env.SESSION, `rl:login:${ip}`, 12, 600);
+  if (!allowed) {
+    return new Response(JSON.stringify({ error: 'Too many login attempts. Please wait a few minutes.' }), {
+      status: 429,
       headers: WEBMAIL_SECURITY_HEADERS,
     });
   }

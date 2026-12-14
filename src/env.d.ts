@@ -19,6 +19,7 @@ interface CloudflareSendEmailBinding {
 
 interface CloudflareEnv {
   ASSETS?: Fetcher;
+  SESSION?: KVNamespace;
   DB?: D1Database;
   EMAIL?: CloudflareSendEmailBinding;
   MAIL_DOMAIN?: string;
@@ -26,6 +27,7 @@ interface CloudflareEnv {
   WEBMAIL_SESSION_SECRET?: string;
   WEBMAIL_USERS?: string;
   FORWARD_BACKUP_EMAIL?: string;
+  RESEND_API_KEY?: string;
 }
 
 declare module 'cloudflare:workers' {

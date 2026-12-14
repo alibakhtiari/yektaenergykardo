@@ -1,19 +1,21 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "yektaenergykardo",
+  "account_id": "dbd1c03c79e062ef687c617f98ae5915",
   "main": "./src/worker.ts",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
   "assets": {
     "binding": "ASSETS",
     "directory": "./dist/client",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/webmail", "/webmail/*", "/api/*"]
   },
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "yektaenergykardo-mail",
-      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
+      "database_id": "af1a738e-524b-4bfb-8f37-81313ca96685",
       "migrations_dir": "./migrations"
     }
   ],
@@ -25,5 +27,21 @@
   "vars": {
     "MAIL_DOMAIN": "yektaenergykardo.ir",
     "DEFAULT_MAILBOX": "info@yektaenergykardo.ir"
-  }
+  },
+  "kv_namespaces": [
+    {
+      "binding": "SESSION",
+      "id": "f10ac834c78745c8bf6754a2f8c29b7c"
+    }
+  ],
+  "routes": [
+    {
+      "pattern": "yektaenergykardo.ir",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.yektaenergykardo.ir",
+      "custom_domain": true
+    }
+  ]
 }

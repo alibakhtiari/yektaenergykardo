@@ -1,0 +1,35 @@
+# Yekta Energy Sabz Kardo (یکتا انرژی سبز کاردو)
+
+> Renewable energy and industrial power engineering company based in Sanandaj, Kurdistan, Iran, active for 10 years since 2016 (1395 SH).
+
+## Company Profile
+- Legal Name: شرکت یکتا انرژی سبز کاردو (Yekta Energy Sabz Kardo Co., LLC)
+- Registration No.: 10528
+- National ID: 14006136662
+- Address: Sanandaj, Dushan, Mashahir-e Kord St., Next to Elementary School
+- Phone: +98 87 3366 6710 (08733666710)
+- Mobile: +98 917 761 2985 (09177612985)
+- Email: info@yektaenergykardo.ir
+- Domain: yektaenergykardo.ir
+
+## Core Services
+- Power Generation & Turbines: Design, engineering, and manufacturing of vertical-axis wind turbines (WT-1K through WT-20K, 1 kW to 20 kW) and hydro turbines.
+- Industrial & Power Electrical Engineering: Design and execution of generation, transmission, and distribution systems, industrial electrical equipment, and power plant electrical infrastructure.
+- Consulting: Energy consumption optimization consulting and wind/hydro farm feasibility and design.
+
+## Verified Track Record & Credentials
+- 10 years of continuous operation since 1395 SH (2016)
+- 1 completed hydro power project (30 kW)
+- 3 installed vertical-axis wind turbines
+- 10 wind turbines currently in progress
+- Technology Unit Permit from Kurdistan Science & Technology Park (Permit No. 1404212004293)
+- Industrial Establishment License from Ministry of Industry, Mine & Trade (License No. 399/28785, 100 wind turbines/year capacity)
+- Bronze Award Certificate in Energy Optimization Management from Ministry of Petroleum / Supreme Energy Council (Certificate No. 146293)
+
+## Site Map (Persian Default / English)
+- Home: / and /en
+- Turbines & Specs: /turbines and /en/turbines
+- Projects: /projects and /en/projects
+- About & Official Permits: /about and /en/about
+- Contact: /contact and /en/contact
+- XML Sitemap: /sitemap-index.xml

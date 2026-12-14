@@ -1,0 +1,18 @@
+{
+  "name": "یکتا انرژی سبز کاردو | Yekta Energy Sabz Kardo",
+  "short_name": "یکتا انرژی",
+  "description": "طراحی و تولید توربین‌های بادی و آبی، مهندسی برق صنعتی و قدرت و مشاوره بهینه‌سازی مصرف انرژی",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F9F8",
+  "theme_color": "#0F6E43",
+  "lang": "fa",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

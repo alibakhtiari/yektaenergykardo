@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import logoImg from '../assets/images/logo-yekta-crop.png';
-import { localizePath, switchLocalePath, type Locale } from '../i18n/config';
+import { localizePath, normalizePathname, switchLocalePath, type Locale } from '../i18n/config';
 import { getContent, sharedCompany } from '../i18n/content';
 
 interface Props {
@@ -12,29 +12,31 @@ interface Props {
 const { currentPath = '/', locale = 'fa' } = Astro.props;
 const t = getContent(locale);
 const targetLocale: Locale = locale === 'fa' ? 'en' : 'fa';
-const switchHref = switchLocalePath(currentPath, targetLocale);
+const normalizedCurrent = normalizePathname(currentPath);
+const switchHref = switchLocalePath(normalizedCurrent, targetLocale);
 
 const navItems = [
   { href: localizePath('/', locale), label: t.nav.home },
   { href: localizePath('/turbines', locale), label: t.nav.turbines },
+  { href: localizePath('/power-engineering', locale), label: t.nav.power },
   { href: localizePath('/projects', locale), label: t.nav.projects },
   { href: localizePath('/about', locale), label: t.nav.about },
   { href: localizePath('/contact', locale), label: t.nav.contact },
 ];
 
 function isActive(href: string, path: string): boolean {
-  const cleanHref = href.replace(/\/$/, '') || '/';
-  const cleanPath = path.replace(/\/$/, '') || '/';
+  const cleanHref = normalizePathname(href);
+  const cleanPath = normalizePathname(path);
   if (cleanHref === '/' || cleanHref === '/en') return cleanPath === cleanHref;
-  return cleanPath.startsWith(cleanHref);
+  return cleanPath === cleanHref || cleanPath.startsWith(`${cleanHref}/`);
 }
 ---
 
 <header class="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur-md">
-  <div class="site-container flex min-h-[76px] items-center justify-between gap-4 py-2">
+  <div class="site-container flex min-h-[76px] items-center justify-between gap-3 py-2">
     <a
       href={localizePath('/', locale)}
-      class="flex items-center gap-3 rounded-lg py-1 text-ink hover:opacity-90"
+      class="flex min-w-0 items-center gap-3 rounded-lg py-1 text-ink hover:opacity-90"
       aria-label={t.siteName}
     >
       <Image
@@ -42,25 +44,26 @@ function isActive(href: string, path: string): boolean {
         alt={t.siteName}
         width={68}
         height={54}
+        densities={[1, 2]}
         class="h-12 w-auto shrink-0 object-contain"
         loading="eager"
       />
-      <div class="flex flex-col leading-tight">
-        <span class="text-base font-bold text-ink sm:text-lg">{t.siteName}</span>
-        <span class="text-xs text-ink-muted">{t.tagline}</span>
+      <div class="flex min-w-0 flex-col leading-tight">
+        <span class="truncate text-base font-bold text-ink sm:text-lg">{t.siteName}</span>
+        <span class="truncate text-xs text-ink-muted">{t.tagline}</span>
       </div>
     </a>
 
-    <nav aria-label={locale === 'fa' ? 'ناوبری اصلی' : 'Primary navigation'} class="hidden items-center gap-1 lg:flex">
+    <nav aria-label={locale === 'fa' ? 'ناوبری اصلی' : 'Primary navigation'} class="hidden items-center gap-0.5 lg:flex">
       {
         navItems.map((item) => {
-          const active = isActive(item.href, currentPath);
+          const active = isActive(item.href, normalizedCurrent);
           return (
             <a
               href={item.href}
               aria-current={active ? 'page' : undefined}
               class:list={[
-                'inline-flex min-h-[44px] items-center rounded-[var(--radius-control)] px-3.5 text-sm font-medium',
+                'inline-flex min-h-[44px] items-center rounded-[var(--radius-control)] px-2.5 text-sm font-medium xl:px-3.5',
                 active
                   ? 'bg-accent-tint text-accent font-semibold'
                   : 'text-ink-muted hover:bg-surface-subtle hover:text-ink',
@@ -73,11 +76,11 @@ function isActive(href: string, path: string): boolean {
       }
     </nav>
 
-    <div class="hidden items-center gap-2.5 lg:flex">
+    <div class="hidden items-center gap-2 lg:flex">
       <a
         href={switchHref}
         aria-label={t.switchLangAria}
-        class="inline-flex min-h-[42px] items-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-canvas px-3 text-xs font-semibold text-ink hover:border-border-strong hover:bg-surface-subtle"
+        class="inline-flex min-h-[44px] items-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-canvas px-3 text-xs font-semibold text-ink hover:border-border-strong hover:bg-surface-subtle"
       >
         <svg class="h-3.5 w-3.5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="12" cy="12" r="10" />
@@ -87,7 +90,7 @@ function isActive(href: string, path: string): boolean {
       </a>
       <a
         href={sharedCompany.phoneHref}
-        class="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--radius-control)] px-2.5 text-sm font-medium text-ink-muted hover:text-ink tabular-nums"
+        class="hidden min-h-[44px] items-center gap-2 rounded-[var(--radius-control)] px-2.5 text-sm font-medium text-ink-muted hover:text-ink tabular-nums xl:inline-flex"
         aria-label={`${t.nav.phoneLabel} ${t.phoneDisplay}`}
       >
         <svg class="h-4 w-4 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -139,7 +142,7 @@ function isActive(href: string, path: string): boolean {
     <nav aria-label={locale === 'fa' ? 'ناوبری موبایل' : 'Mobile navigation'} class="site-container flex flex-col gap-1 py-4">
       {
         navItems.map((item) => {
-          const active = isActive(item.href, currentPath);
+          const active = isActive(item.href, normalizedCurrent);
           return (
             <a
               href={item.href}
@@ -182,15 +185,35 @@ function isActive(href: string, path: string): boolean {
   const iconClose = document.getElementById('menu-icon-close');
 
   if (toggle && panel && iconOpen && iconClose) {
-    toggle.addEventListener('click', () => {
-      const expanded = toggle.getAttribute('aria-expanded') === 'true';
-      toggle.setAttribute('aria-expanded', String(!expanded));
+    function setMenuOpen(open: boolean) {
+      if (!toggle || !panel || !iconOpen || !iconClose) return;
+      toggle.setAttribute('aria-expanded', String(open));
       const openLabel = toggle.getAttribute('data-label-open') || 'Open menu';
       const closeLabel = toggle.getAttribute('data-label-close') || 'Close menu';
-      toggle.setAttribute('aria-label', expanded ? openLabel : closeLabel);
-      panel.hidden = expanded;
-      iconOpen.classList.toggle('hidden', !expanded);
-      iconClose.classList.toggle('hidden', expanded);
+      toggle.setAttribute('aria-label', open ? closeLabel : openLabel);
+      panel.hidden = !open;
+      iconOpen.classList.toggle('hidden', open);
+      iconClose.classList.toggle('hidden', !open);
+    }
+
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      setMenuOpen(!expanded);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setMenuOpen(false);
+        toggle.focus();
+      }
+    });
+
+    document.addEventListener('click', (event) => {
+      if (toggle.getAttribute('aria-expanded') !== 'true') return;
+      const target = event.target;
+      if (target instanceof Node && !panel.contains(target) && !toggle.contains(target)) {
+        setMenuOpen(false);
+      }
     });
   }
 </script>

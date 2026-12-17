@@ -194,7 +194,13 @@ const c = t.contactSection;
                 name="topic"
                 class="mt-1.5 block min-h-[48px] w-full rounded-[var(--radius-control)] border border-border-strong bg-canvas px-3.5 text-base text-ink focus:border-accent focus:bg-surface"
               >
-                {c.topics.map((topic) => <option value={topic}>{topic}</option>)}
+                {
+                  c.topicOptions.map((opt) => (
+                    <option value={opt.label} data-topic-key={opt.key}>
+                      {opt.label}
+                    </option>
+                  ))
+                }
               </select>
             </div>
           </div>
@@ -247,6 +253,7 @@ const c = t.contactSection;
     copiedMessage: c.copiedMessage,
     submitLabel: c.submitBtn,
     sendingLabel: c.sendingBtn,
+    modelPrefillPrefix: c.modelPrefillPrefix,
   }}
 >
   const form = document.getElementById('inquiry-form');
@@ -254,6 +261,35 @@ const c = t.contactSection;
   const statusBox = document.getElementById('form-status');
   const submitBtn = document.getElementById('submit-inquiry-btn');
   const copyBtn = document.getElementById('copy-inquiry-btn');
+  const topicSelect = document.getElementById('inquiry-topic');
+  const detailsTextarea = document.getElementById('inquiry-details');
+
+  // Pre-select engineering topic or turbine model from URL query parameters (?topic=...&model=...)
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const requestedTopic = (params.get('topic') || '').trim();
+    const requestedModel = (params.get('model') || '').trim().toUpperCase();
+
+    if (requestedTopic && topicSelect instanceof HTMLSelectElement) {
+      const matchedOpt = Array.from(topicSelect.options).find(
+        (opt) => opt.getAttribute('data-topic-key') === requestedTopic || opt.value === requestedTopic
+      );
+      if (matchedOpt) {
+        topicSelect.value = matchedOpt.value;
+      }
+    }
+
+    if (
+      requestedModel &&
+      /^WT-(?:1|2|3|5|10|20)K$/.test(requestedModel) &&
+      detailsTextarea instanceof HTMLTextAreaElement &&
+      !detailsTextarea.value.trim()
+    ) {
+      detailsTextarea.value = `${modelPrefillPrefix} ${requestedModel}\n`;
+    }
+  } catch {
+    // Ignore malformed query parameters
+  }
 
   function extractForm() {
     if (!(form instanceof HTMLFormElement)) return null;
@@ -265,9 +301,12 @@ const c = t.contactSection;
     const details = String(data.get('details') || '').trim();
     const website = String(data.get('website') || '').trim();
 
+    const emailValid = !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
     const requiredChecks = [
       { id: 'sender-name', valid: Boolean(name) },
       { id: 'sender-phone', valid: Boolean(phone) },
+      { id: 'sender-email', valid: emailValid },
       { id: 'inquiry-details', valid: Boolean(details) },
     ];
 
@@ -294,17 +333,29 @@ const c = t.contactSection;
     return { name, phone, email, topic, details, website };
   }
 
-  ['sender-name', 'sender-phone', 'inquiry-details'].forEach((id) => {
+  ['sender-name', 'sender-phone', 'sender-email', 'inquiry-details'].forEach((id) => {
     const el = document.getElementById(id);
     if (!el) return;
     el.addEventListener('blur', () => {
       const val = 'value' in el ? String(el.value || '').trim() : '';
-      if (val.length > 0) el.setAttribute('aria-invalid', 'false');
+      if (id === 'sender-email') {
+        if (!val || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+          el.setAttribute('aria-invalid', 'false');
+        }
+      } else if (val.length > 0) {
+        el.setAttribute('aria-invalid', 'false');
+      }
     });
     el.addEventListener('input', () => {
       if (el.getAttribute('aria-invalid') === 'true') {
         const val = 'value' in el ? String(el.value || '').trim() : '';
-        if (val.length > 0) el.setAttribute('aria-invalid', 'false');
+        if (id === 'sender-email') {
+          if (!val || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+            el.setAttribute('aria-invalid', 'false');
+          }
+        } else if (val.length > 0) {
+          el.setAttribute('aria-invalid', 'false');
+        }
       }
     });
   });

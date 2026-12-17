@@ -5,16 +5,24 @@ import { getContent, windTurbineModels } from '../i18n/content';
 interface Props {
   showFullTable?: boolean;
   locale?: Locale;
+  instanceId?: string;
 }
 
-const { showFullTable = true, locale = 'fa' } = Astro.props;
+const { showFullTable = true, locale = 'fa', instanceId = 'main' } = Astro.props;
 const t = getContent(locale);
 const ex = t.turbinesSection.explorer;
 const defaultModel = windTurbineModels[3]; // WT-5K
 const contactHref = localizePath('/contact', locale);
+const panelId = `turbine-spec-panel-${instanceId}`;
 ---
 
-<div class="flex flex-col gap-8" data-turbine-explorer data-blade-suffix={ex.bladeCountSuffix}>
+<div
+  class="flex flex-col gap-8"
+  data-turbine-explorer
+  data-blade-suffix={ex.bladeCountSuffix}
+  data-contact-base={contactHref}
+  data-instance-id={instanceId}
+>
   <div class="rounded-[var(--radius-outer)] border border-border bg-surface p-5 sm:p-7" data-reveal>
     <div class="flex flex-col gap-4 border-b border-border pb-5 lg:flex-row lg:items-center lg:justify-between">
       <div>
@@ -29,11 +37,15 @@ const contactHref = localizePath('/contact', locale);
         {
           windTurbineModels.map((item) => {
             const selected = item.model === defaultModel.model;
+            const tabId = `turbine-tab-${instanceId}-${item.model}`;
             return (
               <button
                 type="button"
+                id={tabId}
                 role="tab"
                 aria-selected={selected ? 'true' : 'false'}
+                aria-controls={panelId}
+                tabindex={selected ? 0 : -1}
                 data-model-btn={item.model}
                 class:list={[
                   'min-h-[44px] rounded-[var(--radius-control)] border px-3.5 text-sm font-semibold tabular-nums',
@@ -50,7 +62,13 @@ const contactHref = localizePath('/contact', locale);
       </div>
     </div>
 
-    <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+    <div
+      id={panelId}
+      role="tabpanel"
+      aria-labelledby={`turbine-tab-${instanceId}-${defaultModel.model}`}
+      data-spec-panel
+      class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12"
+    >
       <div class="flex flex-col justify-between rounded-[var(--radius-card)] bg-surface-subtle/75 p-5 lg:col-span-4">
         <div>
           <div class="flex items-baseline justify-between gap-2">
@@ -78,7 +96,8 @@ const contactHref = localizePath('/contact', locale);
 
         <div class="mt-6 border-t border-border pt-4">
           <a
-            href={contactHref}
+            href={`${contactHref}?topic=wind-turbine&model=${encodeURIComponent(defaultModel.model)}`}
+            data-inquire-link
             class="btn-interactive flex min-h-[44px] w-full items-center justify-center rounded-[var(--radius-control)] bg-accent px-4 text-sm font-semibold text-white hover:bg-accent-hover"
           >
             {ex.inquireCta}
@@ -171,8 +190,16 @@ const contactHref = localizePath('/contact', locale);
                         selected ? 'bg-accent-tint/70' : '',
                       ]}
                     >
-                      <th scope="row" class="px-4 py-3.5 text-start font-bold text-accent">
-                        <span dir="ltr">{row.model}</span>
+                      <th scope="row" class="px-4 py-2.5 text-start font-bold text-accent">
+                        <button
+                          type="button"
+                          data-row-select={row.model}
+                          aria-pressed={selected ? 'true' : 'false'}
+                          aria-label={`${ex.selectRowAria} ${row.model}`}
+                          class="inline-flex min-h-[36px] items-center rounded-[var(--radius-badge)] px-2 font-bold text-accent hover:bg-accent-tint"
+                        >
+                          <span dir="ltr">{row.model}</span>
+                        </button>
                       </th>
                       <td class="px-4 py-3.5"><span dir="ltr">{row.ratedPower}</span></td>
                       <td class="px-4 py-3.5"><span dir="ltr">{row.maxPower}</span></td>
@@ -196,8 +223,13 @@ const contactHref = localizePath('/contact', locale);
 <script define:vars={{ windTurbineModels }}>
   document.querySelectorAll('[data-turbine-explorer]').forEach((root) => {
     const suffix = root.getAttribute('data-blade-suffix') || '';
-    const buttons = root.querySelectorAll('[data-model-btn]');
-    const rows = root.querySelectorAll('[data-table-row]');
+    const contactBase = root.getAttribute('data-contact-base') || '/contact';
+    const instanceId = root.getAttribute('data-instance-id') || 'main';
+    const buttons = Array.from(root.querySelectorAll('[data-model-btn]'));
+    const rows = Array.from(root.querySelectorAll('[data-table-row]'));
+    const rowSelectBtns = Array.from(root.querySelectorAll('[data-row-select]'));
+    const panel = root.querySelector('[data-spec-panel]');
+    const inquireLink = root.querySelector('[data-inquire-link]');
 
     const fields = {
       model: root.querySelector('[data-spec-model]'),
@@ -211,7 +243,7 @@ const contactHref = localizePath('/contact', locale);
       winds: root.querySelector('[data-spec-winds]'),
     };
 
-    function selectModel(modelCode) {
+    function selectModel(modelCode, focusTab = false) {
       const found = windTurbineModels.find((m) => m.model === modelCode);
       if (!found) return;
 
@@ -227,9 +259,17 @@ const contactHref = localizePath('/contact', locale);
         fields.winds.textContent = `${found.cutInSpeed} / ${found.ratedWindSpeed} / ${found.survivalWindSpeed}`;
       }
 
+      if (panel) {
+        panel.setAttribute('aria-labelledby', `turbine-tab-${instanceId}-${found.model}`);
+      }
+      if (inquireLink instanceof HTMLAnchorElement) {
+        inquireLink.href = `${contactBase}?topic=wind-turbine&model=${encodeURIComponent(found.model)}`;
+      }
+
       buttons.forEach((btn) => {
         const active = btn.getAttribute('data-model-btn') === modelCode;
         btn.setAttribute('aria-selected', String(active));
+        btn.setAttribute('tabindex', active ? '0' : '-1');
         btn.classList.toggle('border-accent', active);
         btn.classList.toggle('bg-accent', active);
         btn.classList.toggle('text-white', active);
@@ -237,25 +277,64 @@ const contactHref = localizePath('/contact', locale);
         btn.classList.toggle('border-border', !active);
         btn.classList.toggle('bg-canvas', !active);
         btn.classList.toggle('text-ink', !active);
+        if (active && focusTab && btn instanceof HTMLElement) {
+          btn.focus();
+        }
       });
 
       rows.forEach((row) => {
         const active = row.getAttribute('data-table-row') === modelCode;
         row.classList.toggle('bg-accent-tint/70', active);
       });
+
+      rowSelectBtns.forEach((btn) => {
+        const active = btn.getAttribute('data-row-select') === modelCode;
+        btn.setAttribute('aria-pressed', String(active));
+      });
     }
 
-    buttons.forEach((btn) => {
+    buttons.forEach((btn, index) => {
       btn.addEventListener('click', () => {
         const code = btn.getAttribute('data-model-btn');
-        if (code) selectModel(code);
+        if (code) selectModel(code, false);
+      });
+
+      btn.addEventListener('keydown', (event) => {
+        const isRtl = document.documentElement.dir === 'rtl';
+        const nextKey = isRtl ? 'ArrowLeft' : 'ArrowRight';
+        const prevKey = isRtl ? 'ArrowRight' : 'ArrowLeft';
+        let targetIdx = -1;
+
+        if (event.key === nextKey) {
+          targetIdx = (index + 1) % buttons.length;
+        } else if (event.key === prevKey) {
+          targetIdx = (index - 1 + buttons.length) % buttons.length;
+        } else if (event.key === 'Home') {
+          targetIdx = 0;
+        } else if (event.key === 'End') {
+          targetIdx = buttons.length - 1;
+        }
+
+        if (targetIdx !== -1) {
+          event.preventDefault();
+          const targetCode = buttons[targetIdx]?.getAttribute('data-model-btn');
+          if (targetCode) selectModel(targetCode, true);
+        }
       });
     });
 
     rows.forEach((row) => {
       row.addEventListener('click', () => {
         const code = row.getAttribute('data-table-row');
-        if (code) selectModel(code);
+        if (code) selectModel(code, false);
+      });
+    });
+
+    rowSelectBtns.forEach((btn) => {
+      btn.addEventListener('click', (event) => {
+        event.stopPropagation();
+        const code = btn.getAttribute('data-row-select');
+        if (code) selectModel(code, false);
       });
     });
   });

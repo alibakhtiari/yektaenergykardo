@@ -1,0 +1,296 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { localizePath, type Locale } from '../../i18n/config';
+import { getContent, sharedCompany } from '../../i18n/content';
+import hydroPeltonImg from '../../assets/images/project-hydro-pelton.jpg';
+import docStatuteImg from '../../assets/images/doc-statute.jpg';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getContent(locale);
+const ps = t.powerSection;
+const contactBase = localizePath('/contact', locale);
+
+const powerServiceJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${sharedCompany.url}${localizePath('/power-engineering', locale)}#service`,
+  name: ps.pageTitle,
+  description: ps.pageIntro,
+  provider: {
+    '@id': `${sharedCompany.url}/#organization`,
+  },
+  areaServed: {
+    '@type': 'Country',
+    name: locale === 'fa' ? 'ایران' : 'Iran',
+  },
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: ps.domainsTitle,
+    itemListElement: ps.domains.map((domain, idx) => ({
+      '@type': 'Offer',
+      position: idx + 1,
+      itemOffered: {
+        '@type': 'Service',
+        name: domain.title,
+        description: domain.description,
+      },
+    })),
+  },
+};
+---
+
+<BaseLayout
+  title={t.meta.powerTitle}
+  description={t.meta.powerDescription}
+  currentPath={localizePath('/power-engineering', locale)}
+  locale={locale}
+  extraJsonLd={[powerServiceJsonLd]}
+>
+  <!-- Architectural Industrial Header -->
+  <section class="hero-grid-surface border-b border-border bg-surface py-12 md:py-16">
+    <div class="site-container">
+      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <h1 class="text-3xl font-bold leading-tight text-ink sm:text-4xl lg:leading-[1.3]">
+            {ps.pageTitle}
+          </h1>
+          <p class="mt-4 max-w-[64ch] text-base leading-8 text-ink-muted sm:text-lg">
+            {ps.pageIntro}
+          </p>
+
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <a
+              href={`${contactBase}?topic=power-systems`}
+              class="btn-interactive inline-flex min-h-[48px] items-center justify-center rounded-[var(--radius-control)] bg-accent px-6 text-sm font-semibold text-white hover:bg-accent-hover"
+            >
+              {ps.ctaPrimary}
+            </a>
+            <a
+              href="#scope-matrix"
+              class="btn-interactive inline-flex min-h-[48px] items-center justify-center rounded-[var(--radius-control)] border border-border-strong bg-surface px-5 text-sm font-semibold text-ink hover:bg-surface-subtle"
+            >
+              {ps.matrixTitle}
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="overflow-hidden rounded-[var(--radius-outer)] border border-border bg-canvas p-5 sm:p-6">
+            <h2 class="text-base font-bold text-ink">{ps.bridgeTitle}</h2>
+            <p class="mt-2 text-sm leading-7 text-ink-muted">{ps.bridgeDescription}</p>
+            <ol class="mt-5 flex flex-col gap-3 border-t border-border pt-4">
+              {
+                ps.bridgeSteps.map((item) => (
+                  <li class="flex items-start gap-3 rounded-[var(--radius-card)] border border-border bg-surface p-3.5">
+                    <span
+                      dir="ltr"
+                      class="inline-flex h-7 min-w-[34px] shrink-0 items-center justify-center rounded-[var(--radius-badge)] bg-hydro-tint px-2 text-xs font-bold text-hydro tabular-nums"
+                    >
+                      {item.step}
+                    </span>
+                    <div class="min-w-0">
+                      <p class="text-sm font-bold text-ink">{item.title}</p>
+                      <p class="mt-0.5 text-xs leading-6 text-ink-muted">{item.detail}</p>
+                    </div>
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Four Core Operational Disciplines (2x2 Architectural Grid with Hairline Dividers) -->
+  <section class="py-14 md:py-18">
+    <div class="site-container">
+      <div class="max-w-[64ch]" data-reveal>
+        <h2 class="text-2xl font-bold text-ink sm:text-3xl">{ps.domainsTitle}</h2>
+        <p class="mt-3 text-base text-ink-muted">{ps.domainsSubtitle}</p>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        {
+          ps.domains.map((domain, idx) => (
+            <article
+              id={domain.id}
+              data-reveal
+              style={`--reveal-delay: ${idx * 65}ms`}
+              class="card-hover flex flex-col justify-between rounded-[var(--radius-outer)] border border-border bg-surface p-6 sm:p-7"
+            >
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3.5">
+                  <span class="inline-flex rounded-[var(--radius-badge)] bg-hydro-tint px-2.5 py-1 text-xs font-semibold text-hydro">
+                    {domain.scope}
+                  </span>
+                  <a
+                    href={`${contactBase}?topic=${encodeURIComponent(domain.topicKey)}`}
+                    class="inline-flex min-h-[36px] items-center gap-1 text-xs font-semibold text-accent hover:text-accent-hover"
+                  >
+                    <span>{ps.inquirePowerCta}</span>
+                    <span aria-hidden="true">{locale === 'fa' ? '←' : '→'}</span>
+                  </a>
+                </div>
+
+                <h3 class="mt-4 text-xl font-bold text-ink">{domain.title}</h3>
+                <p class="mt-2.5 text-sm leading-7 text-ink-muted sm:text-base">{domain.description}</p>
+              </div>
+
+              <ul class="mt-5 flex flex-col gap-2.5 border-t border-border pt-4 text-sm text-ink">
+                {domain.deliverables.map((item) => (
+                  <li class="flex items-start gap-2.5">
+                    <svg
+                      class="mt-1 h-4 w-4 shrink-0 text-hydro"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      aria-hidden="true"
+                    >
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Engineering Scope & Credentials Matrix Table -->
+  <section id="scope-matrix" class="border-y border-border bg-surface-subtle/75 py-14 md:py-18">
+    <div class="site-container">
+      <div class="rounded-[var(--radius-outer)] border border-border bg-surface" data-reveal>
+        <div class="border-b border-border px-5 py-4 sm:px-6">
+          <h2 class="text-lg font-bold text-ink sm:text-xl">{ps.matrixTitle}</h2>
+          <p class="mt-1 text-xs text-ink-muted sm:text-sm">{ps.matrixSubtitle}</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[720px] border-collapse text-start text-sm">
+            <thead>
+              <tr class="border-b border-border bg-surface-subtle text-ink">
+                <th scope="col" class="px-4 py-3.5 text-start font-semibold">{ps.matrixColumns.domain}</th>
+                <th scope="col" class="px-4 py-3.5 text-start font-semibold">{ps.matrixColumns.technicalScope}</th>
+                <th scope="col" class="px-4 py-3.5 text-start font-semibold">{ps.matrixColumns.application}</th>
+                <th scope="col" class="px-4 py-3.5 text-start font-semibold">{ps.matrixColumns.legalBasis}</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border">
+              {
+                ps.matrixRows.map((row) => (
+                  <tr class="transition-colors hover:bg-accent-tint/45">
+                    <th scope="row" class="px-4 py-4 text-start font-bold text-ink">
+                      {row.domain}
+                    </th>
+                    <td class="px-4 py-4 leading-7 text-ink">{row.technicalScope}</td>
+                    <td class="px-4 py-4 leading-7 text-ink-muted">{row.application}</td>
+                    <td class="px-4 py-4 text-xs font-medium leading-6 text-hydro tabular-nums">{row.legalBasis}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Asymmetric Field Hardware + Statute Verification & 4-Step Execution Workflow -->
+  <section class="py-14 md:py-18">
+    <div class="site-container">
+      <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-7" data-reveal>
+          <h2 class="text-2xl font-bold text-ink sm:text-3xl">{ps.processTitle}</h2>
+          <ol class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {
+              ps.processSteps.map((item) => (
+                <li class="flex flex-col justify-between rounded-[var(--radius-card)] border border-border bg-surface p-5">
+                  <div>
+                    <span class="inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-badge)] bg-accent-tint text-sm font-bold text-accent tabular-nums">
+                      {item.step}
+                    </span>
+                    <h3 class="mt-3 text-base font-bold text-ink">{item.title}</h3>
+                    <p class="mt-2 text-sm leading-7 text-ink-muted">{item.description}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+
+        <aside class="flex flex-col gap-4 lg:col-span-5" data-reveal style="--reveal-delay: 80ms">
+          <div class="overflow-hidden rounded-[var(--radius-outer)] border border-border bg-surface">
+            <div class="grid grid-cols-12 gap-1 bg-border">
+              <div class="media-zoom col-span-7 aspect-[4/3] overflow-hidden bg-surface-subtle">
+                <Image
+                  src={hydroPeltonImg}
+                  alt={t.projectsSection.hydroTitle}
+                  width={712}
+                  height={949}
+                  class="h-full w-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+              <div class="media-zoom col-span-5 aspect-[4/3] overflow-hidden bg-surface-subtle p-2">
+                <Image
+                  src={docStatuteImg}
+                  alt={t.credentialsSection.items[3].alt}
+                  width={420}
+                  class="h-full w-full object-contain"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+            <div class="p-5">
+              <p class="text-sm font-bold text-ink">{t.credentialsSection.items[3].title}</p>
+              <p class="mt-1.5 text-xs leading-6 text-ink-muted">
+                {t.credentialsSection.items[3].summary}
+              </p>
+              <a
+                href={`${localizePath('/about', locale)}#certificates`}
+                class="mt-3 inline-flex min-h-[38px] items-center gap-1.5 text-xs font-semibold text-accent hover:text-accent-hover"
+              >
+                <span>{t.credentialsSection.viewAll}</span>
+                <span aria-hidden="true">{locale === 'fa' ? '←' : '→'}</span>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Direct Power Engineering Inquiry Band -->
+      <div
+        data-reveal
+        class="mt-12 grid grid-cols-1 items-center gap-6 rounded-[var(--radius-outer)] border border-border bg-surface p-6 sm:p-9 lg:grid-cols-12"
+      >
+        <div class="lg:col-span-7">
+          <h2 class="text-xl font-bold text-ink sm:text-2xl">{ps.ctaTitle}</h2>
+          <p class="mt-2 max-w-[58ch] text-sm leading-7 text-ink-muted sm:text-base">{ps.ctaDescription}</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 lg:col-span-5 lg:justify-end">
+          <a
+            href={`${contactBase}?topic=power-systems`}
+            class="btn-interactive inline-flex min-h-[48px] items-center justify-center rounded-[var(--radius-control)] bg-accent px-6 text-sm font-semibold text-white hover:bg-accent-hover"
+          >
+            {ps.ctaPrimary}
+          </a>
+          <a
+            href={localizePath('/turbines', locale)}
+            class="btn-interactive inline-flex min-h-[48px] items-center justify-center rounded-[var(--radius-control)] border border-border-strong bg-canvas px-5 text-sm font-semibold text-ink hover:bg-surface-subtle"
+          >
+            {ps.ctaSecondary}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

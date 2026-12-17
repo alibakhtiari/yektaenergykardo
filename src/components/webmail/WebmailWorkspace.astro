@@ -1,0 +1,316 @@
+---
+interface Props {
+  email: string;
+  locale: 'fa' | 'en';
+  isFa: boolean;
+}
+
+const { email, locale, isFa } = Astro.props;
+
+const folders = [
+  { id: 'inbox', label: isFa ? 'صندوق ورودی' : 'Inbox', countAttr: 'data-count-unread', active: true },
+  { id: 'starred', label: isFa ? 'ستاره‌دار' : 'Starred', countAttr: 'data-count-starred', active: false },
+  { id: 'sent', label: isFa ? 'ارسال‌شده‌ها' : 'Sent', countAttr: 'data-count-sent', active: false },
+  { id: 'drafts', label: isFa ? 'پیش‌نویس‌ها' : 'Drafts', countAttr: 'data-count-drafts', active: false },
+  { id: 'archive', label: isFa ? 'بایگانی' : 'Archive', countAttr: 'data-count-archive', active: false },
+  { id: 'spam', label: isFa ? 'هرزنامه' : 'Spam', countAttr: 'data-count-spam', active: false },
+  { id: 'trash', label: isFa ? 'زباله‌دان' : 'Trash', countAttr: 'data-count-trash', active: false },
+];
+---
+
+<div
+  id="webmail-app"
+  data-mailbox={email}
+  data-locale={locale}
+  class="flex min-h-[100dvh] flex-col"
+>
+  <header class="sticky top-0 z-30 border-b border-border bg-surface">
+    <div class="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-3">
+        <a href={isFa ? '/' : '/en'} class="text-base font-bold text-ink hover:text-accent">
+          {isFa ? 'یکتا انرژی سبز کاردو' : 'Yekta Energy Sabz Kardo'}
+        </a>
+        <span class="hidden rounded-[var(--radius-badge)] bg-accent-tint px-2.5 py-1 text-xs font-semibold text-accent sm:inline-flex" dir="ltr">
+          {email}
+        </span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          id="open-compose-btn"
+          class="btn-interactive inline-flex min-h-[44px] items-center gap-2 rounded-[var(--radius-control)] bg-accent px-4 text-sm font-semibold text-white hover:bg-accent-hover"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" />
+          </svg>
+          <span>{isFa ? 'ارسال ایمیل' : 'Compose'}</span>
+        </button>
+        <button
+          type="button"
+          id="refresh-mail-btn"
+          aria-label={isFa ? 'بروزرسانی پیام‌ها' : 'Refresh messages'}
+          title={isFa ? 'بروزرسانی' : 'Refresh'}
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[var(--radius-control)] border border-border bg-canvas text-ink hover:bg-surface-subtle"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          id="open-settings-btn"
+          aria-label={isFa ? 'تنظیمات ایمیل و رمز عبور' : 'Mail & Password Settings'}
+          title={isFa ? 'تنظیمات' : 'Settings'}
+          class="inline-flex min-h-[44px] items-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-canvas px-3 text-xs font-semibold text-ink hover:bg-surface-subtle"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+          <span class="hidden sm:inline">{isFa ? 'تنظیمات' : 'Settings'}</span>
+        </button>
+        <a
+          href={isFa ? '/webmail?lang=en' : '/webmail'}
+          class="inline-flex min-h-[44px] items-center rounded-[var(--radius-control)] border border-border bg-canvas px-3 text-xs font-semibold text-ink hover:bg-surface-subtle"
+        >
+          {isFa ? 'EN' : 'فارسی'}
+        </a>
+        <button
+          type="button"
+          id="logout-btn"
+          class="inline-flex min-h-[44px] items-center rounded-[var(--radius-control)] border border-border bg-surface px-3.5 text-xs font-semibold text-ink-muted hover:border-border-strong hover:text-ink"
+        >
+          {isFa ? 'خروج' : 'Sign Out'}
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mx-auto grid w-full max-w-[1440px] grid-cols-1 items-start gap-3 p-3 sm:gap-4 sm:p-6 lg:flex-1 lg:grid-cols-12 lg:items-stretch">
+    <!-- Folders Sidebar -->
+    <aside class="flex flex-row items-center gap-2 overflow-x-auto pb-1 lg:col-span-2 lg:flex-col lg:items-stretch lg:pb-0">
+      {
+        folders.map((f) => (
+          <button
+            type="button"
+            data-folder-btn={f.id}
+            aria-pressed={f.active ? 'true' : 'false'}
+            class:list={[
+              'flex min-h-[44px] shrink-0 items-center justify-between gap-3 rounded-[var(--radius-control)] border px-3.5 text-sm',
+              f.active
+                ? 'border-accent bg-accent-tint font-semibold text-accent'
+                : 'border-border bg-surface font-medium text-ink hover:bg-surface-subtle',
+            ]}
+          >
+            <span>{f.label}</span>
+            <span
+              {...{ [f.countAttr]: '' }}
+              class:list={[
+                'text-xs tabular-nums',
+                f.active ? 'rounded-[var(--radius-badge)] bg-accent px-2 py-0.5 text-white' : 'text-ink-muted',
+              ]}
+            >
+              0
+            </span>
+          </button>
+        ))
+      }
+
+      <button
+        type="button"
+        id="empty-trash-btn"
+        hidden
+        class="mt-1 inline-flex min-h-[42px] shrink-0 items-center justify-center rounded-[var(--radius-control)] border border-red-200 bg-red-50 px-3 text-xs font-semibold text-red-700 hover:bg-red-100"
+      >
+        {isFa ? 'خالی کردن زباله‌دان' : 'Empty Trash'}
+      </button>
+    </aside>
+
+    <!-- Message List -->
+    <section id="mail-list-section" class="flex flex-col overflow-hidden rounded-[var(--radius-outer)] border border-border bg-surface lg:col-span-4 lg:flex lg:max-h-[calc(100dvh-110px)]">
+      <div class="flex flex-col gap-2 border-b border-border p-3">
+        <div class="flex items-center gap-2">
+          <label for="mail-search-input" class="sr-only">{isFa ? 'جستجوی پیام‌ها' : 'Search messages'}</label>
+          <input
+            type="search"
+            id="mail-search-input"
+            placeholder={isFa ? 'جستجو در موضوع، فرستنده یا متن...' : 'Search subject, sender, or body...'}
+            class="block min-h-[42px] flex-1 rounded-[var(--radius-control)] border border-border bg-canvas px-3 text-base text-ink placeholder:text-ink-muted/70 focus:border-accent focus:bg-surface sm:text-sm"
+          />
+          <button
+            type="button"
+            id="unread-filter-btn"
+            aria-pressed="false"
+            class="inline-flex min-h-[42px] shrink-0 items-center rounded-[var(--radius-control)] border border-border bg-canvas px-3 text-xs font-semibold text-ink-muted hover:bg-surface-subtle"
+          >
+            {isFa ? 'خوانده‌نشده' : 'Unread'}
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <label class="inline-flex min-h-[36px] cursor-pointer items-center gap-2 px-1 text-ink-muted">
+            <input type="checkbox" id="select-all-checkbox" class="h-4 w-4 accent-accent" />
+            <span>{isFa ? 'انتخاب همه' : 'Select all'}</span>
+          </label>
+
+          <div id="bulk-actions-bar" hidden class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-bulk-action="read" class="min-h-[34px] rounded border border-border bg-canvas px-2.5 py-1 font-medium text-ink hover:bg-surface-subtle">
+              {isFa ? 'خوانده' : 'Read'}
+            </button>
+            <button type="button" data-bulk-action="unread" class="min-h-[34px] rounded border border-border bg-canvas px-2.5 py-1 font-medium text-ink hover:bg-surface-subtle">
+              {isFa ? 'خوانده‌نشده' : 'Unread'}
+            </button>
+            <button type="button" data-bulk-action="archive" class="min-h-[34px] rounded border border-border bg-canvas px-2.5 py-1 font-medium text-ink hover:bg-surface-subtle">
+              {isFa ? 'بایگانی' : 'Archive'}
+            </button>
+            <button type="button" data-bulk-action="spam" class="min-h-[34px] rounded border border-border bg-canvas px-2.5 py-1 font-medium text-ink hover:bg-surface-subtle">
+              {isFa ? 'هرزنامه' : 'Spam'}
+            </button>
+            <button type="button" data-bulk-action="delete" class="min-h-[34px] rounded border border-red-200 bg-red-50 px-2.5 py-1 font-semibold text-red-700 hover:bg-red-100">
+              {isFa ? 'حذف' : 'Delete'}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="mail-list" class="max-h-[68dvh] flex-1 divide-y divide-border overflow-y-auto lg:max-h-none">
+        <p class="p-6 text-center text-sm text-ink-muted">
+          {isFa ? 'در حال بارگذاری پیام‌ها...' : 'Loading messages...'}
+        </p>
+      </div>
+    </section>
+
+    <!-- Message Reader -->
+    <section id="mail-reader-section" class="hidden flex-col overflow-hidden rounded-[var(--radius-outer)] border border-border bg-surface lg:col-span-6 lg:flex lg:max-h-[calc(100dvh-110px)]">
+      <div id="mail-reader-empty" class="flex flex-1 flex-col items-center justify-center p-10 text-center text-sm text-ink-muted">
+        <p>{isFa ? 'برای مشاهده محتوای پیام، یک ایمیل را از فهرست انتخاب کنید.' : 'Select a message from the list to read it.'}</p>
+      </div>
+
+      <div id="mail-reader" hidden class="flex flex-1 flex-col overflow-hidden">
+        <div class="flex flex-col gap-3 border-b border-border p-4 sm:p-5">
+          <div class="flex items-center justify-between gap-2 lg:hidden">
+            <button
+              type="button"
+              id="mobile-back-to-list-btn"
+              class="inline-flex min-h-[42px] items-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-canvas px-3 text-xs font-semibold text-ink hover:bg-surface-subtle"
+            >
+              <span aria-hidden="true">{isFa ? '→' : '←'}</span>
+              <span>{isFa ? 'بازگشت به فهرست' : 'Back to list'}</span>
+            </button>
+          </div>
+
+          <div class="flex items-start justify-between gap-3">
+            <h2 id="reader-subject" class="text-lg font-bold text-ink"></h2>
+            <button
+              type="button"
+              id="reader-star-btn"
+              aria-label={isFa ? 'ستاره‌دار کردن' : 'Toggle star'}
+              class="inline-flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-[var(--radius-control)] border border-border bg-canvas text-ink-muted hover:bg-surface-subtle"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+            </button>
+          </div>
+
+          <dl class="flex flex-col gap-1 text-xs text-ink-muted">
+            <div class="flex flex-wrap gap-1.5">
+              <dt class="font-semibold text-ink">{isFa ? 'از:' : 'From:'}</dt>
+              <dd id="reader-from" dir="ltr"></dd>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <dt class="font-semibold text-ink">{isFa ? 'به:' : 'To:'}</dt>
+              <dd id="reader-to" dir="ltr"></dd>
+            </div>
+            <div id="reader-cc-wrap" hidden class="flex flex-wrap gap-1.5">
+              <dt class="font-semibold text-ink">CC:</dt>
+              <dd id="reader-cc" dir="ltr"></dd>
+            </div>
+            <div id="reader-bcc-wrap" hidden class="flex flex-wrap gap-1.5">
+              <dt class="font-semibold text-ink">BCC:</dt>
+              <dd id="reader-bcc" dir="ltr"></dd>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <dt class="font-semibold text-ink">{isFa ? 'تاریخ:' : 'Date:'}</dt>
+              <dd id="reader-date" class="tabular-nums"></dd>
+            </div>
+          </dl>
+
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button
+              type="button"
+              id="reader-reply-btn"
+              class="btn-interactive inline-flex min-h-[38px] items-center rounded-[var(--radius-control)] bg-accent px-3.5 text-xs font-semibold text-white hover:bg-accent-hover"
+            >
+              {isFa ? 'پاسخ' : 'Reply'}
+            </button>
+            <button
+              type="button"
+              id="reader-reply-all-btn"
+              class="inline-flex min-h-[38px] items-center rounded-[var(--radius-control)] border border-border bg-canvas px-3 text-xs font-medium text-ink hover:bg-surface-subtle"
+            >
+              {isFa ? 'پاسخ به همه' : 'Reply All'}
+            </button>
+            <button
+              type="button"
+              id="reader-forward-btn"
+              class="inline-flex min-h-[38px] items-center rounded-[var(--radius-control)] border border-border bg-canvas px-3 text-xs font-medium text-ink hover:bg-surface-subtle"
+            >
+              {isFa ? 'ارسال به دیگری' : 'Forward'}
+            </button>
+            <button
+              type="button"
+              id="reader-toggle-read-btn"
+              class="inline-flex min-h-[38px] items-center rounded-[var(--radius-control)] border border-border bg-canvas px-3 text-xs font-medium text-ink hover:bg-surface-subtle"
+            >
+              {isFa ? 'خوانده‌نشده' : 'Mark Unread'}
+            </button>
+            <button
+              type="button"
+              id="reader-archive-btn"
+              class="inline-flex min-h-[38px] items-center rounded-[var(--radius-control)] border border-border bg-canvas px-3 text-xs font-medium text-ink hover:bg-surface-subtle"
+            >
+              {isFa ? 'بایگانی' : 'Archive'}
+            </button>
+            <button
+              type="button"
+              id="reader-spam-btn"
+              class="inline-flex min-h-[38px] items-center rounded-[var(--radius-control)] border border-border bg-canvas px-3 text-xs font-medium text-ink hover:bg-surface-subtle"
+            >
+              {isFa ? 'هرزنامه' : 'Spam'}
+            </button>
+            <button
+              type="button"
+              id="reader-delete-btn"
+              class="inline-flex min-h-[38px] items-center rounded-[var(--radius-control)] border border-red-200 bg-red-50 px-3 text-xs font-semibold text-red-700 hover:bg-red-100"
+            >
+              {isFa ? 'حذف' : 'Delete'}
+            </button>
+          </div>
+
+          <div
+            id="external-images-banner"
+            hidden
+            class="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-control)] border border-border bg-surface-subtle px-3.5 py-2 text-xs text-ink-muted"
+          >
+            <span>
+              {isFa
+                ? 'تصاویر خارجی برای حفظ حریم خصوصی مسدود شدند.'
+                : 'External images are blocked to protect your privacy.'}
+            </span>
+            <button
+              type="button"
+              id="load-external-images-btn"
+              class="inline-flex min-h-[32px] items-center rounded-[var(--radius-badge)] border border-border-strong bg-surface px-2.5 font-semibold text-ink hover:bg-canvas"
+            >
+              {isFa ? 'نمایش تصاویر خارجی' : 'Load external images'}
+            </button>
+          </div>
+        </div>
+
+        <div id="reader-body" class="flex-1 overflow-y-auto p-3 text-sm leading-7 text-ink sm:p-5"></div>
+      </div>
+    </section>
+  </div>
+</div>

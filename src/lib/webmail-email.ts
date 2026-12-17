@@ -1,6 +1,6 @@
 /**
- * Outbound email delivery helper.
- * Uses Resend HTTP API when RESEND_API_KEY is configured (allows sending to any recipient on Workers Free),
+ * Outbound email delivery helper with RFC 5322 header sanitization.
+ * Uses Resend HTTP API when RESEND_API_KEY is configured,
  * and falls back to Cloudflare's send_email binding (EMAIL) otherwise.
  */
 
@@ -14,6 +14,18 @@ export interface OutboundEmailParams {
   subject: string;
   text: string;
   headers?: Record<string, string>;
+}
+
+export function sanitizeHeaderValue(value: string): string {
+  return String(value ?? '').replace(/[\r\n\0]+/g, ' ').trim();
+}
+
+export function formatRfc5322FromHeader(fromName: string, fromEmail: string): string {
+  const cleanEmail = sanitizeHeaderValue(fromEmail).replace(/[<>"]/g, '');
+  const cleanName = sanitizeHeaderValue(fromName);
+  if (!cleanName) return cleanEmail;
+  const escapedName = cleanName.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+  return `"${escapedName}" <${cleanEmail}>`;
 }
 
 export function hasOutboundEmailProvider(env: {
@@ -30,23 +42,36 @@ export async function sendOutboundEmail(
   },
   params: OutboundEmailParams
 ): Promise<{ messageId?: string; provider: 'resend' | 'cloudflare' }> {
+  const safeSubject = sanitizeHeaderValue(params.subject);
+  const safeFromName = sanitizeHeaderValue(params.fromName);
+  const safeFromEmail = sanitizeHeaderValue(params.fromEmail);
+
+  const safeHeaders: Record<string, string> = {};
+  if (params.headers) {
+    for (const [k, v] of Object.entries(params.headers)) {
+      const cleanKey = sanitizeHeaderValue(k).replace(/[^A-Za-z0-9-]/g, '');
+      const cleanVal = sanitizeHeaderValue(v);
+      if (cleanKey && cleanVal) {
+        safeHeaders[cleanKey] = cleanVal;
+      }
+    }
+  }
+
   if (env.RESEND_API_KEY) {
-    const fromHeader = params.fromName
-      ? `${params.fromName} <${params.fromEmail}>`
-      : params.fromEmail;
+    const fromHeader = formatRfc5322FromHeader(safeFromName, safeFromEmail);
 
     const payload: Record<string, unknown> = {
       from: fromHeader,
       to: params.to,
-      subject: params.subject,
+      subject: safeSubject,
       text: params.text,
     };
 
     if (params.cc && params.cc.length > 0) payload.cc = params.cc;
     if (params.bcc && params.bcc.length > 0) payload.bcc = params.bcc;
-    if (params.replyTo) payload.reply_to = params.replyTo;
-    if (params.headers && Object.keys(params.headers).length > 0) {
-      payload.headers = params.headers;
+    if (params.replyTo) payload.reply_to = sanitizeHeaderValue(params.replyTo);
+    if (Object.keys(safeHeaders).length > 0) {
+      payload.headers = safeHeaders;
     }
 
     const res = await fetch('https://api.resend.com/emails', {
@@ -69,14 +94,14 @@ export async function sendOutboundEmail(
 
   if (env.EMAIL) {
     const result = await env.EMAIL.send({
-      from: { email: params.fromEmail, name: params.fromName },
+      from: { email: safeFromEmail, name: safeFromName },
       to: params.to,
       ...(params.cc && params.cc.length > 0 ? { cc: params.cc } : {}),
       ...(params.bcc && params.bcc.length > 0 ? { bcc: params.bcc } : {}),
-      ...(params.replyTo ? { replyTo: params.replyTo } : {}),
-      subject: params.subject,
+      ...(params.replyTo ? { replyTo: sanitizeHeaderValue(params.replyTo) } : {}),
+      subject: safeSubject,
       text: params.text,
-      ...(params.headers && Object.keys(params.headers).length > 0 ? { headers: params.headers } : {}),
+      ...(Object.keys(safeHeaders).length > 0 ? { headers: safeHeaders } : {}),
     });
     return {
       messageId: result && typeof result === 'object' && 'messageId' in result ? result.messageId : undefined,

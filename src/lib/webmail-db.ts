@@ -1,5 +1,5 @@
 /**
- * Cloudflare D1 storage helpers, mailbox settings, and HTML sanitization for /webmail.
+ * Cloudflare D1 storage helpers, mailbox allowlist checks, settings, and HTML sanitization for /webmail.
  */
 
 export type MailFolder = 'inbox' | 'sent' | 'drafts' | 'archive' | 'spam' | 'trash';
@@ -17,6 +17,7 @@ export interface StoredEmail {
   subject: string;
   text_body: string;
   html_body: string;
+  has_external_images?: boolean;
   message_id: string;
   in_reply_to: string;
   is_read: number;
@@ -57,7 +58,7 @@ function escapeLikePattern(query: string): string {
 
 export function sanitizeEmailHtml(rawHtml: string): string {
   if (!rawHtml) return '';
-  return truncate(rawHtml, MAX_BODY_CHARS)
+  const cleaned = truncate(rawHtml, MAX_BODY_CHARS)
     .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
     .replace(/<style\b[^<]*(?:(?!<\/style>)<[^<]*)*<\/style>/gi, '')
     .replace(/<(iframe|object|embed|form|meta|link|base|svg|math|applet)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
@@ -66,6 +67,61 @@ export function sanitizeEmailHtml(rawHtml: string): string {
     .replace(/([\s/])srcdoc\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '$1')
     .replace(/(href|src|srcset|action|formaction|xlink:href)\s*=\s*(['"])\s*(?:javascript|vbscript|data):[^'"]*\2/gi, '$1="#"')
     .replace(/(href|src|srcset|action|formaction|xlink:href)\s*=\s*(?!['"])\s*(?:javascript|vbscript|data):[^\s>]*/gi, '$1="#"');
+
+  // Ensure links open safely in a new tab outside the sandboxed iframe
+  return cleaned.replace(/<a\b([^>]*)>/gi, (_match, attrs: string) => {
+    const stripped = attrs
+      .replace(/\s+target\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+      .replace(/\s+rel\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+    return `<a${stripped} target="_blank" rel="noopener noreferrer">`;
+  });
+}
+
+export function hasExternalEmailImages(html: string): boolean {
+  if (!html) return false;
+  return (
+    /<img\b[^>]*\b(?:src|srcset)\s*=\s*(['"]?)\s*https?:\/\//i.test(html) ||
+    /url\(\s*(['"]?)\s*https?:\/\//i.test(html)
+  );
+}
+
+export async function isAllowedInboundMailbox(
+  env: {
+    DB?: D1Database;
+    DEFAULT_MAILBOX?: string;
+    WEBMAIL_USERS?: string;
+  },
+  recipientEmail: string
+): Promise<boolean> {
+  const normalized = recipientEmail.trim().toLowerCase();
+  if (!normalized) return false;
+
+  const defaultMailbox = (env.DEFAULT_MAILBOX || 'info@yektaenergykardo.ir').trim().toLowerCase();
+  if (normalized === defaultMailbox) return true;
+
+  if (env.WEBMAIL_USERS) {
+    try {
+      const users = JSON.parse(env.WEBMAIL_USERS) as Record<string, string>;
+      if (Object.keys(users).some((k) => k.trim().toLowerCase() === normalized)) {
+        return true;
+      }
+    } catch {
+      // Ignore invalid JSON
+    }
+  }
+
+  if (env.DB) {
+    try {
+      const row = await env.DB.prepare('SELECT email FROM mailboxes WHERE lower(email) = ?1')
+        .bind(normalized)
+        .first<{ email: string }>();
+      if (row?.email) return true;
+    } catch {
+      // Ignore if table not yet migrated
+    }
+  }
+
+  return false;
 }
 
 export async function getMailboxSettings(
@@ -132,7 +188,7 @@ export async function updateMailboxSettings(
        WHERE lower(email) = ?6`
     )
     .bind(
-      truncate(settings.displayName.trim() || DEFAULT_SENDER_NAME, 120),
+      truncate(settings.displayName.replace(/[\r\n\0]/g, ' ').trim() || DEFAULT_SENDER_NAME, 120),
       truncate(settings.backupEmail.trim().toLowerCase(), 254),
       settings.autoForward ? 1 : 0,
       truncate(settings.signature.trim(), 2000),
@@ -294,8 +350,10 @@ export async function getEmailById(
     .bind(id, mailbox.toLowerCase())
     .first<StoredEmail>();
   if (!row) return null;
+  const sanitized = sanitizeEmailHtml(row.html_body);
   return {
     ...row,
-    html_body: sanitizeEmailHtml(row.html_body),
+    html_body: sanitized,
+    has_external_images: hasExternalEmailImages(sanitized),
   };
 }

@@ -2,6 +2,8 @@ import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
 import {
   authenticateMailbox,
+  buildSessionCookie,
+  createSessionToken,
   getAuthenticatedSession,
   hashPassword,
   isSameOriginRequest,
@@ -112,6 +114,7 @@ export const PATCH: APIRoute = async ({ request }) => {
     });
 
     let passwordChanged = false;
+    let rotatedSessionCookie = '';
     const newPassword = String(body.new_password ?? '');
     const currentPassword = String(body.current_password ?? '');
 
@@ -138,12 +141,27 @@ export const PATCH: APIRoute = async ({ request }) => {
         .bind(newHash, new Date().toISOString(), session.email)
         .run();
       passwordChanged = true;
+
+      if (env.WEBMAIL_SESSION_SECRET) {
+        const freshToken = await createSessionToken(
+          session.email,
+          env.WEBMAIL_SESSION_SECRET,
+          newHash
+        );
+        const isHttps = new URL(request.url).protocol === 'https:';
+        rotatedSessionCookie = buildSessionCookie(freshToken, isHttps);
+      }
     }
 
     const updated = await getMailboxSettings(env.DB, session.email);
+    const responseHeaders: Record<string, string> = {
+      ...WEBMAIL_SECURITY_HEADERS,
+      ...(rotatedSessionCookie ? { 'Set-Cookie': rotatedSessionCookie } : {}),
+    };
+
     return new Response(JSON.stringify({ ok: true, passwordChanged, settings: updated }), {
       status: 200,
-      headers: WEBMAIL_SECURITY_HEADERS,
+      headers: responseHeaders,
     });
   } catch {
     return new Response(JSON.stringify({ error: 'Invalid settings payload.' }), {

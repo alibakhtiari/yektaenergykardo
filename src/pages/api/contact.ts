@@ -2,9 +2,11 @@ import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
 import { checkRateLimit, getClientIp, isSameOriginRequest, WEBMAIL_SECURITY_HEADERS } from '../../lib/webmail-auth';
 import { insertEmail } from '../../lib/webmail-db';
-import { hasOutboundEmailProvider, sendOutboundEmail } from '../../lib/webmail-email';
+import { hasOutboundEmailProvider, sanitizeHeaderValue, sendOutboundEmail } from '../../lib/webmail-email';
 
 export const prerender = false;
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export const POST: APIRoute = async ({ request }) => {
   if (!isSameOriginRequest(request)) {
@@ -41,11 +43,11 @@ export const POST: APIRoute = async ({ request }) => {
       });
     }
 
-    const name = String(body.name || '').trim().slice(0, 120);
-    const phone = String(body.phone || '').trim().slice(0, 40);
-    const senderEmail = String(body.email || '').trim().slice(0, 160);
-    const topic = String(body.topic || 'Website Consultation Inquiry').trim().slice(0, 200);
-    const details = String(body.details || '').trim().slice(0, 4000);
+    const name = sanitizeHeaderValue(String(body.name || '')).slice(0, 120);
+    const phone = sanitizeHeaderValue(String(body.phone || '')).slice(0, 40);
+    const rawEmail = sanitizeHeaderValue(String(body.email || '')).slice(0, 254).toLowerCase();
+    const topic = sanitizeHeaderValue(String(body.topic || 'Website Consultation Inquiry')).slice(0, 200);
+    const details = String(body.details || '').replace(/\0/g, '').trim().slice(0, 4000);
 
     if (!name || !phone || !details) {
       return new Response(
@@ -54,12 +56,21 @@ export const POST: APIRoute = async ({ request }) => {
       );
     }
 
-    const targetMailbox = (env.DEFAULT_MAILBOX || 'info@yektaenergykardo.ir').toLowerCase();
-    const subject = `[Website Inquiry] ${topic} (${name})`;
+    if (rawEmail && !EMAIL_RE.test(rawEmail)) {
+      return new Response(
+        JSON.stringify({ error: 'Provided email address is invalid.' }),
+        { status: 400, headers: WEBMAIL_SECURITY_HEADERS }
+      );
+    }
+
+    const mailDomain = env.MAIL_DOMAIN || 'yektaenergykardo.ir';
+    const targetMailbox = (env.DEFAULT_MAILBOX || `info@${mailDomain}`).toLowerCase();
+    const formSystemSender = `website-form@${mailDomain}`;
+    const subject = `[فرم استعلام سایت] ${topic} (${name})`;
     const textBody = [
       `Name: ${name}`,
       `Phone: ${phone}`,
-      senderEmail ? `Email: ${senderEmail}` : 'Email: (not provided)',
+      rawEmail ? `Reply-To Email: ${rawEmail}` : 'Reply-To Email: (not provided)',
       `Topic: ${topic}`,
       '',
       'Project Details:',
@@ -71,8 +82,9 @@ export const POST: APIRoute = async ({ request }) => {
       await insertEmail(env.DB, {
         mailbox: targetMailbox,
         folder: 'inbox',
-        fromAddr: senderEmail || `website-form@${env.MAIL_DOMAIN || 'yektaenergykardo.ir'}`,
-        fromName: name,
+        // Always attribute to the verified website form address so unverified user input cannot spoof internal/external senders
+        fromAddr: formSystemSender,
+        fromName: `${name} (فرم وب‌سایت)`,
         toAddr: targetMailbox,
         subject,
         textBody,
@@ -88,7 +100,7 @@ export const POST: APIRoute = async ({ request }) => {
           fromEmail: targetMailbox,
           fromName: 'Yekta Website Form',
           to: [targetMailbox],
-          ...(senderEmail && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(senderEmail) ? { replyTo: senderEmail } : {}),
+          ...(rawEmail ? { replyTo: rawEmail } : {}),
           subject,
           text: textBody,
         });

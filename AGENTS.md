@@ -1,27 +1,39 @@
 # AGENTS.md
 
-**Yekta Energy Sabz Kardo** (یکتا انرژی سبز کاردو), Persian-language site, https://yektaenergykardo.ir
+**Yekta Energy Sabz Kardo** (یکتا انرژی سبز کاردو), bilingual Persian-default (`fa`, RTL) and English (`en`, LTR) corporate engineering site, `yektaenergykardo.ir`.
 
-Stack: **Astro 7** + **Tailwind 4**. Tailwind 4 is CSS-first: theme tokens in `@theme` inside a CSS file, `@tailwindcss/vite` plugin, `@import "tailwindcss"`, no `tailwind.config.js`, no `@tailwind base/components/utilities`.
+Stack: **Astro 7** + **Tailwind CSS v4** + **Cloudflare Workers** (`src/worker.ts` combining Astro SSR/static assets with inbound `postal-mime` Email Routing into **Cloudflare D1** and **KV** sessions). Tailwind 4 is CSS-first: theme tokens in `@theme` inside `src/styles/global.css`, `@tailwindcss/vite` plugin, `@import "tailwindcss"`, no `tailwind.config.js`, no `@tailwind base/components/utilities`.
 
 ## Commands
 
-`npm run dev`, `npm run build`, `npm run preview` (standard Astro scripts; check `package.json` for actual names). Build and check console output before declaring done.
+- `npm run dev` — start local Astro dev server
+- `npm test` — run Node native TypeScript unit & security tests (`tests/*.test.ts`)
+- `npm run build` — build production client & Cloudflare Worker bundles
+- `npm run preview` — build and preview locally
+- `npm run deploy` — build and deploy to Cloudflare Workers (`astro build && wrangler deploy`)
 
-## Language and direction
+Always run `npm test` and `npm run build` and check console output before declaring done.
 
-- `lang="fa"`, `dir="rtl"`. UI copy in Persian. Use logical CSS properties (`margin-inline`, `padding-inline-start`, `inset-inline-*`), not `left`/`right`.
+## Language, Routes, and Direction
 
-## Facts (source of truth: `1.docx`)
+- Persian default (`lang="fa"`, `dir="rtl"`): `/`, `/turbines`, `/power-engineering`, `/projects`, `/about`, `/contact`
+- English (`lang="en"`, `dir="ltr"`): `/en`, `/en/turbines`, `/en/power-engineering`, `/en/projects`, `/en/about`, `/en/contact`
+- Corporate Webmail (`noindex`, authenticated): `/webmail` and `/api/webmail/*`
+- Use logical CSS properties (`margin-inline`, `padding-inline`, `inset-inline-*`, `border-s/e`, `text-start/end`), never physical `left`/`right`.
+- Canonical URLs use `trailingSlash: 'never'` (`astro.config.mjs` and `normalizePathname` in `src/i18n/config.ts`).
 
-Facts come from `1.docx` in repo root. Never invent or embellish facts, stats, testimonials, or certificates. If a fact isn't in `1.docx`, ask.
+## Dual-Pillar Domain & Verified Facts (Source of Truth: `1.docx` & Official Scans)
 
-- Name: یکتا انرژی سبز کاردو (Yekta Energy Sabz Kardo); domain `yektaenergykardo.ir`; email `info@yektaenergykardo.ir`
-- Registration no. 10528; national ID 14006136662
-- Address: سنندج-دوشان –خیابان مشاهیر کرد –جنب مدرسه ابتدایی
-- Phone ۰۸۷۳۳۶۶۶۷۱۰ (08733666710); mobile 09177612985
-- 10 years active, since 1395 (2016 solar Hijri)
-- Services: energy-use optimization consulting; wind and hydro farm consulting and design; wind/hydro turbine design, engineering, production; electrical and power engineering (generation, transmission, distribution, industrial equipment, power plants)
-- Source-stated stats: 1 water project at 30 kW; 3 wind turbines; 10 wind turbines in progress
-- Company intro materials in source: statute, org structure, certificates, mission and vision
-- Logos and certificates live in `1.docx` `word/media/*`; extract from there, don't fabricate assets
+Facts come strictly from `1.docx` in repo root and the official scans extracted from `1.docx` (`word/media/*` -> `src/assets/images/*`). Never invent or embellish facts, stats, testimonials, team bios, or certificates. If a fact isn't in `1.docx` or the official permits/statute, ask.
+
+- **Legal Name:** شرکت یکتا انرژی سبز کاردو (Yekta Energy Sabz Kardo Co., LLC); domain `yektaenergykardo.ir`; email `info@yektaenergykardo.ir`
+- **Identifiers:** Registration no. `10528`; National ID `14006136662`; active continuously for 10 years since `1395 SH` (`2016`)
+- **Address:** سنندج، دوشان، خیابان مشاهیر کرد، جنب مدرسه ابتدایی
+- **Phones:** Landline `۰۸۷۳۳۶۶۶۷۱۰` (`+98 87 3366 6710`); Mobile `۰۹۱۷۷۶۱۲۹۸۵` (`+98 917 761 2985`)
+- **Pillar 1 — Wind & Hydro Turbines (`/turbines`):** Design, engineering, and domestic manufacturing of vertical-axis wind turbines (`WT-1K` through `WT-20K`, 1 kW to 20 kW, 3-phase AC permanent-magnet synchronous generator, `<40 dB`, `1.5 m/s` cut-in, `-40°C` to `+80°C`, 20-year design life; note `WT-5K`..`WT-20K` rated voltage is `110 V / 220 V / 240 V`) and Pelton hydro turbines (including 1 completed 30 kW hydro power project, 3 installed wind turbines, and 10 wind turbines in progress).
+- **Pillar 2 — Industrial & Power Electrical Engineering (`/power-engineering`):** Grounded in `1.docx` Item 2 and Article 2 of the registered Articles of Association (`doc-statute.jpg`): power system studies and generation, transmission, and distribution networks; industrial electrical equipment, protection/control panels, and power-plant electrical infrastructure; small-scale distributed generation (`DG`), combined heat and power (`CHP`), and energy recovery; industrial energy auditing, smart Building Management Systems (`BMS`), and wind/hydro farm feasibility and design.
+- **Official Credentials (`src/assets/images/`):**
+  - Kurdistan Science & Technology Park Technology Unit Permit (`1404212004293`, Contract `01/232/ص`)
+  - Ministry of Industry, Mine & Trade Establishment License (`399/28785`, 100 wind turbines/year in Sanandaj)
+  - Ministry of Petroleum / Supreme Energy Council Bronze Award in Energy Optimization (`146293`)
+  - Registered Articles of Association (`doc-statute.jpg`, Reg. No. `10528`)

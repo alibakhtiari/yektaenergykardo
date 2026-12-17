@@ -1,27 +1,41 @@
-# Yekta Energy Sabz Kardo
+# Yekta Energy Sabz Kardo (یکتا انرژی سبز کاردو)
 
-Bilingual corporate and technical engineering website for **Yekta Energy Sabz Kardo** (`yektaenergykardo.ir`), built with Astro 7, Tailwind CSS v4, and Cloudflare Workers.
+Bilingual corporate and technical engineering website for **Yekta Energy Sabz Kardo Co. (LLC)** (`yektaenergykardo.ir`), built with **Astro 7**, **Tailwind CSS v4**, and **Cloudflare Workers**.
 
-## Features
+## Architecture & Core Features
 
-- **Bilingual Dual-Pillar Engineering Architecture (Persian Default + English)**:
-  - Persian (RTL): `/`, `/turbines`, `/power-engineering`, `/projects`, `/about`, `/contact`
-  - English (LTR): `/en`, `/en/turbines`, `/en/power-engineering`, `/en/projects`, `/en/about`, `/en/contact`
-- **Dual Core Technical Domains (Grounded in `1.docx` & Official Statute)**:
-  1. **Wind & Hydro Turbines**: `WT-1K` through `WT-20K` vertical-axis wind turbine specifications (1 kW to 20 kW) with interactive keyboard-accessible ARIA model explorer, plus 30 kW Pelton hydro turbine systems.
-  2. **Industrial & Power Electrical Engineering**: Power system studies (generation, transmission, distribution), industrial electrical equipment and protection/control panels, distributed generation (`DG` / `CHP`), industrial energy auditing, and smart Building Management Systems (`BMS`).
-- **Cloudflare Email & Corporate Webmail (`/webmail`)**:
-  - Inbound email handled by `email()` in `src/worker.ts` (`postal-mime` parser with mailbox allowlist writing to Cloudflare D1).
-  - Outbound email sent via Resend HTTP API or Cloudflare Email Service (`send_email` binding `EMAIL`) with RFC 5322 header sanitization.
-  - Authenticated `/webmail` interface with PBKDF2-SHA256 password verification, password-version-bound (`pvh`) signed `HttpOnly` HMAC-SHA256 cookies, server-side logout revocation (`jti`), quota-safe dual-key rate limiting, same-origin CSRF checks, and CSP-shielded `<iframe sandbox>` HTML email rendering (blocking tracking pixels by default).
-  - Contact form (`POST /api/contact`) with query-string preselection (`?topic=...&model=...`) stores inquiries safely in D1 and notifies `info@yektaenergykardo.ir`.
+- **Bilingual Dual-Pillar Engineering Site (Persian RTL Default + English LTR)**:
+  - Persian (`fa`, RTL): `/`, `/turbines`, `/power-engineering`, `/projects`, `/about`, `/contact`
+  - English (`en`, LTR): `/en`, `/en/turbines`, `/en/power-engineering`, `/en/projects`, `/en/about`, `/en/contact`
+- **Dual Core Technical Domains (Strictly Grounded in `1.docx` & Official Statute)**:
+  1. **Wind & Hydro Turbines (`/turbines`)**: Full `WT-1K` through `WT-20K` vertical-axis wind turbine specifications (1 kW to 20 kW) with an interactive WAI-ARIA keyboard-accessible model explorer, cleaned specification sheet lightbox, and 30 kW Pelton hydro power showcase.
+  2. **Industrial & Power Electrical Engineering (`/power-engineering`)**: Power system studies (generation, transmission, distribution), industrial electrical equipment and protection/control panels, small-scale distributed generation (`DG` / `CHP`), industrial electrical auditing, and smart Building Management Systems (`BMS`).
+- **Technical SEO & GEO/AEO Ready**:
+  - Unified `trailingSlash: 'never'` canonical URLs, `hreflang` (`fa-IR` / `en-US` / `x-default`), dynamic `/robots.txt`, `/sitemap-index.xml`, `/llms.txt`, `1200x630` Open Graph card, and localized Schema.org `@graph` (`Organization`, `WebSite`, `BreadcrumbList`, `Service`, `ItemList`).
+  - Canonical `301` redirect (`http:` and `www.` -> `https://yektaenergykardo.ir`) and global security headers (`HSTS`, `X-Content-Type-Options`, `Permissions-Policy`, `X-Frame-Options`, `Referrer-Policy`) in `src/worker.ts`.
+- **Cloudflare Email & Modular Corporate Webmail (`/webmail`)**:
+  - Inbound RFC 5322 email parsing via `postal-mime` (`email()` handler in `src/worker.ts`) with recipient allowlist into **Cloudflare D1**.
+  - Outbound delivery via **Resend HTTP API** (`RESEND_API_KEY`) or **Cloudflare Email Service** (`EMAIL` binding) with RFC 5322 header sanitization.
+  - Hardened authentication: PBKDF2-SHA256 hashes, password-version-bound (`pvh`) signed `HttpOnly` HMAC-SHA256 session cookies (instant cross-device invalidation on password change), `jti` KV logout revocation, quota-safe dual IP/account rate limiting, same-origin CSRF checks, and double-layer CSP tracking-pixel blocking in `<iframe sandbox>`.
+  - Contact form (`POST /api/contact`) with `?topic=` and `?model=` query preselection and anti-spoofing sender attribution (`website-form@yektaenergykardo.ir` + smart `Reply-To` extraction in Webmail).
+
+## Project Structure
+
+- `src/i18n/` — Bilingual content dictionary (`content.ts`) and URL/locale helpers (`config.ts`)
+- `src/layouts/BaseLayout.astro` — Document shell, `@graph` JSON-LD, Open Graph tags, quick actions, and lightbox
+- `src/components/views/` — Route views (`HomeView`, `TurbinesView`, `PowerEngineeringView`, `ProjectsView`, `AboutView`, `ContactView`)
+- `src/components/webmail/` & `src/scripts/webmail-*.ts` — Modular `/webmail` UI components and typed client controllers
+- `src/lib/` — Web Crypto auth/rate-limiting (`webmail-auth.ts`), D1 storage & HTML sanitizer (`webmail-db.ts`), outbound mail (`webmail-email.ts`)
+- `src/worker.ts` — Cloudflare Worker entrypoint (`fetch` + `email`)
+- `migrations/` — Cloudflare D1 SQL schema migrations (`0001_webmail.sql`, `0002_webmail_settings.sql`)
+- `tests/` — Automated Node native TypeScript unit & security tests (`npm test`)
 
 ## Prerequisites
 
-- Node.js `>= 22.23.4`
+- Node.js `>= 22.23.4` (tested on Node 24)
 - Cloudflare account with `yektaenergykardo.ir` on Cloudflare DNS
 
-## Local Development & Verification
+## Local Development & Testing
 
 ```bash
 npm install
@@ -31,7 +45,7 @@ npm run build
 npm run dev
 ```
 
-To test `/webmail` locally, create a `.dev.vars` file in the project root (ignored by git) with `WEBMAIL_SESSION_SECRET` and `WEBMAIL_USERS`. You can generate a PBKDF2 hash with:
+To test `/webmail` locally, create `.dev.vars` in the project root (gitignored) with `WEBMAIL_SESSION_SECRET` and `WEBMAIL_USERS`. Generate a PBKDF2 hash with:
 
 ```bash
 node scripts/hash-password.mjs "<your-password>"
@@ -39,42 +53,20 @@ node scripts/hash-password.mjs "<your-password>"
 
 ## Deploying to Cloudflare Workers
 
-1. **Log in to Wrangler**:
-   ```bash
-   npx wrangler login
-   ```
-
-2. **Create the D1 database and apply migrations**:
-   ```bash
-   npx wrangler d1 create yektaenergykardo-mail
-   ```
-   Copy the returned `database_id` into `wrangler.jsonc` (`d1_databases[0].database_id`), then run:
+1. **Apply remote D1 migrations** (first time or after schema updates):
    ```bash
    npm run db:migrate:remote
    ```
-
-3. **Set Worker secrets**:
-   - Create a random 32-byte hex string and store it in `WEBMAIL_SESSION_SECRET`:
-     ```bash
-     npx wrangler secret put WEBMAIL_SESSION_SECRET
-     ```
-   - Generate a PBKDF2 hash with `node scripts/hash-password.mjs "<password>"` and store your mailbox map in `WEBMAIL_USERS` (JSON format `{"info@yektaenergykardo.ir":"pbkdf2$100000$..."}`):
-     ```bash
-     npx wrangler secret put WEBMAIL_USERS
-     ```
-   - Alternatively, insert mailbox rows directly into the D1 `mailboxes` table.
-   - Optionally set `FORWARD_BACKUP_EMAIL` via `npx wrangler secret put FORWARD_BACKUP_EMAIL` to forward a backup copy of incoming mail.
-
-4. **Build and deploy**:
+2. **Configure Worker secrets** (if not already set):
+   ```bash
+   npx wrangler secret put WEBMAIL_SESSION_SECRET
+   npx wrangler secret put WEBMAIL_USERS
+   # Optional:
+   npx wrangler secret put RESEND_API_KEY
+   npx wrangler secret put FORWARD_BACKUP_EMAIL
+   ```
+3. **Build and deploy**:
    ```bash
    npm run deploy
    ```
-   Attach `yektaenergykardo.ir` and `www.yektaenergykardo.ir` to the `yektaenergykardo` Worker in the Cloudflare Dashboard (**Workers & Pages → yektaenergykardo → Settings → Domains & Routes**).
-
-5. **Configure Cloudflare Email Routing (Receive) and Email Service (Send)**:
-   - **Receive**: In Cloudflare Dashboard (**Email → Email Routing**), enable Email Routing for `yektaenergykardo.ir` and route `info@yektaenergykardo.ir` with action **Send to a Worker** → `yektaenergykardo`.
-   - **Send**: Enable **Cloudflare Email Service** (or set `RESEND_API_KEY`) for `yektaenergykardo.ir` and verify SPF, DKIM, and DMARC records.
-
-6. **Verify**:
-   - Open `/`, `/power-engineering`, `/turbines` (Persian) and `/en`, `/en/power-engineering`, `/en/turbines` (English).
-   - Open `/webmail` and sign in with `info@yektaenergykardo.ir` and your configured password.
+   Ensure `yektaenergykardo.ir` and `www.yektaenergykardo.ir` are attached to the `yektaenergykardo` Worker in Cloudflare (**Workers & Pages → yektaenergykardo → Settings → Domains & Routes**) and Email Routing sends `info@yektaenergykardo.ir` to the `yektaenergykardo` Worker.

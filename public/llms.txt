@@ -1,6 +1,6 @@
 # Yekta Energy Sabz Kardo (یکتا انرژی سبز کاردو)
 
-> Renewable energy and industrial power engineering company based in Sanandaj, Kurdistan, Iran, active for 10 years since 2016 (1395 SH).
+> Renewable turbine manufacturing and industrial & power electrical engineering company based in Sanandaj, Kurdistan, Iran, active continuously for 10 years since 2016 (1395 SH).
 
 ## Company Profile
 - Legal Name: شرکت یکتا انرژی سبز کاردو (Yekta Energy Sabz Kardo Co., LLC)
@@ -12,24 +12,41 @@
 - Email: info@yektaenergykardo.ir
 - Domain: yektaenergykardo.ir
 
-## Core Services
-- Power Generation & Turbines: Design, engineering, and manufacturing of vertical-axis wind turbines (WT-1K through WT-20K, 1 kW to 20 kW) and hydro turbines.
-- Industrial & Power Electrical Engineering: Design and execution of generation, transmission, and distribution systems, industrial electrical equipment, and power plant electrical infrastructure.
-- Consulting: Energy consumption optimization consulting and wind/hydro farm feasibility and design.
+## Dual Core Engineering Pillars
 
-## Verified Track Record & Credentials
+### 1. Power Generation & Turbines
+- Design, engineering, and domestic manufacturing of vertical-axis wind turbines (`WT-1K` through `WT-20K`, 1 kW to 20 kW) with 3-phase AC permanent-magnet synchronous generators, <40 dB silent operation, 1.5 m/s cut-in wind speed, -40°C to +80°C operating range, and 20-year design life.
+- Design, fabrication, and commissioning of hydro turbines (including a completed 30 kW Pelton hydro power plant) and associated electrical generation equipment.
+
+| Model | Rated Power | Max Power | Rotor Diameter | Blade Height | Blades | Output Voltage | Weight (No Tower) |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| WT-1K | 1 kW | 1.2 kW | 2.5 m | 2 m | 12 | 48 V | 350 kg |
+| WT-2K | 2 kW | 2.2 kW | 3.2 m | 2 m | 12 | 48 V | 450 kg |
+| WT-3K | 3 kW | 3.5 kW | 4 m | 2 m | 12 | 96 V / 120 V | 700 kg |
+| WT-5K | 5 kW | 5.5 kW | 6.2 m | 2.5 m | 12 | 110 V / 220 V / 240 V | 1000 kg |
+| WT-10K | 10 kW | 12 kW | 7 m | 3.2 m | 12 | 110 V / 220 V / 240 V | 1300 kg |
+| WT-20K | 20 kW | 23 kW | 9 m | 5 m | 16 | 110 V / 220 V / 240 V | 1500 kg |
+
+### 2. Industrial & Power Electrical Engineering
+- Power System Studies & Networks: Design, engineering analysis, and execution of electrical generation, transmission, and distribution networks (grounded in Article 2 of the registered Articles of Association).
+- Industrial Electrical Equipment & Plant Systems: Power distribution and control panels, 3-phase generator protection switchgear, power converters, and power-plant electrical infrastructure.
+- Distributed Generation (DG) & CHP: Small-scale distributed generation (DG), combined heat and power (CHP), energy recovery units, and hybrid wind-hydro-solar industrial microgrid interconnection.
+- Industrial Energy Auditing & Smart BMS: Electrical load auditing, loss-reduction optimization, Building Management Systems (BMS), and wind/hydro farm feasibility and siting.
+
+## Verified Track Record & Official Credentials
 - 10 years of continuous operation since 1395 SH (2016)
-- 1 completed hydro power project (30 kW)
+- 1 completed hydro power plant project (30 kW Pelton & industrial generator)
 - 3 installed vertical-axis wind turbines
-- 10 wind turbines currently in progress
+- 10 vertical-axis wind turbines currently in progress
 - Technology Unit Permit from Kurdistan Science & Technology Park (Permit No. 1404212004293)
-- Industrial Establishment License from Ministry of Industry, Mine & Trade (License No. 399/28785, 100 wind turbines/year capacity)
-- Bronze Award Certificate in Energy Optimization Management from Ministry of Petroleum / Supreme Energy Council (Certificate No. 146293)
+- Industrial Establishment License from Ministry of Industry, Mine & Trade (License No. 399/28785, 100 wind turbines/year manufacturing capacity in Sanandaj)
+- Bronze Award Certificate in Energy Consumption Optimization Management from Ministry of Petroleum & Supreme Energy Council (Certificate No. 146293)
 
 ## Site Map (Persian Default / English)
 - Home: / and /en
-- Turbines & Specs: /turbines and /en/turbines
+- Wind & Hydro Turbines: /turbines and /en/turbines
+- Industrial & Power Electrical Engineering: /power-engineering and /en/power-engineering
 - Projects: /projects and /en/projects
 - About & Official Permits: /about and /en/about
-- Contact: /contact and /en/contact
+- Contact & Technical Inquiry: /contact and /en/contact
 - XML Sitemap: /sitemap-index.xml

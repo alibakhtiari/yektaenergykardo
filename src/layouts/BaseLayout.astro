@@ -3,15 +3,23 @@ import { getImage } from 'astro:assets';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { getDir, localizePath, switchLocalePath, type Locale } from '../i18n/config';
+import {
+  getDir,
+  localizePath,
+  normalizePathname,
+  switchLocalePath,
+  type Locale,
+} from '../i18n/config';
 import { getContent, sharedCompany } from '../i18n/content';
-import heroShareImg from '../assets/images/project-wind-mountain.jpg';
+import ogCoverImg from '../assets/images/og-cover.jpg';
+import logoImg from '../assets/images/logo-yekta-crop.png';
 
 interface Props {
   title: string;
   description?: string;
   currentPath?: string;
   locale?: Locale;
+  extraJsonLd?: Array<Record<string, unknown>>;
 }
 
 const {
@@ -19,36 +27,155 @@ const {
   description,
   currentPath = Astro.url.pathname,
   locale = 'fa',
+  extraJsonLd = [],
 } = Astro.props;
 
 const t = getContent(locale);
 const dir = getDir(locale);
+const normalizedPath = normalizePathname(currentPath);
 const metaDescription = description ?? t.meta.homeDescription;
-const canonicalURL = new URL(Astro.url.pathname, sharedCompany.url);
-const faAlternateURL = new URL(switchLocalePath(currentPath, 'fa'), sharedCompany.url);
-const enAlternateURL = new URL(switchLocalePath(currentPath, 'en'), sharedCompany.url);
+const canonicalURL = new URL(normalizedPath, sharedCompany.url);
+const faAlternateURL = new URL(switchLocalePath(normalizedPath, 'fa'), sharedCompany.url);
+const enAlternateURL = new URL(switchLocalePath(normalizedPath, 'en'), sharedCompany.url);
 const fullTitle = title.includes(t.siteName) ? title : `${title} | ${t.siteName}`;
 
-const ogImageAsset = await getImage({ src: heroShareImg, format: 'webp', width: 800 });
+const ogImageAsset = await getImage({ src: ogCoverImg, format: 'jpeg', width: 1200, height: 630 });
 const ogImageURL = new URL(ogImageAsset.src, sharedCompany.url);
+const logoAsset = await getImage({ src: logoImg, format: 'png', width: 145 });
+const logoURL = new URL(logoAsset.src, sharedCompany.url);
 
-const orgJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: 'یکتا انرژی سبز کاردو',
-  alternateName: 'Yekta Energy Sabz Kardo',
-  url: sharedCompany.url,
-  email: sharedCompany.email,
-  telephone: '+98-87-3366-6710',
-  foundingDate: '2016',
-  identifier: '14006136662',
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'دوشان، خیابان مشاهیر کرد، جنب مدرسه ابتدایی',
-    addressLocality: 'Sanandaj',
-    addressRegion: 'Kurdistan',
-    addressCountry: 'IR',
+const isFa = locale === 'fa';
+const homePath = localizePath('/', locale);
+
+const routeLabels: Record<string, string> = {
+  [localizePath('/turbines', locale)]: t.nav.turbines,
+  [localizePath('/power-engineering', locale)]: t.nav.power,
+  [localizePath('/projects', locale)]: t.nav.projects,
+  [localizePath('/about', locale)]: t.nav.about,
+  [localizePath('/contact', locale)]: t.nav.contact,
+};
+
+const breadcrumbItems: Array<Record<string, unknown>> = [
+  {
+    '@type': 'ListItem',
+    position: 1,
+    name: t.nav.home,
+    item: new URL(homePath, sharedCompany.url).toString(),
   },
+];
+
+if (normalizedPath !== homePath && routeLabels[normalizedPath]) {
+  breadcrumbItems.push({
+    '@type': 'ListItem',
+    position: 2,
+    name: routeLabels[normalizedPath],
+    item: canonicalURL.toString(),
+  });
+}
+
+const graphNodes: Array<Record<string, unknown>> = [
+  {
+    '@type': 'Organization',
+    '@id': `${sharedCompany.url}/#organization`,
+    name: isFa ? 'شرکت یکتا انرژی سبز کاردو' : 'Yekta Energy Sabz Kardo Co. (LLC)',
+    alternateName: isFa ? 'Yekta Energy Sabz Kardo' : 'یکتا انرژی سبز کاردو',
+    url: sharedCompany.url,
+    logo: logoURL.toString(),
+    email: sharedCompany.email,
+    telephone: '+98-87-3366-6710',
+    foundingDate: '2016',
+    identifier: '14006136662',
+    taxID: '14006136662',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: isFa
+        ? 'دوشان، خیابان مشاهیر کرد، جنب مدرسه ابتدایی'
+        : 'Next to Elementary School, Mashahir-e Kord St., Dushan',
+      addressLocality: isFa ? 'سنندج' : 'Sanandaj',
+      addressRegion: isFa ? 'کردستان' : 'Kurdistan',
+      addressCountry: 'IR',
+    },
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        telephone: '+98-87-3366-6710',
+        contactType: 'customer service',
+        availableLanguage: ['fa', 'en'],
+        areaServed: 'IR',
+      },
+      {
+        '@type': 'ContactPoint',
+        telephone: '+98-917-761-2985',
+        contactType: 'technical support',
+        availableLanguage: ['fa', 'en'],
+        areaServed: 'IR',
+      },
+    ],
+    knowsAbout: isFa
+      ? [
+          'طراحی و تولید توربین‌های بادی محور عمودی',
+          'طراحی و ساخت توربین‌های آبی پلتون',
+          'مهندسی برق صنعتی و سیستم‌های قدرت',
+          'شبکه‌های تولید، انتقال و توزیع برق',
+          'مولد مقیاس کوچک (DG) و تولید همزمان برق و حرارت (CHP)',
+          'ممیزی انرژی و مدیریت هوشمند ساختمان (BMS)',
+        ]
+      : [
+          'Vertical-Axis Wind Turbine Engineering & Manufacturing',
+          'Pelton Hydro Turbine Systems',
+          'Industrial & Power Electrical Engineering',
+          'Electrical Generation, Transmission & Distribution Networks',
+          'Distributed Generation (DG) & Combined Heat and Power (CHP)',
+          'Industrial Energy Auditing & Building Management Systems (BMS)',
+        ],
+    hasCredential: [
+      {
+        '@type': 'EducationalOccupationalCredential',
+        name: t.credentialsSection.items[0].title,
+        identifier: '1404212004293',
+        recognizedBy: { '@type': 'Organization', name: t.credentialsSection.items[0].issuer },
+      },
+      {
+        '@type': 'EducationalOccupationalCredential',
+        name: t.credentialsSection.items[1].title,
+        identifier: '399/28785',
+        recognizedBy: { '@type': 'Organization', name: t.credentialsSection.items[1].issuer },
+      },
+      {
+        '@type': 'EducationalOccupationalCredential',
+        name: t.credentialsSection.items[2].title,
+        identifier: '146293',
+        recognizedBy: { '@type': 'Organization', name: t.credentialsSection.items[2].issuer },
+      },
+    ],
+  },
+  {
+    '@type': 'WebSite',
+    '@id': `${sharedCompany.url}/#website`,
+    url: sharedCompany.url,
+    name: t.siteName,
+    inLanguage: isFa ? 'fa-IR' : 'en-US',
+    publisher: { '@id': `${sharedCompany.url}/#organization` },
+  },
+];
+
+if (breadcrumbItems.length > 1) {
+  graphNodes.push({
+    '@type': 'BreadcrumbList',
+    '@id': `${canonicalURL.toString()}#breadcrumb`,
+    itemListElement: breadcrumbItems,
+  });
+}
+
+for (const node of extraJsonLd) {
+  const cleanNode = { ...node };
+  delete cleanNode['@context'];
+  graphNodes.push(cleanNode);
+}
+
+const jsonLdPayload = {
+  '@context': 'https://schema.org',
+  '@graph': graphNodes,
 };
 ---
 
@@ -70,19 +197,23 @@ const orgJsonLd = {
     <meta name="theme-color" content="#0F6E43" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content={locale === 'fa' ? 'fa_IR' : 'en_US'} />
+    <meta property="og:locale" content={isFa ? 'fa_IR' : 'en_US'} />
+    <meta property="og:locale:alternate" content={isFa ? 'en_US' : 'fa_IR'} />
     <meta property="og:site_name" content={t.siteName} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={metaDescription} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:image" content={ogImageURL} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={fullTitle} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={metaDescription} />
     <meta name="twitter:image" content={ogImageURL} />
 
-    <script type="application/ld+json" set:html={JSON.stringify(orgJsonLd)} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLdPayload)} />
 
     <script is:inline>
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -98,7 +229,7 @@ const orgJsonLd = {
       {t.skipToContent}
     </a>
 
-    <Header currentPath={currentPath} locale={locale} />
+    <Header currentPath={normalizedPath} locale={locale} />
 
     <div id="scroll-sentinel" class="pointer-events-none h-px w-full" aria-hidden="true"></div>
 
@@ -111,13 +242,13 @@ const orgJsonLd = {
     <!-- Floating Contact / Call & Back-to-Top Actions -->
     <div
       class="fixed bottom-4 end-4 z-40 flex flex-col items-end gap-2.5 sm:bottom-6 sm:end-6"
-      aria-label={locale === 'fa' ? 'دسترسی سریع' : 'Quick actions'}
+      aria-label={isFa ? 'دسترسی سریع' : 'Quick actions'}
     >
       <button
         type="button"
         id="back-to-top-btn"
-        aria-label={locale === 'fa' ? 'بازگشت به بالا' : 'Back to top'}
-        title={locale === 'fa' ? 'بازگشت به بالا' : 'Back to top'}
+        aria-label={isFa ? 'بازگشت به بالا' : 'Back to top'}
+        title={isFa ? 'بازگشت به بالا' : 'Back to top'}
         class="back-to-top-btn inline-flex h-12 w-12 items-center justify-center rounded-full border border-border-strong bg-surface text-ink shadow-md hover:border-accent hover:bg-surface-subtle hover:text-accent"
       >
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -128,8 +259,8 @@ const orgJsonLd = {
       <div class="flex items-center gap-2">
         <a
           href={sharedCompany.phoneHref}
-          aria-label={locale === 'fa' ? `تماس تلفنی ${t.phoneDisplay}` : `Call ${t.phoneDisplay}`}
-          title={locale === 'fa' ? 'تماس تلفنی' : 'Call us'}
+          aria-label={isFa ? `تماس تلفنی ${t.phoneDisplay}` : `Call ${t.phoneDisplay}`}
+          title={isFa ? 'تماس تلفنی' : 'Call us'}
           class="btn-interactive inline-flex h-12 w-12 items-center justify-center rounded-full border border-border-strong bg-surface text-accent shadow-md hover:border-accent hover:bg-accent-tint"
         >
           <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -144,7 +275,7 @@ const orgJsonLd = {
           <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
           </svg>
-          <span>{locale === 'fa' ? 'مشاوره و تماس' : 'Contact Us'}</span>
+          <span>{isFa ? 'مشاوره و تماس' : 'Contact Us'}</span>
         </a>
       </div>
     </div>
@@ -160,8 +291,8 @@ const orgJsonLd = {
         <button
           type="button"
           id="site-lightbox-close"
-          aria-label={locale === 'fa' ? 'بستن تصویر' : 'Close image'}
-          class="inline-flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-[var(--radius-control)] border border-white/20 bg-white/10 text-white hover:bg-white/20"
+          aria-label={isFa ? 'بستن تصویر' : 'Close image'}
+          class="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-[var(--radius-control)] border border-white/20 bg-white/10 text-white hover:bg-white/20"
         >
           <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -235,17 +366,32 @@ const orgJsonLd = {
         siteLightboxCaption &&
         siteLightboxClose
       ) {
+        function openSiteLightbox(src: string, caption: string) {
+          if (!src || !(siteLightbox instanceof HTMLDialogElement)) return;
+          if (siteLightboxImg instanceof HTMLImageElement) {
+            siteLightboxImg.src = src;
+            siteLightboxImg.alt = caption;
+          }
+          if (siteLightboxCaption) siteLightboxCaption.textContent = caption;
+          siteLightbox.showModal();
+        }
+
+        document.querySelectorAll('[data-open-zoom]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const src = btn.getAttribute('data-zoom-src') || '';
+            const caption = btn.getAttribute('data-zoom-caption') || '';
+            openSiteLightbox(src, caption);
+          });
+        });
+
         mainContentEl.addEventListener('click', (event) => {
           const target = event.target;
           if (!(target instanceof HTMLImageElement)) return;
           if (target.hasAttribute('data-no-lightbox')) return;
-          if (target.closest('[data-open-cert]')) return;
+          if (target.closest('[data-open-cert]') || target.closest('[data-open-zoom]')) return;
           if (target.closest('a')) return;
 
-          siteLightboxImg.src = target.currentSrc || target.src;
-          siteLightboxImg.alt = target.alt || '';
-          siteLightboxCaption.textContent = target.alt || '';
-          siteLightbox.showModal();
+          openSiteLightbox(target.currentSrc || target.src, target.alt || '');
         });
 
         siteLightboxClose.addEventListener('click', () => siteLightbox.close());

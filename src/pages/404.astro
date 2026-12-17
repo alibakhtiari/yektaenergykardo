@@ -2,29 +2,64 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getContent } from '../i18n/content';
 
-const t = getContent('fa');
+const fa = getContent('fa');
+const en = getContent('en');
 ---
 
-<BaseLayout title={t.meta.notFoundTitle} currentPath="/404" locale="fa">
+<BaseLayout title={fa.meta.notFoundTitle} currentPath="/404" locale="fa">
   <section class="py-20 md:py-28">
-    <div class="site-container text-center">
-      <p class="text-5xl font-bold text-accent tabular-nums">{t.notFound.code}</p>
-      <h1 class="mt-4 text-2xl font-bold text-ink sm:text-3xl">{t.notFound.title}</h1>
-      <p class="mx-auto mt-3 max-w-[46ch] text-base text-ink-muted">{t.notFound.description}</p>
+    <div id="not-found-fa" class="site-container text-center">
+      <p class="text-5xl font-bold text-accent tabular-nums">{fa.notFound.code}</p>
+      <h1 class="mt-4 text-2xl font-bold text-ink sm:text-3xl">{fa.notFound.title}</h1>
+      <p class="mx-auto mt-3 max-w-[46ch] text-base text-ink-muted">{fa.notFound.description}</p>
       <div class="mt-8 flex flex-wrap justify-center gap-3">
         <a
           href="/"
           class="btn-interactive inline-flex min-h-[46px] items-center justify-center rounded-[var(--radius-control)] bg-accent px-6 text-sm font-semibold text-white hover:bg-accent-hover"
         >
-          {t.notFound.homeBtn}
+          {fa.notFound.homeBtn}
         </a>
         <a
-          href="/en"
+          href="/contact"
           class="btn-interactive inline-flex min-h-[46px] items-center justify-center rounded-[var(--radius-control)] border border-border-strong bg-surface px-6 text-sm font-semibold text-ink hover:bg-surface-subtle"
         >
-          English Homepage
+          {fa.notFound.contactBtn}
+        </a>
+      </div>
+    </div>
+
+    <div id="not-found-en" hidden dir="ltr" lang="en" class="site-container text-center">
+      <p class="text-5xl font-bold text-accent tabular-nums">{en.notFound.code}</p>
+      <h2 class="mt-4 text-2xl font-bold text-ink sm:text-3xl">{en.notFound.title}</h2>
+      <p class="mx-auto mt-3 max-w-[46ch] text-base text-ink-muted">{en.notFound.description}</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a
+          href="/en"
+          class="btn-interactive inline-flex min-h-[46px] items-center justify-center rounded-[var(--radius-control)] bg-accent px-6 text-sm font-semibold text-white hover:bg-accent-hover"
+        >
+          {en.notFound.homeBtn}
+        </a>
+        <a
+          href="/en/contact"
+          class="btn-interactive inline-flex min-h-[46px] items-center justify-center rounded-[var(--radius-control)] border border-border-strong bg-surface px-6 text-sm font-semibold text-ink hover:bg-surface-subtle"
+        >
+          {en.notFound.contactBtn}
         </a>
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<script is:inline>
+  if (window.location.pathname === '/en' || window.location.pathname.startsWith('/en/')) {
+    const faBlock = document.getElementById('not-found-fa');
+    const enBlock = document.getElementById('not-found-en');
+    if (faBlock && enBlock) {
+      faBlock.hidden = true;
+      enBlock.hidden = false;
+      document.documentElement.lang = 'en';
+      document.documentElement.dir = 'ltr';
+      document.title = 'Page Not Found | Yekta Energy Sabz Kardo';
+    }
+  }
+</script>

@@ -6,6 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   site: 'https://yektaenergykardo.ir',
+  trailingSlash: 'never',
   integrations: [
     sitemap({
       filter: (page) => !page.includes('/webmail') && !page.endsWith('/404'),

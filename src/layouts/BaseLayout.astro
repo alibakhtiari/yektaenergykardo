@@ -224,7 +224,13 @@ const jsonLdPayload = {
     <script type="application/ld+json" set:html={JSON.stringify(jsonLdPayload)} />
 
     <script is:inline>
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const supportsScrollReveal =
+        typeof CSS !== 'undefined' &&
+        CSS.supports('(animation-timeline: view()) and (animation-range: entry)');
+      if (
+        !supportsScrollReveal &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
         document.documentElement.classList.add('js-reveal');
       }
     </script>
@@ -293,6 +299,7 @@ const jsonLdPayload = {
       id="site-image-lightbox"
       class="cert-dialog w-[calc(100vw-1.5rem)] max-w-[96vw] border-0 bg-surface-deep/95 text-white"
       aria-labelledby="site-lightbox-caption"
+      {...({ closedby: 'any' } as Record<string, string>)}
     >
       <div class="flex items-center justify-between gap-4 border-b border-white/10 px-4 py-3 sm:px-5">
         <p id="site-lightbox-caption" class="truncate text-sm font-medium text-ink-on-dark"></p>
@@ -318,22 +325,40 @@ const jsonLdPayload = {
     </dialog>
 
     <script>
-      const elements = document.querySelectorAll('[data-reveal]');
-      if (elements.length > 0 && 'IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.setAttribute('data-reveal', 'visible');
-                observer.unobserve(entry.target);
-              }
-            });
-          },
-          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
-        );
-        elements.forEach((el) => observer.observe(el));
-      } else {
-        elements.forEach((el) => el.setAttribute('data-reveal', 'visible'));
+      import { wireLightDismissDialog } from '../scripts/dialog-utils';
+
+      if (document.documentElement.classList.contains('js-reveal')) {
+        const elements = Array.from(document.querySelectorAll('[data-reveal]'));
+        const revealVisibleOrPassed = () => {
+          const cutoff = window.innerHeight * 1.05;
+          elements.forEach((el) => {
+            if (el.getAttribute('data-reveal') === 'visible') return;
+            if (el.getBoundingClientRect().top <= cutoff) {
+              el.setAttribute('data-reveal', 'visible');
+            }
+          });
+        };
+
+        if (elements.length > 0 && 'IntersectionObserver' in window) {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+                  entry.target.setAttribute('data-reveal', 'visible');
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { rootMargin: '0px 0px -2% 0px', threshold: 0.01 }
+          );
+          elements.forEach((el) => observer.observe(el));
+          revealVisibleOrPassed();
+          window.addEventListener('hashchange', () => {
+            requestAnimationFrame(revealVisibleOrPassed);
+          });
+        } else {
+          elements.forEach((el) => el.setAttribute('data-reveal', 'visible'));
+        }
       }
 
       const sentinel = document.getElementById('scroll-sentinel');
@@ -402,10 +427,7 @@ const jsonLdPayload = {
           openSiteLightbox(target.currentSrc || target.src, target.alt || '');
         });
 
-        siteLightboxClose.addEventListener('click', () => siteLightbox.close());
-        siteLightbox.addEventListener('click', (event) => {
-          if (event.target === siteLightbox) siteLightbox.close();
-        });
+        wireLightDismissDialog(siteLightbox, siteLightboxClose);
       }
     </script>
   </body>

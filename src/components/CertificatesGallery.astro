@@ -72,7 +72,12 @@ const imageMap = {
   }
 </div>
 
-<dialog id="cert-lightbox" class="cert-dialog" aria-labelledby="cert-dialog-title">
+<dialog
+  id="cert-lightbox"
+  class="cert-dialog"
+  aria-labelledby="cert-dialog-title"
+  {...({ closedby: 'any' } as Record<string, string>)}
+>
   <div class="flex items-center justify-between gap-4 border-b border-border bg-surface px-5 py-4">
     <div>
       <h3 id="cert-dialog-title" class="text-base font-bold text-ink"></h3>
@@ -100,6 +105,8 @@ const imageMap = {
 </dialog>
 
 <script>
+  import { wireLightDismissDialog } from '../scripts/dialog-utils';
+
   const dialog = document.getElementById('cert-lightbox') as HTMLDialogElement | null;
   const imgEl = document.getElementById('cert-dialog-img') as HTMLImageElement | null;
   const titleEl = document.getElementById('cert-dialog-title');
@@ -122,9 +129,6 @@ const imageMap = {
       });
     });
 
-    closeBtn.addEventListener('click', () => dialog.close());
-    dialog.addEventListener('click', (event) => {
-      if (event.target === dialog) dialog.close();
-    });
+    wireLightDismissDialog(dialog, closeBtn);
   }
 </script>

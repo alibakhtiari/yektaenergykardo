@@ -161,12 +161,33 @@ main img:not([data-no-lightbox]) {
   }
 }
 
-/* Compositor-only one-shot scroll reveal (progressive enhancement via .js-reveal on <html>) */
+/* Compositor-only scroll reveal: native CSS Scroll-Driven Animations with resilient JS fallback */
+@keyframes mwg-scroll-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    [data-reveal] {
+      animation: mwg-scroll-reveal auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 25%;
+    }
+  }
+}
+
 .js-reveal [data-reveal] {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(12px);
   transition-property: opacity, transform;
-  transition-duration: 460ms;
+  transition-duration: 420ms;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: var(--reveal-delay, 0ms);
 }
@@ -189,7 +210,7 @@ main img:not([data-no-lightbox]) {
     );
 }
 
-/* Native dialog styling for certificate lightbox */
+/* Native dialog styling for certificate & image lightboxes (top-layer transitions + scroll containment) */
 dialog.cert-dialog {
   margin: auto;
   padding: 0;
@@ -202,18 +223,62 @@ dialog.cert-dialog {
   box-shadow: 0 24px 48px -12px rgba(16, 30, 25, 0.32);
   overflow: hidden;
   opacity: 0;
-  transform: scale(0.97);
-  transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1), transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 220ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-behavior: allow-discrete;
 }
 
-dialog.cert-dialog[open] {
-  opacity: 1;
-  transform: scale(1);
+@media (prefers-reduced-motion: no-preference) {
+  dialog.cert-dialog {
+    transform: scale(0.97);
+  }
+}
+
+dialog.cert-dialog:modal {
+  overscroll-behavior: contain;
 }
 
 dialog.cert-dialog::backdrop {
-  background: rgba(16, 30, 25, 0.72);
+  background-color: rgba(16, 30, 25, 0);
   backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  transition-property: background-color, display, overlay;
+  transition-duration: 220ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-behavior: allow-discrete;
+}
+
+:is(dialog.cert-dialog[open]):where(:not([data-closing])) {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: scale(1);
+
+    @starting-style {
+      transform: scale(0.97);
+    }
+  }
+
+  &::backdrop {
+    background-color: rgba(16, 30, 25, 0.72);
+
+    @starting-style {
+      background-color: rgba(16, 30, 25, 0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.cert-dialog,
+  dialog.cert-dialog::backdrop {
+    transition-duration: 100ms;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -321,13 +321,6 @@ function initWebmailWorkspace(): void {
       document.querySelectorAll('[data-folder-btn]').forEach((b) => {
         const active = b.getAttribute('data-folder-btn') === folder;
         b.setAttribute('aria-pressed', String(active));
-        b.classList.toggle('border-accent', active);
-        b.classList.toggle('bg-accent-tint', active);
-        b.classList.toggle('text-accent', active);
-        b.classList.toggle('font-semibold', active);
-        b.classList.toggle('border-border', !active);
-        b.classList.toggle('bg-surface', !active);
-        b.classList.toggle('text-ink', !active);
       });
       loadMessages();
     });
@@ -347,9 +340,6 @@ function initWebmailWorkspace(): void {
   unreadFilterBtn?.addEventListener('click', () => {
     unreadOnly = !unreadOnly;
     unreadFilterBtn.setAttribute('aria-pressed', String(unreadOnly));
-    unreadFilterBtn.classList.toggle('border-accent', unreadOnly);
-    unreadFilterBtn.classList.toggle('bg-accent-tint', unreadOnly);
-    unreadFilterBtn.classList.toggle('text-accent', unreadOnly);
     loadMessages();
   });
 

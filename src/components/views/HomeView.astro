@@ -17,7 +17,8 @@ interface Props {
 const { locale } = Astro.props;
 const t = getContent(locale);
 const ps = t.powerSection;
-const arrowDirClass = locale === 'fa' ? 'rotate-180' : '';
+const arrowDirClass =
+  locale === 'fa' ? 'rotate-180 group-hover:-translate-x-0.5' : 'group-hover:translate-x-0.5';
 const contactBase = localizePath('/contact', locale);
 ---
 
@@ -186,10 +187,10 @@ const contactBase = localizePath('/contact', locale);
                   <div class="mt-5 border-t border-border/70 pt-4">
                     <a
                       href={service.ctaHref}
-                      class:list={['group inline-flex min-h-[40px] items-center gap-1.5 text-sm font-semibold', linkColorClass]}
+                      class:list={['group inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold', linkColorClass]}
                     >
                       <span>{service.ctaLabel}</span>
-                      <svg class:list={['h-4 w-4 transition-transform group-hover:translate-x-0.5', arrowDirClass]} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <svg class:list={['h-4 w-4 transition-transform', arrowDirClass]} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
                       </svg>
                     </a>
@@ -216,7 +217,7 @@ const contactBase = localizePath('/contact', locale);
           class="group inline-flex min-h-[44px] shrink-0 items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent-hover"
         >
           <span>{t.turbinesSection.viewAll}</span>
-          <svg class:list={['h-4 w-4 transition-transform group-hover:translate-x-0.5', arrowDirClass]} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <svg class:list={['h-4 w-4 transition-transform', arrowDirClass]} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
           </svg>
         </a>
@@ -256,7 +257,7 @@ const contactBase = localizePath('/contact', locale);
           class="group inline-flex min-h-[44px] shrink-0 items-center gap-1.5 text-sm font-semibold text-hydro hover:opacity-85"
         >
           <span>{ps.viewFullPage}</span>
-          <svg class:list={['h-4 w-4 transition-transform group-hover:translate-x-0.5', arrowDirClass]} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <svg class:list={['h-4 w-4 transition-transform', arrowDirClass]} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
           </svg>
         </a>
@@ -306,7 +307,7 @@ const contactBase = localizePath('/contact', locale);
                   </span>
                   <a
                     href={`${contactBase}?topic=${encodeURIComponent(domain.topicKey)}`}
-                    class="inline-flex min-h-[36px] items-center gap-1 text-xs font-semibold text-accent hover:text-accent-hover"
+                    class="inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-accent hover:text-accent-hover"
                   >
                     <span>{ps.inquirePowerCta}</span>
                     <span aria-hidden="true">{locale === 'fa' ? '←' : '→'}</span>
@@ -346,7 +347,7 @@ const contactBase = localizePath('/contact', locale);
           class="group inline-flex min-h-[44px] shrink-0 items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent-hover"
         >
           <span>{t.projectsSection.viewAll}</span>
-          <svg class:list={['h-4 w-4 transition-transform group-hover:translate-x-0.5', arrowDirClass]} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <svg class:list={['h-4 w-4 transition-transform', arrowDirClass]} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
           </svg>
         </a>
@@ -371,7 +372,7 @@ const contactBase = localizePath('/contact', locale);
           class="group inline-flex min-h-[44px] shrink-0 items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent-hover"
         >
           <span>{t.credentialsSection.viewAll}</span>
-          <svg class:list={['h-4 w-4 transition-transform group-hover:translate-x-0.5', arrowDirClass]} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <svg class:list={['h-4 w-4 transition-transform', arrowDirClass]} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
           </svg>
         </a>

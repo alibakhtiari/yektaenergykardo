@@ -39,11 +39,11 @@ const t = getContent(locale);
       <div class="lg:col-span-3">
         <h3 class="text-sm font-semibold text-ink-on-dark">{t.footer.sectionsTitle}</h3>
         <ul class="mt-4 flex flex-col gap-1.5 text-sm text-ink-on-dark-muted">
-          <li><a href={localizePath('/turbines', locale)} class="inline-flex min-h-[40px] items-center hover:text-white">{t.nav.turbines}</a></li>
-          <li><a href={localizePath('/power-engineering', locale)} class="inline-flex min-h-[40px] items-center hover:text-white">{t.nav.power}</a></li>
-          <li><a href={localizePath('/projects', locale)} class="inline-flex min-h-[40px] items-center hover:text-white">{t.nav.projects}</a></li>
-          <li><a href={localizePath('/about', locale)} class="inline-flex min-h-[40px] items-center hover:text-white">{t.nav.about}</a></li>
-          <li><a href={localizePath('/contact', locale)} class="inline-flex min-h-[40px] items-center hover:text-white">{t.nav.contact}</a></li>
+          <li><a href={localizePath('/turbines', locale)} class="inline-flex min-h-[44px] items-center hover:text-white">{t.nav.turbines}</a></li>
+          <li><a href={localizePath('/power-engineering', locale)} class="inline-flex min-h-[44px] items-center hover:text-white">{t.nav.power}</a></li>
+          <li><a href={localizePath('/projects', locale)} class="inline-flex min-h-[44px] items-center hover:text-white">{t.nav.projects}</a></li>
+          <li><a href={localizePath('/about', locale)} class="inline-flex min-h-[44px] items-center hover:text-white">{t.nav.about}</a></li>
+          <li><a href={localizePath('/contact', locale)} class="inline-flex min-h-[44px] items-center hover:text-white">{t.nav.contact}</a></li>
         </ul>
       </div>
 
@@ -52,15 +52,15 @@ const t = getContent(locale);
         <address class="mt-4 flex flex-col gap-3 text-sm not-italic text-ink-on-dark-muted">
           <p class="leading-7">{t.address}</p>
           <div class="flex flex-col gap-2 tabular-nums">
-            <a href={sharedCompany.phoneHref} class="inline-flex min-h-[42px] items-center justify-between rounded-lg border border-white/10 bg-white/[0.02] px-3.5 hover:border-white/25 hover:bg-white/[0.05] hover:text-white">
+            <a href={sharedCompany.phoneHref} class="inline-flex min-h-[44px] items-center justify-between rounded-lg border border-white/10 bg-white/[0.02] px-3.5 hover:border-white/25 hover:bg-white/[0.05] hover:text-white">
               <span>{t.footer.phoneLabel}</span>
               <span dir="ltr" class="font-medium text-ink-on-dark">{t.phoneDisplay}</span>
             </a>
-            <a href={sharedCompany.mobileHref} class="inline-flex min-h-[42px] items-center justify-between rounded-lg border border-white/10 bg-white/[0.02] px-3.5 hover:border-white/25 hover:bg-white/[0.05] hover:text-white">
+            <a href={sharedCompany.mobileHref} class="inline-flex min-h-[44px] items-center justify-between rounded-lg border border-white/10 bg-white/[0.02] px-3.5 hover:border-white/25 hover:bg-white/[0.05] hover:text-white">
               <span>{t.footer.mobileLabel}</span>
               <span dir="ltr" class="font-medium text-ink-on-dark">{t.mobileDisplay}</span>
             </a>
-            <a href={`mailto:${sharedCompany.email}`} class="inline-flex min-h-[42px] items-center justify-between rounded-lg border border-white/10 bg-white/[0.02] px-3.5 hover:border-white/25 hover:bg-white/[0.05] hover:text-white">
+            <a href={`mailto:${sharedCompany.email}`} class="inline-flex min-h-[44px] items-center justify-between rounded-lg border border-white/10 bg-white/[0.02] px-3.5 hover:border-white/25 hover:bg-white/[0.05] hover:text-white">
               <span>{t.footer.emailLabel}</span>
               <span dir="ltr" class="font-medium text-ink-on-dark">{sharedCompany.email}</span>
             </a>

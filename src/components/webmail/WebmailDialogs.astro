@@ -7,7 +7,12 @@ const { isFa } = Astro.props;
 ---
 
 <!-- Compose Modal -->
-<dialog id="compose-dialog" class="cert-dialog w-[calc(100vw-1.5rem)] max-w-2xl" aria-labelledby="compose-title">
+<dialog
+  id="compose-dialog"
+  class="cert-dialog w-[calc(100vw-1.5rem)] max-w-2xl"
+  aria-labelledby="compose-title"
+  {...({ closedby: 'closerequest' } as Record<string, string>)}
+>
   <div class="flex items-center justify-between border-b border-border bg-surface px-5 py-4">
     <h2 id="compose-title" class="text-base font-bold text-ink">
       {isFa ? 'ارسال ایمیل جدید' : 'Compose New Email'}
@@ -16,7 +21,7 @@ const { isFa } = Astro.props;
       type="button"
       id="close-compose-btn"
       aria-label={isFa ? 'بستن' : 'Close'}
-      class="inline-flex min-h-[42px] min-w-[42px] items-center justify-center rounded-[var(--radius-control)] border border-border bg-canvas text-ink hover:bg-surface-subtle"
+      class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[var(--radius-control)] border border-border bg-canvas text-ink hover:bg-surface-subtle"
     >
       <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -120,7 +125,12 @@ const { isFa } = Astro.props;
 </dialog>
 
 <!-- Settings Modal -->
-<dialog id="settings-dialog" class="cert-dialog w-[calc(100vw-1.5rem)] max-w-xl" aria-labelledby="settings-title">
+<dialog
+  id="settings-dialog"
+  class="cert-dialog w-[calc(100vw-1.5rem)] max-w-xl"
+  aria-labelledby="settings-title"
+  {...({ closedby: 'closerequest' } as Record<string, string>)}
+>
   <div class="flex items-center justify-between border-b border-border bg-surface px-5 py-4">
     <h2 id="settings-title" class="text-base font-bold text-ink">
       {isFa ? 'تنظیمات صندوق ایمیل و رمز عبور' : 'Mailbox & Password Settings'}
@@ -129,7 +139,7 @@ const { isFa } = Astro.props;
       type="button"
       id="close-settings-btn"
       aria-label={isFa ? 'بستن' : 'Close'}
-      class="inline-flex min-h-[42px] min-w-[42px] items-center justify-center rounded-[var(--radius-control)] border border-border bg-canvas text-ink hover:bg-surface-subtle"
+      class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[var(--radius-control)] border border-border bg-canvas text-ink hover:bg-surface-subtle"
     >
       <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />

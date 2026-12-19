@@ -1,3 +1,4 @@
+import { closeTopLayer } from './dialog-utils';
 import { extractReplyRecipient, type ClientEmailItem, type ClientMailboxSettings } from './webmail-dom';
 
 export interface ComposePrefill {
@@ -121,8 +122,14 @@ export function initWebmailModals(ctx: WebmailModalContext): {
 
   [closeComposeBtn, cancelComposeBtn].forEach((btn) => {
     btn?.addEventListener('click', () => {
-      if (composeDialog instanceof HTMLDialogElement) composeDialog.close();
+      if (composeDialog instanceof HTMLDialogElement) void closeTopLayer(composeDialog);
     });
+  });
+  composeDialog?.addEventListener('cancel', (event) => {
+    if (composeDialog instanceof HTMLDialogElement) {
+      event.preventDefault();
+      void closeTopLayer(composeDialog);
+    }
   });
 
   async function submitCompose(saveDraft: boolean): Promise<void> {
@@ -170,7 +177,7 @@ export function initWebmailModals(ctx: WebmailModalContext): {
         composeStatus.hidden = false;
       }
       setTimeout(() => {
-        if (composeDialog instanceof HTMLDialogElement) composeDialog.close();
+        if (composeDialog instanceof HTMLDialogElement) void closeTopLayer(composeDialog);
         ctx.reloadMessages();
       }, 600);
     } catch {
@@ -213,8 +220,14 @@ export function initWebmailModals(ctx: WebmailModalContext): {
 
   [closeSettingsBtn, cancelSettingsBtn].forEach((btn) => {
     btn?.addEventListener('click', () => {
-      if (settingsDialog instanceof HTMLDialogElement) settingsDialog.close();
+      if (settingsDialog instanceof HTMLDialogElement) void closeTopLayer(settingsDialog);
     });
+  });
+  settingsDialog?.addEventListener('cancel', (event) => {
+    if (settingsDialog instanceof HTMLDialogElement) {
+      event.preventDefault();
+      void closeTopLayer(settingsDialog);
+    }
   });
 
   settingsForm?.addEventListener('submit', async (event) => {

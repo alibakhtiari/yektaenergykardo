@@ -43,7 +43,7 @@ colors:
   hydro: "#1D5B79"
   hydro_tint: "#E6F1F6"
   border: "#D8E2DD"
-  border_strong: "#B9C9C1"
+  border_strong: "#7D9087"
   focus_ring: "#0F6E43"
 ```
 

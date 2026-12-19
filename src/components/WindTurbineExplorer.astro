@@ -47,12 +47,7 @@ const panelId = `turbine-spec-panel-${instanceId}`;
                 aria-controls={panelId}
                 tabindex={selected ? 0 : -1}
                 data-model-btn={item.model}
-                class:list={[
-                  'min-h-[44px] rounded-[var(--radius-control)] border px-3.5 text-sm font-semibold tabular-nums',
-                  selected
-                    ? 'border-accent bg-accent text-white shadow-xs'
-                    : 'border-border bg-canvas text-ink hover:border-border-strong hover:bg-surface-subtle',
-                ]}
+                class="min-h-[44px] rounded-[var(--radius-control)] border px-3.5 text-sm font-semibold tabular-nums aria-selected:border-accent aria-selected:bg-accent aria-selected:text-white aria-selected:shadow-xs aria-[selected=false]:border-border aria-[selected=false]:bg-canvas aria-[selected=false]:text-ink aria-[selected=false]:hover:border-border-strong aria-[selected=false]:hover:bg-surface-subtle"
               >
                 <span dir="ltr">{item.model}</span>
               </button>
@@ -196,7 +191,7 @@ const panelId = `turbine-spec-panel-${instanceId}`;
                           data-row-select={row.model}
                           aria-pressed={selected ? 'true' : 'false'}
                           aria-label={`${ex.selectRowAria} ${row.model}`}
-                          class="inline-flex min-h-[36px] items-center rounded-[var(--radius-badge)] px-2 font-bold text-accent hover:bg-accent-tint"
+                          class="inline-flex min-h-[44px] items-center rounded-[var(--radius-badge)] px-2 font-bold text-accent hover:bg-accent-tint"
                         >
                           <span dir="ltr">{row.model}</span>
                         </button>
@@ -270,13 +265,6 @@ const panelId = `turbine-spec-panel-${instanceId}`;
         const active = btn.getAttribute('data-model-btn') === modelCode;
         btn.setAttribute('aria-selected', String(active));
         btn.setAttribute('tabindex', active ? '0' : '-1');
-        btn.classList.toggle('border-accent', active);
-        btn.classList.toggle('bg-accent', active);
-        btn.classList.toggle('text-white', active);
-        btn.classList.toggle('shadow-xs', active);
-        btn.classList.toggle('border-border', !active);
-        btn.classList.toggle('bg-canvas', !active);
-        btn.classList.toggle('text-ink', !active);
         if (active && focusTab && btn instanceof HTMLElement) {
           btn.focus();
         }

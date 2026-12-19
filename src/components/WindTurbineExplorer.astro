@@ -108,14 +108,14 @@ const panelId = `turbine-spec-panel-${instanceId}`;
       <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-card)] border border-border bg-border sm:grid-cols-3 lg:col-span-8">
         <div class="bg-surface p-4">
           <dt class="text-xs text-ink-muted">{ex.diameter}</dt>
-          <dd dir="ltr" data-spec-diameter class="mt-1.5 text-end text-lg font-bold text-ink tabular-nums">
-            {defaultModel.diameter}
+          <dd class="mt-1.5 text-lg font-bold text-ink tabular-nums">
+            <span dir="ltr" data-spec-diameter>{defaultModel.diameter}</span>
           </dd>
         </div>
         <div class="bg-surface p-4">
           <dt class="text-xs text-ink-muted">{ex.bladeHeight}</dt>
-          <dd dir="ltr" data-spec-height class="mt-1.5 text-end text-lg font-bold text-ink tabular-nums">
-            {defaultModel.bladeHeight}
+          <dd class="mt-1.5 text-lg font-bold text-ink tabular-nums">
+            <span dir="ltr" data-spec-height>{defaultModel.bladeHeight}</span>
           </dd>
         </div>
         <div class="bg-surface p-4">
@@ -126,20 +126,20 @@ const panelId = `turbine-spec-panel-${instanceId}`;
         </div>
         <div class="bg-surface p-4">
           <dt class="text-xs text-ink-muted">{ex.outputVoltage}</dt>
-          <dd dir="ltr" data-spec-voltage class="mt-1.5 text-end text-base font-bold text-ink tabular-nums">
-            {defaultModel.outputVoltage}
+          <dd class="mt-1.5 text-base font-bold text-ink tabular-nums">
+            <span dir="ltr" data-spec-voltage>{defaultModel.outputVoltage}</span>
           </dd>
         </div>
         <div class="bg-surface p-4">
           <dt class="text-xs text-ink-muted">{ex.weightWithoutTower}</dt>
-          <dd dir="ltr" data-spec-weight class="mt-1.5 text-end text-lg font-bold text-ink tabular-nums">
-            {defaultModel.weightWithoutTower}
+          <dd class="mt-1.5 text-lg font-bold text-ink tabular-nums">
+            <span dir="ltr" data-spec-weight>{defaultModel.weightWithoutTower}</span>
           </dd>
         </div>
         <div class="bg-surface p-4">
           <dt class="text-xs text-ink-muted">{ex.windSpeeds}</dt>
-          <dd dir="ltr" data-spec-winds class="mt-1.5 text-end text-sm font-bold text-ink tabular-nums">
-            {defaultModel.cutInSpeed} / {defaultModel.ratedWindSpeed} / {defaultModel.survivalWindSpeed}
+          <dd class="mt-1.5 text-sm font-bold text-ink tabular-nums">
+            <span dir="ltr" data-spec-winds>{defaultModel.cutInSpeed} / {defaultModel.ratedWindSpeed} / {defaultModel.survivalWindSpeed}</span>
           </dd>
         </div>
       </dl>

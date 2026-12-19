@@ -77,12 +77,12 @@ const a = t.aboutSection;
   <!-- Organizational Structure -->
   <section class="border-y border-border bg-surface py-14 md:py-18">
     <div class="site-container">
-      <div class="max-w-[60ch]" data-reveal>
+      <div class="max-w-4xl" data-reveal>
         <h2 class="text-2xl font-bold text-ink sm:text-3xl">{a.orgTitle}</h2>
         <p class="mt-2 text-base text-ink-muted">{a.orgSubtitle}</p>
       </div>
 
-      <div class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {
           a.orgUnits.map((unit, idx) => (
             <div
@@ -90,7 +90,7 @@ const a = t.aboutSection;
               style={`--reveal-delay: ${idx * 55}ms`}
               class:list={[
                 'card-hover rounded-[var(--radius-card)] border border-border p-5',
-                idx === 0 ? 'bg-accent-tint/55 md:col-span-2 lg:col-span-3' : 'bg-canvas',
+                idx === 0 ? 'bg-accent-tint/55' : 'bg-canvas',
               ]}
             >
               <h3 class="text-base font-bold text-ink">{unit.title}</h3>
@@ -105,7 +105,7 @@ const a = t.aboutSection;
   <!-- Official Registered Scope (Statute Art. 2) -->
   <section id="scope" class="border-b border-border bg-canvas py-14 md:py-18">
     <div class="site-container">
-      <div class="max-w-[66ch]" data-reveal>
+      <div class="max-w-4xl" data-reveal>
         <h2 class="text-2xl font-bold text-ink sm:text-3xl">{a.registeredScope.title}</h2>
         <p class="mt-2 text-base leading-8 text-ink-muted">{a.registeredScope.subtitle}</p>
       </div>
@@ -155,7 +155,7 @@ const a = t.aboutSection;
         }
       </div>
 
-      <p class="mt-6 max-w-[82ch] rounded-[var(--radius-card)] border border-border bg-surface-subtle/60 px-4 py-3 text-xs leading-6 text-ink-muted">
+      <p class="mt-6 w-full rounded-[var(--radius-card)] border border-border bg-surface-subtle/60 px-4 py-3 text-xs leading-6 text-ink-muted">
         {a.registeredScope.legalNote}
       </p>
     </div>
@@ -164,7 +164,7 @@ const a = t.aboutSection;
   <!-- Statute & Certificates -->
   <section id="certificates" class="py-14 md:py-18">
     <div class="site-container">
-      <div class="max-w-[62ch]" data-reveal>
+      <div class="max-w-4xl" data-reveal>
         <h2 class="text-2xl font-bold text-ink sm:text-3xl">{a.certsTitle}</h2>
         <p class="mt-2 text-base text-ink-muted">{a.certsSubtitle}</p>
       </div>

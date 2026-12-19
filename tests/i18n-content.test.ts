@@ -33,6 +33,12 @@ test('Bilingual fa/en content maintains 100% structural parity and dual-pillar c
     Object.keys(content.fa.powerSection).sort(),
     Object.keys(content.en.powerSection).sort()
   );
+  assert.deepEqual(
+    Object.keys(content.fa.aboutSection).sort(),
+    Object.keys(content.en.aboutSection).sort()
+  );
+  assert.equal(content.fa.aboutSection.registeredScope.groups.length, 4);
+  assert.equal(content.en.aboutSection.registeredScope.groups.length, 4);
 
   // Verify 6 turbine models (WT-1K through WT-20K) with corrected 110V ratings
   assert.equal(windTurbineModels.length, 6);
@@ -58,6 +64,18 @@ test('Bilingual fa/en content maintains 100% structural parity and dual-pillar c
   assert.equal(sharedCompany.domain, 'yektaenergykardo.ir');
   assert.equal(content.fa.nationalId, '۱۴۰۰۶۱۳۶۶۶۲');
   assert.equal(content.en.registrationNo, '10528');
+  // Verify updated phone numbers and ensure legacy numbers are completely removed
+  assert.equal(sharedCompany.phoneHref, 'tel:+988733666711');
+  assert.equal(sharedCompany.mobileHref, 'tel:+98937702282');
+  assert.equal(content.fa.phoneDisplay, '۰۸۷۳۳۶۶۶۷۱۱');
+  assert.equal(content.fa.mobileDisplay, '۰۹۳۷۷۰۲۲۸۲');
+  assert.equal(content.en.phoneDisplay, '+98 87 3366 6711');
+  assert.equal(content.en.mobileDisplay, '+98 937 702 282');
+
   const serialized = JSON.stringify(content);
   assert.ok(!serialized.includes('33730554'), 'Legacy outdated landline must not appear in content');
+  assert.ok(!serialized.includes('33666710'), 'Previous landline must not appear in content');
+  assert.ok(!serialized.includes('7612985'), 'Previous mobile must not appear in content');
+  assert.ok(!serialized.includes('۳۳۶۶۶۷۱۰'), 'Previous Persian landline must not appear in content');
+  assert.ok(!serialized.includes('۷۶۱۲۹۸۵'), 'Previous Persian mobile must not appear in content');
 });

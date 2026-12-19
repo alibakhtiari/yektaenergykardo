@@ -7,8 +7,8 @@
 - Registration No.: 10528
 - National ID: 14006136662
 - Address: Sanandaj, Dushan, Mashahir-e Kord St., Next to Elementary School
-- Phone: +98 87 3366 6710 (08733666710)
-- Mobile: +98 917 761 2985 (09177612985)
+- Phone: +98 87 3366 6711 (08733666711)
+- Mobile: +98 937 702 282 (0937702282)
 - Email: info@yektaenergykardo.ir
 - Domain: yektaenergykardo.ir
 
@@ -32,6 +32,13 @@
 - Industrial Electrical Equipment & Plant Systems: Power distribution and control panels, 3-phase generator protection switchgear, power converters, and power-plant electrical infrastructure.
 - Distributed Generation (DG) & CHP: Small-scale distributed generation (DG), combined heat and power (CHP), energy recovery units, and hybrid wind-hydro-solar industrial microgrid interconnection.
 - Industrial Energy Auditing & Smart BMS: Electrical load auditing, loss-reduction optimization, Building Management Systems (BMS), and wind/hydro farm feasibility and siting.
+
+## Registered Scope of Activities (Articles of Association, Art. 2)
+- Economic substitution of energy carriers alongside local and renewable energy capacities; clean energy R&D; emerging energy technologies (solar, geothermal, biomass, hydro, wind).
+- Solar and wind farm design, supervision, and execution; trading and outfitting of precision systems, solar water heaters, PV systems, and solar collectors.
+- Power system studies, design, and execution; electrical and thermal device manufacturing; small-scale DG, CHP, and simultaneous electricity, heating, and cooling (CCHP); energy recovery units.
+- Energy auditing, optimization, and conservation; smart Building Management Systems (BMS); greenhouse energy-optimization technical details; specialized energy software training and operation.
+- Climate-responsive architecture and circular materials; building MEP contracting and envelope services (windows, insulation, air-sealing, site design); industrial filters; water and wastewater treatment systems; sustainable urban planning; road and highway construction services.
 
 ## Verified Track Record & Official Credentials
 - 10 years of continuous operation since 1395 SH (2016)

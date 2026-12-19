@@ -118,8 +118,8 @@ export const sharedCompany = {
   domain: 'yektaenergykardo.ir',
   url: 'https://yektaenergykardo.ir',
   email: 'info@yektaenergykardo.ir',
-  phoneHref: 'tel:+988733666710',
-  mobileHref: 'tel:+989177612985',
+  phoneHref: 'tel:+988733666711',
+  mobileHref: 'tel:+98937702282',
 } as const;
 
 export const content = {
@@ -132,8 +132,8 @@ export const content = {
     foundedYear: '۱۳۹۵',
     yearsActive: '۱۰',
     address: 'سنندج، دوشان، خیابان مشاهیر کرد، جنب مدرسه ابتدایی',
-    phoneDisplay: '۰۸۷۳۳۶۶۶۷۱۰',
-    mobileDisplay: '۰۹۱۷۷۶۱۲۹۸۵',
+    phoneDisplay: '۰۸۷۳۳۶۶۶۷۱۱',
+    mobileDisplay: '۰۹۳۷۷۰۲۲۸۲',
     copyrightYear: '۱۴۰۵',
     skipToContent: 'پرش به محتوای اصلی',
     switchLangLabel: 'EN',
@@ -155,28 +155,28 @@ export const content = {
     meta: {
       homeTitle: 'یکتا انرژی سبز کاردو | توربین‌های بادی و آبی و مهندسی برق صنعتی و قدرت',
       homeDescription:
-        'شرکت یکتا انرژی سبز کاردو از سال ۱۳۹۵ با ۱۰ سال سابقه تخصصی در طراحی و تولید توربین‌های بادی و آبی، مهندسی برق صنعتی و سیستم‌های قدرت (تولید، انتقال، توزیع و نیروگاهی) و مشاوره بهینه‌سازی مصرف انرژی فعالیت می‌کند.',
+        'شرکت یکتا انرژی سبز کاردو از سال ۱۳۹۵ با ۱۰ سال سابقه تخصصی در طراحی و تولید توربین‌های بادی و آبی، مهندسی برق صنعتی و سیستم‌های قدرت، مولدهای DG/CHP/CCHP و بازیافت انرژی، فناوری‌های انرژی نو (خورشیدی، زمین‌گرمایی، زیست‌توده، آب و باد)، ممیزی انرژی، BMS و گلخانه‌ها، معماری اقلیمی و تاسیسات ساختمان، تصفیه آب و فاضلاب، فیلترهای صنعتی، طرح‌های شهری پایدار و خدمات راه و جاده‌سازی فعالیت می‌کند.',
       turbinesTitle: 'توربین‌های بادی محور عمودی و توربین‌های آبی',
       turbinesDescription:
         'مشخصات فنی توربین‌های بادی محور عمودی ۱ تا ۲۰ کیلووات (WT-1K تا WT-20K) و توربین‌های آبی شرکت یکتا انرژی سبز کاردو.',
       powerTitle: 'مهندسی برق صنعتی و سیستم‌های قدرت',
       powerDescription:
-        'طراحی، مطالعات و اجرای سیستم‌های قدرت (تولید، انتقال و توزیع برق)، تابلوها و تجهیزات برق صنعتی، الکتریکال نیروگاهی، مولدهای مقیاس کوچک (DG/CHP) و ممیزی انرژی صنعتی در یکتا انرژی سبز کاردو.',
+        'طراحی، مطالعات و اجرای سیستم‌های قدرت، دستگاه‌های برق و حرارت، مولدهای DG/CHP و تولید همزمان برق، حرارت و برودت، بازیافت انرژی، مزارع خورشیدی و بادی، تجهیزات انرژی نو، فیلترهای صنعتی، تصفیه آب و فاضلاب، ممیزی انرژی، BMS و بهینه‌سازی گلخانه‌ها.',
       projectsTitle: 'پروژه‌های اجراشده و در دست اقدام',
       projectsDescription:
         'پروژه نیروگاه آبی ۳۰ کیلوواتی، ۳ دستگاه توربین بادی اجراشده، ۱۰ دستگاه توربین بادی در دست اقدام و توانمندی اجرایی برق صنعتی یکتا انرژی سبز کاردو.',
       aboutTitle: 'معرفی شرکت، اساسنامه و گواهینامه‌ها',
       aboutDescription:
-        'معرفی شرکت یکتا انرژی سبز کاردو، اساسنامه رسمی، ساختار سازمانی، مجوز پارک علم و فناوری کردستان، جواز تاسیس وزارت صمت و نشان برنز وزارت نفت.',
+        'معرفی شرکت یکتا انرژی سبز کاردو، متن کامل موضوع فعالیت ثبت‌شده در اساسنامه، ساختار سازمانی، مجوز پارک علم و فناوری کردستان، جواز تاسیس وزارت صمت و نشان برنز وزارت نفت.',
       contactTitle: 'تماس با ما و استعلام فنی',
       contactDescription:
-        'اطلاعات تماس، نشانی دفتر سنندج و فرم استعلام توربین‌های بادی و آبی و پروژه‌های مهندسی برق صنعتی و قدرت شرکت یکتا انرژی سبز کاردو.',
+        'اطلاعات تماس، نشانی دفتر سنندج و فرم استعلام توربین‌های بادی و آبی، مهندسی برق صنعتی و قدرت، انرژی‌های نو، ممیزی انرژی، معماری اقلیمی و تاسیسات، تصفیه آب و فاضلاب و زیرساخت‌های پایدار.',
       notFoundTitle: 'صفحه مورد نظر یافت نشد',
     },
     hero: {
       title: 'طراحی و تولید توربین‌های بادی و آبی و مهندسی برق صنعتی و قدرت',
       description:
-        'شرکت یکتا انرژی سبز کاردو از سال ۱۳۹۵ با ۱۰ سال سابقه تخصصی در سنندج، بر دو محور مکمل فعالیت می‌کند: طراحی و ساخت بومی توربین‌های بادی محور عمودی و توربین‌های آبی، و مهندسی برق صنعتی و سیستم‌های قدرت شامل شبکه‌های تولید، انتقال و توزیع، تجهیزات الکتریکی نیروگاهی و ممیزی مصرف انرژی.',
+        'شرکت یکتا انرژی سبز کاردو از سال ۱۳۹۵ با ۱۰ سال سابقه تخصصی در سنندج، در طراحی و تولید توربین‌های بادی و آبی، مهندسی برق صنعتی و سیستم‌های قدرت (DG/CHP و تولید همزمان برق، حرارت و برودت)، فناوری‌های انرژی نو (خورشیدی، زمین‌گرمایی، زیست‌توده، آب و باد)، ممیزی انرژی، BMS و گلخانه‌ها، معماری اقلیمی و تاسیسات ساختمان، تصفیه آب و فاضلاب، فیلترهای صنعتی و طرح‌های شهری پایدار فعالیت می‌کند.',
       primaryCta: 'درخواست مشاوره مهندسی',
       secondaryCta: 'مشخصات توربین‌ها',
       tertiaryCta: 'خدمات برق صنعتی و قدرت',
@@ -196,14 +196,14 @@ export const content = {
       items: [
         {
           id: 'power-generation',
-          title: 'محور اول: تولید انرژی و توربین‌ها',
-          subtitle: 'طراحی، مهندسی و ساخت بومی توربین‌های بادی و آبی',
+          title: 'محور اول: انرژی‌های تجدیدپذیر، توربین‌ها و مزارع',
+          subtitle: 'تولید توربین‌های بادی و آبی، تجهیزات خورشیدی و تحقیق و توسعه انرژی‌های نو',
           description:
-            'طراحی آیرودینامیکی، مکانیکی و تولید توربین‌های بادی محور عمودی و توربین‌های آبی به همراه ژنراتورها و تجهیزات الکتریکی مرتبط با تولید انرژی پاک، متناسب با رژیم باد و آب ساختگاه.',
+            'طراحی و ساخت بومی توربین‌های بادی محور عمودی و توربین‌های آبی، طراحی و اجرای مزارع خورشیدی و بادی، تامین و تجهیز سیستم‌های فتوولتائیک، آبگرمکن‌ها و کلکتورهای خورشیدی و توسعه فناوری‌های انرژی نو (خورشیدی، زمین‌گرمایی، زیست‌توده، آب و باد).',
           highlights: [
-            'طراحی و تولید توربین‌های بادی محور عمودی از ۱ تا ۲۰ کیلووات (WT-1K تا WT-20K)',
-            'طراحی و ساخت توربین‌های آبی پلتون (شامل پروژه اجراشده ۳۰ کیلوواتی)',
-            'تامین ژنراتورهای سنکرون آهنربای دائم سه‌فاز و تجهیزات الکتریکی تولید',
+            'توربین‌های بادی محور عمودی ۱ تا ۲۰ کیلووات (WT-1K تا WT-20K) و آبی پلتون ۳۰ کیلووات',
+            'طراحی، نظارت و اجرای مزارع خورشیدی و بادی و تجهیز سیستم‌های فتوولتائیک و کلکتورهای خورشیدی',
+            'تحقیق و توسعه انرژی‌های پاک شامل خورشیدی، زمین‌گرمایی، زیست‌توده، آب و باد',
           ],
           ctaLabel: 'مشاهده کاتالوگ و مشخصات توربین‌ها',
           ctaHref: '/turbines',
@@ -211,14 +211,14 @@ export const content = {
         },
         {
           id: 'electrical-engineering',
-          title: 'محور دوم: مهندسی برق صنعتی و قدرت',
-          subtitle: 'مطالعات سیستم قدرت، تولید، انتقال، توزیع و تجهیزات نیروگاهی',
+          title: 'محور دوم: مهندسی برق صنعتی، سیستم قدرت و DG/CHP',
+          subtitle: 'مطالعات قدرت، دستگاه‌های برق و حرارت، تولید همزمان و بازیافت انرژی',
           description:
-            'طراحی، مطالعات و اجرای سیستم‌های تولید، انتقال و توزیع برق، تامین و راه‌اندازی تابلوها و تجهیزات برق صنعتی، مولدهای مقیاس کوچک (DG/CHP) و زیرساخت الکتریکی پروژه‌های نیروگاهی.',
+            'طراحی، اجرا و مطالعات سیستم قدرت، طراحی و تولید دستگاه‌های برق و حرارت، مولدهای مقیاس کوچک (DG)، تولید همزمان برق، حرارت و برودت (CHP/CCHP)، احداث واحدهای بازیافت انرژی، جایگزینی اقتصادی حامل‌های انرژی و آموزش نرم‌افزارهای تخصصی انرژی.',
           highlights: [
-            'طراحی، اجرا و مطالعات سیستم قدرت در بخش تولید، انتقال و توزیع برق',
-            'تجهیزات برق صنعتی، تابلوهای توزیع، کنترل، حفاظت و الکتریکال نیروگاهی',
-            'مهندسی مولدهای مقیاس کوچک (DG)، تولید همزمان (CHP) و اتصال به شبکه صنعتی',
+            'طراحی، اجرا و مطالعات سیستم قدرت و طراحی و تولید دستگاه‌های برق و حرارت',
+            'مولد مقیاس کوچک (DG)، تولید همزمان برق، حرارت و برودت و واحدهای بازیافت انرژی',
+            'جایگزینی اقتصادی حامل‌های انرژی با ظرفیت‌های محلی و آموزش نرم‌افزارهای تخصصی انرژی',
           ],
           ctaLabel: 'بررسی خدمات مهندسی برق صنعتی و قدرت',
           ctaHref: '/power-engineering',
@@ -226,16 +226,16 @@ export const content = {
         },
         {
           id: 'energy-consulting',
-          title: 'مشاوره بهینه‌سازی مصرف انرژی، ممیزی انرژی و طراحی مزارع',
-          subtitle: 'پیوند ممیزی انرژی صنعتی با طراحی مزارع تجدیدپذیر و سیستم‌های مدیریت هوشمند',
+          title: 'ممیزی انرژی، معماری اقلیمی، تاسیسات ساختمان و زیرساخت‌های پایدار',
+          subtitle: 'از BMS و بهینه‌سازی گلخانه‌ها تا تصفیه آب و فاضلاب، فیلترهای صنعتی و خدمات شهری و راه',
           description:
-            'ارائه خدمات مشاوره تخصصی جهت کاهش تلفات الکتریکی و بهینه‌سازی مصرف انرژی در صنایع و ساختمان‌ها، طراحی سیستم‌های مدیریت هوشمند ساختمان (BMS) و امکان‌سنجی و طراحی مهندسی مزارع بادی و آبی.',
+            'ارائه خدمات ممیزی و صرفه‌جویی انرژی، مدیریت هوشمند ساختمان (BMS)، اجرای دیتیل‌های فنی بهینه‌سازی مصرف انرژی در گلخانه‌ها، معماری متناسب با اقلیم و بازگشت مصالح به چرخه، تاسیسات و خدمات ساختمان، فیلترهای صنعتی، تصفیه آب و فاضلاب، طرح‌های شهری پایدار و خدمات راه و جاده‌سازی.',
           highlights: [
-            'ممیزی انرژی و کاهش مصرف با تولید پراکنده و انرژی‌های تجدیدپذیر',
-            'امکان‌سنجی، مکان‌یابی و طراحی الکتریکال مزارع بادی، آبی و فتوولتائیک',
-            'دارنده نشان برنز رتبه‌بندی تخصصی مدیریت بهینه‌سازی مصرف انرژی وزارت نفت',
+            'ممیزی انرژی، سیستم مدیریت هوشمند ساختمان (BMS) و بهینه‌سازی مصرف انرژی در گلخانه‌ها',
+            'معماری اقلیمی، بازگشت مصالح به چرخه، پنجره، عایق‌کاری، درزبندی و تاسیسات ساختمان',
+            'فیلترهای صنعتی، تصفیه آب و فاضلاب، طرح‌های شهری پایدار و خدمات راه و جاده‌سازی',
           ],
-          ctaLabel: 'درخواست ممیزی انرژی یا امکان‌سنجی مزرعه',
+          ctaLabel: 'درخواست مشاوره و ممیزی انرژی',
           ctaHref: '/contact?topic=energy-audit',
           tone: 'neutral' as const,
         },
@@ -277,59 +277,59 @@ export const content = {
         {
           id: 'power-systems',
           topicKey: 'power-systems',
-          title: 'طراحی، اجرا و مطالعات سیستم‌های قدرت',
-          scope: 'تولید، انتقال و توزیع برق',
+          title: 'طراحی، اجرا و مطالعات سیستم‌های قدرت و مزارع انرژی',
+          scope: 'سیستم قدرت، مزارع و آموزش نرم‌افزار',
           description:
-            'انجام مطالعات مهندسی سیستم قدرت، طراحی و اجرای شبکه‌های تولید، انتقال و توزیع برق برای سایت‌های صنعتی، کشاورزی و پروژه‌های تولید پراکنده با بهره‌گیری از نرم‌افزارهای تخصصی انرژی و قدرت.',
+            'انجام طراحی، اجرا و مطالعات سیستم قدرت، طراحی، نظارت و اجرای مزارع خورشیدی و بادی (با سلول‌های خورشیدی و توربین‌های بادی) و آموزش و بهره‌برداری از نرم‌افزارهای تخصصی انرژی.',
           deliverables: [
             'مطالعات سیستم قدرت، تحلیل بار، افت ولتاژ و هماهنگی حفاظت الکتریکی',
-            'طراحی و اجرای شبکه‌های توزیع و خطوط تغذیه واحدهای صنعتی و مزارع انرژی',
-            'مهندسی اتصال ایمن مولدهای تجدیدپذیر و دیزلی/گازی به شبکه مصرف‌کننده',
+            'طراحی، نظارت و اجرای مزارع خورشیدی و بادی و خطوط تغذیه واحدهای صنعتی',
+            'آموزش و بهره‌برداری از نرم‌افزارهای تخصصی انرژی و قدرت',
           ],
         },
         {
           id: 'industrial-equipment',
           topicKey: 'industrial-panels',
-          title: 'تجهیزات برق صنعتی، تابلوها و الکتریکال نیروگاهی',
-          scope: 'تجهیزات صنعتی و نیروگاهی',
+          title: 'دستگاه‌های برق و حرارت، تجهیزات انرژی نو، فیلتر و تصفیه',
+          scope: 'تجهیزات صنعتی، خورشیدی و زیست‌محیطی',
           description:
-            'طراحی، تامین، مونتاژ و راه‌اندازی تجهیزات برق صنعتی، تابلوهای برق قدرت و کنترل، و سیستم‌های الکتریکی مرتبط با پروژه‌های نیروگاهی بادی، آبی و صنعتی.',
+            'طراحی و تولید دستگاه‌های برق و حرارت، خرید، فروش و تجهیز سیستم‌های دقیق، آبگرمکن‌ها و کلکتورهای خورشیدی و فتوولتائیک، و مشاوره، طراحی و اجرای فیلترهای صنعتی و دستگاه‌های تصفیه آب و فاضلاب.',
           deliverables: [
-            'طراحی و اجرای تابلوهای توزیع قدرت، حفاظت ژنراتور و کنترل صنعتی',
-            'تامین و یکپارچه‌سازی تجهیزات الکتریکی مرتبط با تولید انرژی و ایستگاه‌های نیروگاهی',
-            'نصب، آزمون تحویل‌گیری، ارتینگ صنعتی و پشتیبانی فنی بهره‌برداری',
+            'طراحی و تولید دستگاه‌های برق و حرارت و تابلوهای قدرت، کنترل و حفاظت صنعتی',
+            'تامین و تجهیز سیستم‌های دقیق، آبگرمکن‌های خورشیدی، فتوولتائیک و کلکتورهای خورشیدی',
+            'مشاوره، طراحی و اجرای فیلترهای صنعتی و سیستم‌های تصفیه آب و فاضلاب',
           ],
         },
         {
           id: 'dg-chp',
           topicKey: 'dg-chp',
-          title: 'مولدهای مقیاس کوچک (DG)، تولید همزمان (CHP) و هیبرید',
-          scope: 'تولید پراکنده و بازیافت انرژی',
+          title: 'جایگزینی حامل‌ها، DG/CHP/CCHP و بازیافت انرژی',
+          scope: 'تولید همزمان و انرژی‌های نو',
           description:
-            'مطابق ماده ۲ اساسنامه شرکت، طراحی و اجرای واحدهای مولد مقیاس کوچک (DG)، تولید همزمان برق و حرارت (CHP) و سامانه‌های هیبرید بادی-خورشیدی-آبی جهت تامین پایدار برق صنایع انجام می‌شود.',
+            'جایگزینی اقتصادی حامل‌های انرژی با تکیه بر ظرفیت‌های محلی و تجدیدپذیر، راهکارهای تولید و توسعه همزمان انرژی (برق، حرارت و برودت)، مولدهای مقیاس کوچک (DG/CHP)، واحدهای بازیافت انرژی و تحقیق و توسعه انرژی‌های نو (خورشیدی، زمین‌گرمایی، زیست‌توده، آب و باد).',
           deliverables: [
-            'امکان‌سنجی فنی و طراحی الکتریکال مولدهای مقیاس کوچک (DG) و سیستم‌های CHP',
-            'طراحی و اجرای واحدهای بازیافت انرژی و افزایش بازده الکتریکی و حرارتی',
-            'یکپارچه‌سازی سیستم‌های فتوولتائیک و توربین‌های بادی در ریزشبکه‌های صنعتی',
+            'طراحی و اجرای مولدهای مقیاس کوچک (DG)، تولید همزمان (CHP) و تولید همزمان برق، حرارت و برودت',
+            'احداث و به‌کارگیری واحدهای بازیافت انرژی و طرح‌های افزایش بازده انرژی',
+            'تحقیقات و توسعه فناوری‌های انرژی پاک (خورشیدی، زمین‌گرمایی، زیست‌توده، آب و باد)',
           ],
         },
         {
           id: 'energy-bms',
           topicKey: 'energy-audit',
-          title: 'ممیزی انرژی الکتریکی و مدیریت هوشمند ساختمان (BMS)',
-          scope: 'بهینه‌سازی مصرف و کنترل هوشمند',
+          title: 'ممیزی انرژی، BMS، گلخانه‌ها و معماری اقلیمی',
+          scope: 'بهینه‌سازی مصرف، ساختمان و تاسیسات',
           description:
-            'شناسایی گلوگاه‌های اتلاف توان الکتریکی در خطوط تولید و تاسیسات، طراحی و نظارت بر سیستم مدیریت هوشمند ساختمان (BMS) و ارائه راهکارهای اجرایی کاهش مصرف انرژی.',
+            'ممیزی انرژی و ارائه راهکارهای صرفه‌جویی، طراحی و اجرای سیستم مدیریت هوشمند ساختمان (BMS) و سیستم‌های پربازده انرژی، دیتیل‌های فنی بهینه‌سازی گلخانه‌ها، معماری اقلیمی، بازگشت مصالح به چرخه و تاسیسات و خدمات ساختمان.',
           deliverables: [
-            'ممیزی تخصصی مصرف برق صنعتی و تدوین طرح‌های اجرایی کاهش تلفات انرژی',
-            'طراحی، نظارت و اجرای سیستم مدیریت هوشمند ساختمان (BMS) و تاسیسات پربازده',
-            'پشتوانه تخصصی کسب نشان برنز مدیریت بهینه‌سازی مصرف انرژی از وزارت نفت',
+            'ممیزی انرژی، مدیریت هوشمند ساختمان (BMS) و اجرای دیتیل‌های فنی بهینه‌سازی مصرف انرژی در گلخانه‌ها',
+            'طراحی معماری متناسب با اقلیم، بازگشت مصالح به چرخه و پیمانکاری و طراحی تاسیسات ساختمان',
+            'خدمات ساختمان (پنجره، عایق‌کاری، درزبندی، محوطه، مصالح)، طرح‌های شهری پایدار و نشان برنز وزارت نفت',
           ],
         },
       ],
       matrixTitle: 'ماتریس مشخصات خدمات مهندسی برق صنعتی و سیستم قدرت',
       matrixSubtitle:
-        'خلاصه دامنه فنی، خروجی مهندسی و مستندات قانونی هر سرویس برای کارفرمایان صنعتی و نیروگاهی.',
+        'خلاصه دامنه فنی، خروجی مهندسی و مستندات قانونی هر سرویس بر پایه موضوع فعالیت رسمی شرکت.',
       matrixColumns: {
         domain: 'حوزه تخصصی',
         technicalScope: 'دامنه طراحی و اجرا',
@@ -338,27 +338,27 @@ export const content = {
       },
       matrixRows: [
         {
-          domain: 'شبکه‌های تولید، انتقال و توزیع',
-          technicalScope: 'مطالعات سیستم قدرت، طراحی شبکه تغذیه، حفاظت و توزیع انرژی الکتریکی',
-          application: 'شهرک‌ها و واحدهای صنعتی، مزارع بادی و آبی، سایت‌های خارج از شبکه',
-          legalBasis: 'بند ۲ حوزه فعالیت و ماده ۲ اساسنامه (مطالعات سیستم قدرت)',
+          domain: 'سیستم قدرت، مزارع و آموزش نرم‌افزار',
+          technicalScope: 'مطالعات و اجرای سیستم قدرت، مزارع خورشیدی و بادی، آموزش نرم‌افزارهای تخصصی انرژی',
+          application: 'واحدهای صنعتی، مزارع بادی و خورشیدی، سایت‌های خارج از شبکه و تیم‌های مهندسی',
+          legalBasis: 'ماده ۲ اساسنامه رسمی (شماره ثبت ۱۰۵۲۸)',
         },
         {
-          domain: 'تجهیزات برق صنعتی و نیروگاهی',
-          technicalScope: 'تابلوهای قدرت و کنترل، حفاظت ژنراتور سنکرون سه‌فاز، مبدل‌ها و تجهیزات تولید',
-          application: 'نیروگاه‌های کوچک بادی (۱ تا ۲۰ کیلووات)، آبی (۳۰ کیلووات) و خطوط صنعتی',
-          legalBasis: 'بندهای ۱ و ۲ حوزه فعالیت + مجوز واحد فناور پارک علم و فناوری',
+          domain: 'تجهیزات برق و حرارت، خورشیدی، فیلتر و تصفیه',
+          technicalScope: 'دستگاه‌های برق و حرارت، سیستم‌های دقیق و خورشیدی (PV، آبگرمکن، کلکتور)، فیلتر صنعتی، تصفیه آب و فاضلاب',
+          application: 'نیروگاه‌های کوچک، صنایع تولیدی، مجتمع‌های تجاری و زیرساخت‌های زیست‌محیطی',
+          legalBasis: 'ماده ۲ اساسنامه + مجوز واحد فناور پارک علم و فناوری',
         },
         {
-          domain: 'تولید پراکنده (DG) و تولید همزمان (CHP)',
-          technicalScope: 'طراحی الکتریکال مولد مقیاس کوچک، تولید همزمان برق و حرارت و بازیافت انرژی',
-          application: 'کارخانجات، گلخانه‌های صنعتی، مجتمع‌های تولیدی و تاسیسات پرمصرف',
-          legalBasis: 'ماده ۲ اساسنامه رسمی ثبت‌شده (شماره ثبت ۱۰۵۲۸)',
+          domain: 'جایگزینی حامل‌ها، DG/CHP/CCHP و انرژی نو',
+          technicalScope: 'مولد مقیاس کوچک، تولید همزمان برق/حرارت/برودت، بازیافت انرژی و R&D انرژی‌های نو',
+          application: 'کارخانجات، گلخانه‌های صنعتی، شهرک‌های تولیدی و تاسیسات پرمصرف',
+          legalBasis: 'ماده ۲ اساسنامه + جواز تاسیس وزارت صمت',
         },
         {
-          domain: 'ممیزی انرژی و مدیریت هوشمند (BMS)',
-          technicalScope: 'ممیزی مصرف برق، بهینه‌سازی بار، اتوماسیون و سیستم مدیریت هوشمند ساختمان',
-          application: 'صنایع انرژی‌بر، ساختمان‌های اداری-تجاری و پروژه‌های کاهش پیک بار',
+          domain: 'ممیزی انرژی، BMS، معماری اقلیمی و تاسیسات',
+          technicalScope: 'ممیزی و صرفه‌جویی انرژی، BMS، دیتیل‌های گلخانه، معماری اقلیمی، بازگشت مصالح، عایق‌کاری و درزبندی',
+          application: 'ساختمان‌ها، گلخانه‌ها، صنایع انرژی‌بر، طرح‌های شهری پایدار و خدمات راه و جاده‌سازی',
           legalBasis: 'ماده ۲ اساسنامه + نشان برنز شورای عالی انرژی و وزارت نفت',
         },
       ],
@@ -532,7 +532,7 @@ export const content = {
           issuer: 'اداره ثبت شرکت‌ها و موسسات غیرتجاری سنندج',
           code: 'شماره ثبت ۱۰۵۲۸ | شناسه ملی ۱۴۰۰۶۱۳۶۶۶۲',
           summary:
-            'اساسنامه مصوب سال ۱۳۹۵ شامل مطالعات و اجرای سیستم قدرت، مولد مقیاس کوچک (DG/CHP)، ممیزی انرژی، سیستم مدیریت هوشمند ساختمان و انرژی‌های تجدیدپذیر.',
+            'اساسنامه مصوب سال ۱۳۹۵ شامل جایگزینی اقتصادی حامل‌های انرژی، تولید همزمان برق/حرارت/برودت و DG/CHP، بازیافت انرژی، مطالعات سیستم قدرت، ممیزی انرژی و BMS، گلخانه‌ها، انرژی‌های نو و مزارع خورشیدی/بادی، معماری اقلیمی و تاسیسات ساختمان، فیلترهای صنعتی، تصفیه آب و فاضلاب، طرح‌های شهری پایدار و خدمات راه و جاده‌سازی.',
           alt: 'اساسنامه رسمی شرکت یکتا انرژی سبز کاردو',
         },
       ],
@@ -551,49 +551,113 @@ export const content = {
       missionVisionTitle: 'ماموریت و چشم‌انداز',
       missionTitle: 'ماموریت شرکت',
       missionText:
-        'طراحی، مهندسی و تولید بومی توربین‌های بادی و آبی با کیفیت بالا، طراحی و اجرای سیستم‌های برق صنعتی، شبکه‌های تولید، انتقال و توزیع قدرت و ارائه مشاوره بهینه‌سازی مصرف انرژی برای صنایع و نیروگاه‌ها.',
+        'طراحی، مهندسی و تولید بومی توربین‌های بادی و آبی و دستگاه‌های برق و حرارت، اجرای مطالعات و سیستم‌های قدرت، توسعه انرژی‌های نو (خورشیدی، زمین‌گرمایی، زیست‌توده، آب و باد)، ممیزی و بهینه‌سازی انرژی (صنعت، ساختمان و گلخانه) و ارائه خدمات مهندسی تاسیسات، فیلترهای صنعتی، تصفیه آب و فاضلاب و زیرساخت‌های پایدار.',
       visionTitle: 'چشم‌انداز شرکت',
       visionText:
-        'گسترش بهره‌برداری اقتصادی از ظرفیت‌های انرژی باد و آب، توسعه مهندسی سیستم‌های قدرت و تولید پراکنده (DG/CHP) و تبدیل‌شدن به مرجع مهندسی در زیرساخت الکتریکی تجدیدپذیر و مدیریت مصرف انرژی در کشور.',
+        'جایگزینی اقتصادی حامل‌های انرژی با تکیه بر ظرفیت‌های محلی و تجدیدپذیر، گسترش تولید همزمان انرژی (برق، حرارت و برودت) و واحدهای بازیافت انرژی، توسعه معماری اقلیمی و چرخه بازگشت مصالح، و تبدیل‌شدن به مرجع مهندسی در انرژی‌های پاک و طرح‌های شهری پایدار در کشور.',
       orgTitle: 'ساختار سازمانی',
       orgSubtitle: 'ساختار واحدهای تخصصی شرکت بر مبنای اساسنامه مصوب و مجوزهای تولیدی و مهندسی.',
       orgUnits: [
         {
           title: 'هیئت‌مدیره و مدیریت عامل',
-          description: 'تعیین خط‌مشی، راهبری قراردادهای صنعتی و نیروگاهی و نمایندگی قانونی شرکت مطابق اساسنامه مصوب.',
+          description: 'تعیین خط‌مشی، راهبری قراردادهای صنعتی، نیروگاهی و عمرانی و نمایندگی قانونی شرکت مطابق اساسنامه مصوب.',
         },
         {
           title: 'واحد طراحی و مهندسی توربین‌های بادی و آبی',
           description: 'طراحی آیرودینامیکی و مکانیکی توربین‌های محور عمودی (WT-1K تا WT-20K) و توربین‌های آبی پلتون.',
         },
         {
-          title: 'واحد مهندسی برق صنعتی و سیستم‌های قدرت',
+          title: 'واحد مهندسی برق صنعتی، سیستم قدرت و DG/CHP',
           description:
-            'مطالعات سیستم قدرت، طراحی و اجرای شبکه‌های تولید، انتقال و توزیع برق، تابلوهای صنعتی، حفاظت نیروگاهی و مولدهای مقیاس کوچک (DG/CHP).',
+            'مطالعات و اجرای سیستم قدرت، تولید دستگاه‌های برق و حرارت، مولدهای مقیاس کوچک (DG)، تولید همزمان برق، حرارت و برودت و واحدهای بازیافت انرژی.',
         },
         {
-          title: 'واحد مشاوره بهینه‌سازی انرژی، BMS و طراحی مزارع',
-          description: 'ممیزی انرژی صنعتی، طراحی سیستم مدیریت هوشمند ساختمان و امکان‌سنجی مزارع بادی، آبی و خورشیدی.',
+          title: 'واحد انرژی‌های نو، مزارع خورشیدی و بادی و تحقیق و توسعه',
+          description:
+            'توسعه فناوری‌های خورشیدی، زمین‌گرمایی، زیست‌توده، آب و باد، طراحی و اجرای مزارع خورشیدی و بادی و تجهیز سیستم‌های دقیق، فتوولتائیک، آبگرمکن و کلکتور خورشیدی.',
         },
         {
-          title: 'واحد تولید، مونتاژ و پشتیبانی فنی',
-          description: 'ساخت، مونتاژ، آزمون و راه‌اندازی توربین‌ها، تابلوها و تجهیزات الکتریکی در چارچوب جواز صنعتی.',
+          title: 'واحد ممیزی انرژی، BMS، گلخانه و آموزش نرم‌افزار',
+          description:
+            'ممیزی و صرفه‌جویی انرژی، سیستم مدیریت هوشمند ساختمان (BMS)، دیتیل‌های فنی بهینه‌سازی گلخانه‌ها و آموزش و بهره‌برداری از نرم‌افزارهای تخصصی انرژی.',
+        },
+        {
+          title: 'واحد معماری اقلیمی، تاسیسات ساختمان، محیط زیست و زیرساخت',
+          description:
+            'معماری متناسب با اقلیم و بازگشت مصالح به چرخه، تاسیسات و خدمات ساختمان (پنجره، عایق‌کاری، درزبندی و محوطه)، فیلترهای صنعتی، تصفیه آب و فاضلاب، طرح‌های شهری پایدار و خدمات راه و جاده‌سازی.',
         },
       ],
+      registeredScope: {
+        title: 'موضوع فعالیت رسمی شرکت (ماده ۲ اساسنامه)',
+        subtitle:
+          'متن کامل حوزه‌های فعالیت ثبت‌شده شرکت یکتا انرژی سبز کاردو در اداره ثبت شرکت‌های سنندج (شماره ثبت ۱۰۵۲۸) در چهار گروه تخصصی دسته‌بندی شده است.',
+        groups: [
+          {
+            id: 'renewables-farms',
+            title: 'انرژی‌های تجدیدپذیر، مزارع و تجهیزات خورشیدی',
+            items: [
+              'جایگزینی اقتصادی حامل‌های انرژی همراه با توسعه به‌کارگیری ظرفیت‌های محلی انرژی و انرژی تجدیدپذیر',
+              'تحقیقات و توسعه در زمینه انرژی‌های پاک',
+              'توسعه فناوری‌های انرژی نو (انرژی خورشیدی، زمین‌گرمایی، زیست‌توده، آب و باد)',
+              'طراحی، نظارت و اجرای مزرعه‌های خورشیدی و بادی (با استفاده از سلول‌های خورشیدی و توربین‌های بادی)',
+              'خرید، فروش و تجهیز سیستم‌های دقیق و آبگرمکن‌های خورشیدی، سیستم‌های فتوولتائیک، کلکتورهای خورشیدی و تجهیزات مرتبط با انرژی‌های تجدیدپذیر',
+            ],
+          },
+          {
+            id: 'power-industrial',
+            title: 'سیستم قدرت، DG/CHP، بازیافت انرژی و تجهیزات صنعتی',
+            items: [
+              'طراحی، اجرا و مطالعات سیستم قدرت',
+              'طراحی و تولید دستگاه‌های برق و حرارت',
+              'مولد مقیاس کوچک (DG) و تولید همزمان برق و حرارت (CHP)',
+              'راهکارهای مناسب و اقدامات اجرایی در حوزه تولید و توسعه همزمان انرژی (برق، حرارت و برودت)',
+              'احداث و به‌کارگیری واحدهای بازیافت انرژی و طرح‌های مرتبط با افزایش بازده انرژی',
+              'مشاوره، طراحی و اجرای فیلترهای صنعتی',
+              'طراحی، نظارت و اجرای دستگاه‌های تصفیه آب و فاضلاب',
+            ],
+          },
+          {
+            id: 'audit-bms-efficiency',
+            title: 'ممیزی انرژی، مدیریت هوشمند (BMS)، گلخانه و آموزش',
+            items: [
+              'ممیزی انرژی و بهینه‌سازی انرژی',
+              'ارائه راهکارهای صرفه‌جویی در مصرف منابع انرژی و اجرای آن',
+              'خدمات مشاوره و اجرای سیستم‌های پربازده انرژی و مدیریت انرژی',
+              'طراحی، نظارت و اجرای سیستم مدیریت هوشمند ساختمان (BMS)',
+              'اجرای دیتیل‌های فنی در زمینه بهینه‌سازی مصرف انرژی (گلخانه)',
+              'آموزش و بهره‌برداری از نرم‌افزارهای تخصصی انرژی',
+            ],
+          },
+          {
+            id: 'architecture-mep-infra',
+            title: 'معماری اقلیمی، تاسیسات ساختمان، شهرسازی پایدار و راه',
+            items: [
+              'انرژی معماری، ممیزی انرژی، تاسیسات، انرژی‌های تجدیدپذیر و موارد مرتبط',
+              'طراحی معماری متناسب با اقلیم و ارائه راهکارهای طراحی برای بازگشت به چرخه مصالح',
+              'پیمانکاری، مشاوره و طراحی تاسیسات و تجهیزات ساختمان',
+              'مشاوره، طراحی و اجرای خدمات ساختمان (پنجره، عایق‌کاری، درزبندی ساختمان، طراحی محیط اطراف ساختمان، سیستم‌ها و مصالح ساختمان و ممیزی انرژی)',
+              'مشاوره، طراحی و اجرای طرح‌های شهری پایدار',
+              'مشاوره، طراحی و اجرای خدمات راه و جاده‌سازی',
+            ],
+          },
+        ],
+        legalNote:
+          'در صورت ضرورت قانونی، انجام موضوع فعالیت‌های مذکور پس از اخذ مجوزهای لازم صورت می‌گیرد. ثبت موضوع فعالیت‌های مذکور به‌منزله اخذ و صدور پروانه فعالیت نمی‌باشد.',
+      },
       certsTitle: 'اساسنامه، مجوزها و گواهینامه‌ها',
       certsSubtitle: 'برای مطالعه دقیق جزئیات هر سند یا مجوز رسمی، روی تصویر آن کلیک کنید تا با وضوح کامل باز شود.',
     },
     ctaBand: {
       title: 'مشاوره توربین‌های تجدیدپذیر، برق صنعتی و سیستم‌های قدرت',
       description:
-        'برای انتخاب ظرفیت توربین، طراحی شبکه‌های تولید، انتقال و توزیع برق، تابلوها و تجهیزات برق صنعتی، مولدهای DG/CHP یا ممیزی مصرف انرژی با مهندسان یکتا انرژی سبز کاردو تماس بگیرید.',
+        'برای انتخاب ظرفیت توربین، مطالعات سیستم قدرت، مولدهای DG/CHP/CCHP و بازیافت انرژی، تجهیزات خورشیدی و مزارع، ممیزی انرژی و BMS، گلخانه‌ها، معماری اقلیمی و تاسیسات، فیلترهای صنعتی، تصفیه آب و فاضلاب یا طرح‌های شهری پایدار و راه با مهندسان ما تماس بگیرید.',
       primaryCta: 'ارسال درخواست مشاوره',
       directCall: 'تماس مستقیم:',
     },
     contactSection: {
       pageTitle: 'تماس با ما و درخواست مشاوره مهندسی',
       pageIntro:
-        'برای استعلام مشخصات توربین‌های بادی و آبی، طراحی و اجرای پروژه‌های برق صنعتی و سیستم قدرت و یا مشاوره ممیزی مصرف انرژی از طریق راه‌های ارتباطی زیر با ما در تماس باشید.',
+        'برای استعلام توربین‌های بادی و آبی، پروژه‌های برق صنعتی و سیستم قدرت، مولدهای DG/CHP و بازیافت انرژی، تجهیزات خورشیدی و مزارع، ممیزی انرژی، BMS و گلخانه، معماری اقلیمی و تاسیسات، تصفیه آب و فاضلاب، فیلترهای صنعتی و طرح‌های شهری پایدار و راه با ما در تماس باشید.',
       directTitle: 'راه‌های ارتباطی مستقیم',
       phoneLabel: 'تلفن ثابت',
       mobileLabel: 'تلفن همراه',
@@ -618,7 +682,10 @@ export const content = {
         { key: 'dg-chp', label: 'مولد مقیاس کوچک (DG)، تولید همزمان (CHP) و اتصال به شبکه' },
         { key: 'hydro-turbine', label: 'طراحی و اجرای توربین و نیروگاه آبی' },
         { key: 'energy-audit', label: 'ممیزی انرژی صنعتی، بهینه‌سازی مصرف و سیستم BMS' },
-        { key: 'farm-design', label: 'امکان‌سنجی و طراحی مزارع بادی و آبی' },
+        { key: 'farm-design', label: 'امکان‌سنجی و طراحی مزارع بادی، آبی و خورشیدی' },
+        { key: 'solar-renewable', label: 'سیستم‌های فتوولتائیک، آبگرمکن و کلکتور خورشیدی و انرژی‌های نو' },
+        { key: 'building-mep', label: 'معماری اقلیمی، تاسیسات و عایق‌کاری ساختمان و بهینه‌سازی گلخانه' },
+        { key: 'env-infra', label: 'تصفیه آب و فاضلاب، فیلترهای صنعتی، طرح‌های شهری پایدار و راه‌سازی' },
       ] as ContactTopicOption[],
       modelPrefillPrefix: 'مدل مورد استعلام:',
       detailsLabel: 'شرح کوتاه پروژه یا مشخصات بار الکتریکی',
@@ -660,8 +727,8 @@ export const content = {
     foundedYear: '2016 (1395 SH)',
     yearsActive: '10',
     address: 'Next to Elementary School, Mashahir-e Kord St., Dushan, Sanandaj, Kurdistan, Iran',
-    phoneDisplay: '+98 87 3366 6710',
-    mobileDisplay: '+98 917 761 2985',
+    phoneDisplay: '+98 87 3366 6711',
+    mobileDisplay: '+98 937 702 282',
     copyrightYear: '2026',
     skipToContent: 'Skip to main content',
     switchLangLabel: 'فارسی',
@@ -674,7 +741,7 @@ export const content = {
       about: 'About Us',
       contact: 'Contact',
       webmail: 'Webmail',
-      cta: 'Engineering Consultation',
+      cta: 'Consultation',
       mobileCta: 'Request Engineering Consultation',
       phoneLabel: 'Office Phone',
       openMenu: 'Open navigation menu',
@@ -683,28 +750,28 @@ export const content = {
     meta: {
       homeTitle: 'Yekta Energy Sabz Kardo | Wind & Hydro Turbines & Industrial Power Engineering',
       homeDescription:
-        'Active since 2016 (1395 SH) in Sanandaj, Yekta Energy Sabz Kardo specializes in vertical-axis wind and hydro turbine manufacturing, industrial & power electrical engineering (generation, transmission, distribution, plant switchgear), and energy optimization.',
+        'Active since 2016 (1395 SH) in Sanandaj, Yekta Energy Sabz Kardo specializes in vertical-axis wind and hydro turbines, industrial & power electrical engineering, DG/CHP/CCHP & energy recovery, emerging renewables (solar, geothermal, biomass, hydro, wind), energy auditing/BMS/greenhouses, climate-responsive architecture & building MEP, water/wastewater treatment, industrial filters, sustainable urban planning, and road construction services.',
       turbinesTitle: 'Vertical-Axis Wind & Hydro Turbines',
       turbinesDescription:
         'Technical specifications for WT-1K to WT-20K vertical-axis wind turbines (1 kW to 20 kW) and Pelton hydro turbines engineered by Yekta Energy Sabz Kardo.',
       powerTitle: 'Industrial & Power Electrical Engineering',
       powerDescription:
-        'Power system studies, electrical generation, transmission and distribution networks, industrial switchgear and panels, power-plant electrical infrastructure, DG/CHP systems, and industrial energy audits.',
+        'Power system studies, electrical and thermal devices, DG/CHP & CCHP tri-generation, energy recovery units, wind & solar farms, renewable equipment, industrial filters, water/wastewater treatment, energy auditing, BMS, and greenhouse optimization.',
       projectsTitle: 'Completed & Active Engineering Projects',
       projectsDescription:
         '30 kW hydro power plant, 3 installed vertical-axis wind turbines, 10 wind turbines in progress, and industrial power engineering capabilities by Yekta Energy Sabz Kardo.',
       aboutTitle: 'About Us, Statute & Official Permits',
       aboutDescription:
-        'Company profile, official Articles of Association, organizational structure, Kurdistan Science Park permit, Ministry of Industry license, and Ministry of Petroleum Bronze Award.',
+        'Company profile, full registered scope from the Articles of Association, organizational structure, Kurdistan Science Park permit, Ministry of Industry license, and Ministry of Petroleum Bronze Award.',
       contactTitle: 'Contact & Technical Inquiry',
       contactDescription:
-        'Direct phone numbers, Sanandaj office address, legal registration details, and engineering inquiry form for wind/hydro turbines and industrial power systems.',
+        'Direct phone numbers, Sanandaj office address, legal identifiers, and inquiry form for wind/hydro turbines, power systems, solar/renewables, energy audits, climate architecture/MEP, water/wastewater treatment, and sustainable infrastructure.',
       notFoundTitle: 'Page Not Found',
     },
     hero: {
       title: 'Wind & Hydro Turbine Manufacturing and Industrial Power Engineering',
       description:
-        'Operating in Sanandaj since 2016 (1395 SH) with 10 years of continuous engineering experience, Yekta Energy Sabz Kardo delivers two integrated disciplines: domestic manufacturing of vertical-axis wind and hydro turbines, and industrial & power electrical engineering across generation, transmission, distribution, and plant systems.',
+        'Operating in Sanandaj since 2016 (1395 SH) with 10 years of continuous experience, Yekta Energy Sabz Kardo delivers wind and hydro turbine manufacturing, industrial & power electrical engineering (DG/CHP/CCHP), emerging renewables (solar, geothermal, biomass, hydro, wind), energy auditing/BMS/greenhouses, climate-responsive architecture & building MEP, water/wastewater treatment, industrial filters, and sustainable urban infrastructure.',
       primaryCta: 'Request Consultation',
       secondaryCta: 'Turbine Specs',
       tertiaryCta: 'Industrial Power Services',
@@ -724,14 +791,14 @@ export const content = {
       items: [
         {
           id: 'power-generation',
-          title: 'Pillar I: Power Generation & Turbines',
-          subtitle: 'Design, engineering, and domestic turbine manufacturing',
+          title: 'Pillar I: Renewables, Turbines & Solar/Wind Farms',
+          subtitle: 'Wind & hydro turbines, solar equipment & clean energy R&D',
           description:
-            'Aerodynamic, mechanical, and electrical engineering of vertical-axis wind turbines and hydro turbines paired with permanent-magnet synchronous generators matched to local wind and water resources.',
+            'Design and domestic manufacturing of vertical-axis wind and hydro turbines, wind and solar farm engineering and execution, outfitting of solar PV, solar water heaters and collectors, and emerging clean energy R&D (solar, geothermal, biomass, hydro, wind).',
           highlights: [
-            'Vertical-axis wind turbines from 1 kW to 20 kW (WT-1K through WT-20K)',
-            'Pelton hydro turbine design and fabrication (including a 30 kW commissioned plant)',
-            '3-phase permanent-magnet synchronous generators and generation controls',
+            'Vertical-axis wind turbines (WT-1K to WT-20K) & 30 kW Pelton hydro units',
+            'Design, supervision & execution of solar and wind farms plus PV & collector systems',
+            'R&D across emerging renewables: solar, geothermal, biomass, hydro, and wind',
           ],
           ctaLabel: 'Explore turbine specs & catalog',
           ctaHref: '/en/turbines',
@@ -739,14 +806,14 @@ export const content = {
         },
         {
           id: 'electrical-engineering',
-          title: 'Pillar II: Industrial & Power Electrical Engineering',
-          subtitle: 'Power system studies, generation, transmission, distribution & plant switchgear',
+          title: 'Pillar II: Power Systems, DG/CHP & Energy Recovery',
+          subtitle: 'Power studies, electrical/thermal devices, tri-generation & software training',
           description:
-            'Engineering design, studies, and execution of electrical generation, transmission, and distribution networks, industrial electrical panels and protection equipment, distributed generation (DG/CHP), and power-plant electrical systems.',
+            'Power system studies, design, and execution, electrical and thermal device manufacturing, small-scale DG, CHP and simultaneous electricity-heating-cooling (CCHP), energy recovery units, economic substitution of energy carriers, and specialized energy software training.',
           highlights: [
-            'Power system studies and generation, transmission & distribution engineering',
-            'Industrial electrical equipment, switchgear, control panels & plant protection',
-            'Distributed generation (DG), combined heat & power (CHP) & grid integration',
+            'Power system studies & execution plus electrical and thermal device manufacturing',
+            'Small-scale DG, CHP, simultaneous electricity/heating/cooling & energy recovery units',
+            'Economic energy-carrier substitution & specialized energy software training',
           ],
           ctaLabel: 'Explore industrial power engineering',
           ctaHref: '/en/power-engineering',
@@ -754,16 +821,16 @@ export const content = {
         },
         {
           id: 'energy-consulting',
-          title: 'Energy Optimization, Industrial Auditing & Farm Engineering',
-          subtitle: 'Connecting industrial energy audits with renewable farm siting and BMS',
+          title: 'Energy Auditing, Climate Architecture, MEP & Sustainable Infrastructure',
+          subtitle: 'From BMS and greenhouse optimization to water/wastewater, filters, urban & road services',
           description:
-            'Specialized consulting for industrial electrical loss reduction, energy consumption auditing, Building Management Systems (BMS), and feasibility and electrical layout design for wind and hydro farms.',
+            'Energy auditing and conservation, smart BMS, technical greenhouse energy optimization, climate-responsive architecture and circular materials, building envelope and MEP utilities, industrial filters, water and wastewater treatment, sustainable urban planning, and road construction services.',
           highlights: [
-            'Industrial energy auditing and consumption optimization with renewable generation',
-            'Feasibility, siting, and electrical engineering of wind, hydro, and PV systems',
-            'Bronze Award recipient in the Ministry of Petroleum national energy optimization ranking',
+            'Energy auditing, smart BMS & technical greenhouse energy-optimization details',
+            'Climate-responsive architecture, circular materials, windows, insulation, air-sealing & MEP',
+            'Industrial filters, water/wastewater treatment, sustainable urban projects & road services',
           ],
-          ctaLabel: 'Request energy audit or farm study',
+          ctaLabel: 'Request energy audit or consultation',
           ctaHref: '/en/contact?topic=energy-audit',
           tone: 'neutral' as const,
         },
@@ -805,59 +872,59 @@ export const content = {
         {
           id: 'power-systems',
           topicKey: 'power-systems',
-          title: 'Power System Studies, Generation, Transmission & Distribution',
-          scope: 'Grid & Distribution Engineering',
+          title: 'Power System Studies, Renewable Farms & Software Training',
+          scope: 'Power Systems, Farms & Training',
           description:
-            'Comprehensive power system analysis, design, and execution of electrical generation, transmission, and distribution networks for industrial sites, agricultural facilities, and distributed power plants.',
+            'Power system studies, design, and execution, design, supervision, and execution of solar and wind farms (solar cells and wind turbines), and training and operation of specialized energy software.',
           deliverables: [
             'Power system studies, load-flow evaluation, voltage-drop analysis, and protection coordination',
-            'Design and execution of electrical distribution networks and industrial feeder lines',
-            'Safe electrical interconnection of renewable and distributed generators with facility loads',
+            'Design, supervision, and execution of solar and wind farms and industrial feeders',
+            'Training and operational consulting for specialized energy and power software',
           ],
         },
         {
           id: 'industrial-equipment',
           topicKey: 'industrial-panels',
-          title: 'Industrial Electrical Equipment, Panels & Plant Systems',
-          scope: 'Switchgear & Power-Plant Electrical',
+          title: 'Electrical/Thermal Devices, Solar Equipment, Filters & Treatment',
+          scope: 'Industrial, Solar & Environmental',
           description:
-            'Design, procurement, assembly, and commissioning of industrial electrical equipment, power distribution and control panels, and electrical balance-of-plant infrastructure.',
+            'Design and production of electrical and thermal devices, trading and outfitting of precision systems, solar water heaters, PV systems and collectors, plus consulting, design, and execution of industrial filters and water/wastewater treatment systems.',
           deliverables: [
-            'Industrial power distribution boards, generator protection panels, and control cabinets',
-            'Electrical equipment supply and integration for wind, hydro, and industrial generation stations',
-            'Site installation, grounding systems, acceptance testing, and operational technical support',
+            'Electrical and thermal device manufacturing plus power distribution and protection panels',
+            'Trading & outfitting of precision systems, solar water heaters, PV arrays, and collectors',
+            'Consulting, design, and execution of industrial filters and water/wastewater treatment units',
           ],
         },
         {
           id: 'dg-chp',
           topicKey: 'dg-chp',
-          title: 'Distributed Generation (DG), CHP & Hybrid Microgrids',
-          scope: 'Small-Scale Generation & Energy Recovery',
+          title: 'Energy-Carrier Substitution, DG/CHP/CCHP & Energy Recovery',
+          scope: 'Co/Tri-Generation & Emerging Renewables',
           description:
-            'Authorized under Article 2 of our official statute for small-scale distributed generation (DG), combined heat and power (CHP), energy recovery units, and hybrid wind-hydro-solar electrical systems.',
+            'Economic substitution of energy carriers using local and renewable capacities, small-scale DG, CHP, simultaneous electricity/heating/cooling (CCHP), energy recovery units, and R&D in clean energy technologies (solar, geothermal, biomass, hydro, wind).',
           deliverables: [
-            'Technical feasibility and electrical engineering for small-scale DG and CHP systems',
-            'Energy recovery unit integration to raise overall electrical and thermal plant efficiency',
-            'Hybrid renewable microgrid integration combining wind turbines, hydro units, and PV arrays',
+            'Small-scale DG, CHP, and simultaneous electricity, heating & cooling (CCHP) execution',
+            'Construction and operation of energy recovery units and efficiency-upgrade projects',
+            'Clean energy R&D spanning solar, geothermal, biomass, hydro, and wind technologies',
           ],
         },
         {
           id: 'energy-bms',
           topicKey: 'energy-audit',
-          title: 'Industrial Electrical Auditing & Smart Building Management (BMS)',
-          scope: 'Efficiency & Automated Control',
+          title: 'Energy Auditing, BMS, Greenhouses & Climate Architecture',
+          scope: 'Efficiency, Buildings & MEP',
           description:
-            'Diagnosing electrical losses across industrial machinery and facilities, engineering smart Building Management Systems (BMS), and executing measurable energy optimization upgrades.',
+            'Energy auditing and conservation, smart Building Management Systems (BMS) and high-efficiency energy management, greenhouse energy-optimization technical details, climate-responsive architecture, circular materials, and building envelope/MEP services.',
           deliverables: [
-            'Industrial electrical energy audits and practical loss-reduction engineering plans',
-            'Design, supervision, and implementation of smart Building Management Systems (BMS)',
-            'Backed by the Ministry of Petroleum & Supreme Energy Council Bronze Award (Cert. No. 146293)',
+            'Energy audits, smart BMS, and technical energy-optimization details for greenhouses',
+            'Climate-responsive architecture, circular material design, and building MEP contracting',
+            'Building services (windows, insulation, air-sealing, site design) backed by the Ministry of Petroleum Bronze Award',
           ],
         },
       ],
       matrixTitle: 'Industrial & Power Electrical Engineering Scope Matrix',
       matrixSubtitle:
-        'Summary of technical scope, target industrial applications, and verified corporate credentials.',
+        'Summary of technical scope, target applications, and verified corporate basis under the registered Articles of Association.',
       matrixColumns: {
         domain: 'Engineering Discipline',
         technicalScope: 'Design & Execution Scope',
@@ -866,27 +933,27 @@ export const content = {
       },
       matrixRows: [
         {
-          domain: 'Generation, Transmission & Distribution',
-          technicalScope: 'Power system studies, feeder design, electrical protection, and distribution execution',
-          application: 'Industrial plants, wind & hydro farms, and remote/off-grid facilities',
-          legalBasis: 'Core Scope Item 2 & Statute Art. 2 (Power System Studies)',
-        },
-        {
-          domain: 'Industrial Equipment & Plant Electrical',
-          technicalScope: 'Power & control panels, 3-phase PM generator protection, converters, and plant gear',
-          application: '1–20 kW wind stations, 30 kW hydro plants, and manufacturing lines',
-          legalBasis: 'Core Scope Items 1 & 2 + Kurdistan Science Park Tech Permit',
-        },
-        {
-          domain: 'Distributed Generation (DG) & CHP',
-          technicalScope: 'Small-scale DG electrical engineering, combined heat & power, and energy recovery',
-          application: 'Factories, industrial greenhouses, commercial complexes, and process plants',
+          domain: 'Power Systems, Farms & Software Training',
+          technicalScope: 'Power system studies/execution, solar & wind farms, specialized energy software training',
+          application: 'Industrial plants, wind & solar farms, off-grid sites, and engineering teams',
           legalBasis: 'Registered Articles of Association Art. 2 (Reg. No. 10528)',
         },
         {
-          domain: 'Energy Auditing & Smart BMS',
-          technicalScope: 'Electrical load auditing, efficiency optimization, and smart building/facility control',
-          application: 'Energy-intensive industries, commercial buildings, and peak-load reduction',
+          domain: 'Electrical/Thermal Devices, Solar, Filters & Treatment',
+          technicalScope: 'Electrical & thermal devices, precision/PV/collector/solar heater gear, industrial filters, water/wastewater treatment',
+          application: 'Small power plants, manufacturing facilities, commercial sites, and environmental systems',
+          legalBasis: 'Statute Art. 2 + Kurdistan Science Park Tech Permit',
+        },
+        {
+          domain: 'Carrier Substitution, DG/CHP/CCHP & Renewables R&D',
+          technicalScope: 'DG, CHP, simultaneous electricity/heating/cooling, energy recovery & emerging energy R&D',
+          application: 'Factories, industrial greenhouses, production complexes, and high-load facilities',
+          legalBasis: 'Statute Art. 2 + Ministry of Industry Establishment License',
+        },
+        {
+          domain: 'Energy Audit, BMS, Climate Architecture & MEP',
+          technicalScope: 'Energy audits, conservation, BMS, greenhouses, climate architecture, circular materials, insulation & air-sealing',
+          application: 'Buildings, greenhouses, energy-intensive industry, sustainable urban & road projects',
           legalBasis: 'Statute Art. 2 + Ministry of Petroleum Bronze Award',
         },
       ],
@@ -1063,7 +1130,7 @@ export const content = {
           issuer: 'Sanandaj Companies Registration Office',
           code: 'Reg. No. 10528 | National ID 14006136662',
           summary:
-            'Registered 2016 Articles of Association covering power system studies and execution, distributed generation (DG/CHP), energy auditing, smart BMS, and renewable energy.',
+            'Registered 2016 Articles of Association covering economic energy-carrier substitution, DG/CHP/CCHP, energy recovery, power system studies, energy auditing/BMS/greenhouses, emerging renewables & solar/wind farms, climate architecture & building MEP, industrial filters, water/wastewater treatment, sustainable urban planning, and road construction services.',
           alt: 'Official Articles of Association of Yekta Energy Sabz Kardo',
         },
       ],
@@ -1082,49 +1149,113 @@ export const content = {
       missionVisionTitle: 'Mission & Vision',
       missionTitle: 'Mission',
       missionText:
-        'Design, engineer, and domestically manufacture high-reliability wind and hydro turbines, execute industrial electrical and power system networks (generation, transmission, and distribution), and deliver practical energy optimization consulting.',
+        'Design, engineer, and domestically manufacture wind and hydro turbines and electrical/thermal devices, execute power system studies, advance renewable energy technologies (solar, geothermal, biomass, hydro, wind), perform energy auditing and optimization (industry, buildings, greenhouses), and deliver building MEP, industrial filters, water/wastewater treatment, and sustainable infrastructure.',
       visionTitle: 'Vision',
       visionText:
-        'Expand economical utilization of wind and hydro resources, advance distributed power engineering (DG/CHP) and industrial electrical reliability, and serve as a trusted engineering partner for renewable infrastructure and energy management.',
+        'Drive economic substitution of energy carriers using local and renewable capacities, expand simultaneous electricity/heating/cooling (CCHP) and energy recovery units, promote climate-responsive architecture and circular materials, and serve as a trusted engineering partner for clean energy and sustainable urban development.',
       orgTitle: 'Organizational Structure',
-      orgSubtitle: 'Functional engineering and production departments grounded in the company statute and industrial license.',
+      orgSubtitle: 'Functional engineering, production, and consulting departments aligned with the company statute and licenses.',
       orgUnits: [
         {
           title: 'Board of Directors & Executive Management',
-          description: 'Strategic direction, industrial and power-plant contract governance, and legal representation under the company statute.',
+          description: 'Strategic direction, governance of industrial, power-plant, and civil contracts, and legal representation under the statute.',
         },
         {
           title: 'Wind & Hydro Turbine Engineering Department',
           description: 'Aerodynamic and mechanical design of vertical-axis wind turbines (WT-1K to WT-20K) and Pelton hydro turbines.',
         },
         {
-          title: 'Industrial & Power Electrical Engineering Department',
+          title: 'Industrial Power, Systems & DG/CHP Department',
           description:
-            'Power system studies, generation, transmission, and distribution networks, industrial panels, plant electrical protection, and DG/CHP systems.',
+            'Power system studies and execution, electrical and thermal device production, small-scale DG, CHP/CCHP tri-generation, and energy recovery units.',
         },
         {
-          title: 'Energy Optimization, BMS & Farm Design Consulting',
-          description: 'Industrial energy audits, smart Building Management Systems (BMS), and wind, hydro, and solar farm engineering.',
+          title: 'Emerging Renewables, Farms & R&D Department',
+          description:
+            'Solar, geothermal, biomass, hydro, and wind technology development, solar/wind farm engineering, and outfitting of precision, PV, solar water heater, and collector systems.',
         },
         {
-          title: 'Manufacturing, Assembly & Technical Support',
-          description: 'Fabrication, assembly, testing, and commissioning of turbines, panels, and electrical equipment under the industrial license.',
+          title: 'Energy Audit, BMS, Greenhouse & Software Training',
+          description:
+            'Energy auditing and conservation, smart Building Management Systems (BMS), technical greenhouse energy optimization, and specialized energy software training.',
+        },
+        {
+          title: 'Climate Architecture, Building MEP, Environment & Infrastructure',
+          description:
+            'Climate-responsive architecture and circular materials, building MEP and envelope services (windows, insulation, air-sealing, site design), industrial filters, water/wastewater treatment, sustainable urban planning, and road construction services.',
         },
       ],
+      registeredScope: {
+        title: 'Official Registered Scope of Activities (Statute Art. 2)',
+        subtitle:
+          'Complete translation of the registered corporate scope at the Sanandaj Companies Registration Office (Reg. No. 10528), organized into four technical groups.',
+        groups: [
+          {
+            id: 'renewables-farms',
+            title: 'Renewable Energy, Farms & Solar Equipment',
+            items: [
+              'Economic substitution of energy carriers alongside development and deployment of local and renewable energy capacities',
+              'Research and development (R&D) in clean energy',
+              'Development of emerging energy technologies (solar, geothermal, biomass, hydro, and wind)',
+              'Design, supervision, and execution of solar and wind farms (using solar cells and wind turbines)',
+              'Buying, selling, and outfitting of precision systems, solar water heaters, photovoltaic (PV) systems, solar collectors, and related renewable energy equipment',
+            ],
+          },
+          {
+            id: 'power-industrial',
+            title: 'Power Systems, DG/CHP, Recovery & Industrial Equipment',
+            items: [
+              'Design, execution, and studies of power systems',
+              'Design and production of electrical and thermal devices',
+              'Small-scale distributed generation (DG) and combined heat and power (CHP)',
+              'Appropriate solutions and executive actions for simultaneous energy generation and development (electricity, heating, and cooling)',
+              'Construction and operation of energy recovery units and energy-efficiency improvement projects',
+              'Consulting, design, and execution of industrial filters',
+              'Design, supervision, and execution of water and wastewater treatment systems',
+            ],
+          },
+          {
+            id: 'audit-bms-efficiency',
+            title: 'Energy Auditing, Smart BMS, Greenhouses & Training',
+            items: [
+              'Energy auditing and energy optimization',
+              'Providing and executing energy-resource conservation solutions',
+              'Consulting and execution services for high-efficiency energy systems and energy management',
+              'Design, supervision, and execution of smart Building Management Systems (BMS)',
+              'Execution of technical details for energy consumption optimization (greenhouses)',
+              'Training and operation of specialized energy software',
+            ],
+          },
+          {
+            id: 'architecture-mep-infra',
+            title: 'Climate Architecture, Building MEP, Urban & Road Services',
+            items: [
+              'Architectural energy, energy auditing, utilities (MEP), renewable energy, and related fields',
+              'Climate-responsive architectural design and design solutions for returning materials to the material cycle (circular materials)',
+              'Contracting, consulting, and design of building utilities (MEP) and equipment',
+              'Consulting, design, and execution of building services (windows, insulation, air-sealing, surrounding site design, building systems and materials, and energy auditing)',
+              'Consulting, design, and execution of sustainable urban planning projects',
+              'Consulting, design, and execution of road and highway construction services',
+            ],
+          },
+        ],
+        legalNote:
+          'Where legally required, the execution of the above activities is subject to obtaining the necessary permits. Registration of these activities does not constitute the issuance of an operating license.',
+      },
       certsTitle: 'Statute, Permits & Certificates',
       certsSubtitle: 'Select any official permit or certificate below to inspect it at full resolution.',
     },
     ctaBand: {
       title: 'Turbine Engineering, Industrial Electrical & Power System Consulting',
       description:
-        'Contact Yekta Energy Sabz Kardo engineers for turbine sizing, power generation/transmission/distribution design, industrial panels, DG/CHP systems, or industrial energy audits.',
+        'Contact our engineers for turbine sizing, power system studies, DG/CHP/CCHP & energy recovery, solar equipment & farms, energy audits & BMS, greenhouses, climate architecture & MEP, industrial filters, water/wastewater treatment, or sustainable urban & road projects.',
       primaryCta: 'Send Engineering Inquiry',
       directCall: 'Direct Call:',
     },
     contactSection: {
       pageTitle: 'Contact & Engineering Consultation',
       pageIntro:
-        'Reach our engineering team in Sanandaj for wind and hydro turbine inquiries, industrial & power electrical engineering projects, or energy optimization audits.',
+        'Reach our engineering team in Sanandaj for wind and hydro turbines, industrial power systems, DG/CHP & energy recovery, solar/renewable equipment & farms, energy audits, BMS & greenhouses, climate architecture & MEP, water/wastewater treatment, industrial filters, and sustainable urban & road projects.',
       directTitle: 'Direct Contact Channels',
       phoneLabel: 'Office Phone',
       mobileLabel: 'Mobile',
@@ -1149,7 +1280,10 @@ export const content = {
         { key: 'dg-chp', label: 'Distributed Generation (DG), CHP & Grid Integration' },
         { key: 'hydro-turbine', label: 'Hydro Turbine & Micro-Hydro Power Project' },
         { key: 'energy-audit', label: 'Industrial Energy Audit, Optimization & Smart BMS' },
-        { key: 'farm-design', label: 'Wind & Hydro Farm Feasibility & Engineering' },
+        { key: 'farm-design', label: 'Wind, Hydro & Solar Farm Feasibility & Engineering' },
+        { key: 'solar-renewable', label: 'Solar PV, Water Heaters, Collectors & Emerging Renewables' },
+        { key: 'building-mep', label: 'Climate Architecture, Building MEP/Insulation & Greenhouse Optimization' },
+        { key: 'env-infra', label: 'Water/Wastewater Treatment, Industrial Filters, Urban & Road Services' },
       ] as ContactTopicOption[],
       modelPrefillPrefix: 'Selected Turbine Model:',
       detailsLabel: 'Project Summary or Electrical Load Requirements',

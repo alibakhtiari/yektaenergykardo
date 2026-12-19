@@ -102,6 +102,65 @@ const a = t.aboutSection;
     </div>
   </section>
 
+  <!-- Official Registered Scope (Statute Art. 2) -->
+  <section id="scope" class="border-b border-border bg-canvas py-14 md:py-18">
+    <div class="site-container">
+      <div class="max-w-[66ch]" data-reveal>
+        <h2 class="text-2xl font-bold text-ink sm:text-3xl">{a.registeredScope.title}</h2>
+        <p class="mt-2 text-base leading-8 text-ink-muted">{a.registeredScope.subtitle}</p>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+        {
+          a.registeredScope.groups.map((group, idx) => (
+            <article
+              id={group.id}
+              data-reveal
+              style={`--reveal-delay: ${idx * 65}ms`}
+              class="card-hover flex flex-col rounded-[var(--radius-outer)] border border-border bg-surface p-6"
+            >
+              <div class="flex items-center gap-3 border-b border-border pb-3.5">
+                <span
+                  class:list={[
+                    'inline-block h-2.5 w-2.5 shrink-0 rounded-xs',
+                    idx % 2 === 0 ? 'bg-accent' : 'bg-hydro',
+                  ]}
+                  aria-hidden="true"
+                />
+                <h3 class="text-lg font-bold text-ink">{group.title}</h3>
+              </div>
+
+              <ul class="mt-4 flex flex-col gap-2.5 text-sm leading-7 text-ink">
+                {group.items.map((item) => (
+                  <li class="flex items-start gap-2.5">
+                    <svg
+                      class:list={[
+                        'mt-1.5 h-4 w-4 shrink-0',
+                        idx % 2 === 0 ? 'text-accent' : 'text-hydro',
+                      ]}
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      aria-hidden="true"
+                    >
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+
+      <p class="mt-6 max-w-[82ch] rounded-[var(--radius-card)] border border-border bg-surface-subtle/60 px-4 py-3 text-xs leading-6 text-ink-muted">
+        {a.registeredScope.legalNote}
+      </p>
+    </div>
+  </section>
+
   <!-- Statute & Certificates -->
   <section id="certificates" class="py-14 md:py-18">
     <div class="site-container">

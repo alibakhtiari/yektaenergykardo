@@ -82,7 +82,7 @@ const c = t.contactSection;
               </dd>
             </div>
 
-            <div class="flex flex-col gap-1">
+            <div class="flex flex-col gap-1 border-b border-border pb-4">
               <dt class="flex items-center gap-1.5 text-xs text-ink-muted">
                 <svg class="h-3.5 w-3.5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
@@ -91,6 +91,11 @@ const c = t.contactSection;
                 <span>{c.addressLabel}</span>
               </dt>
               <dd class="leading-7 font-medium text-ink">{t.address}</dd>
+            </div>
+
+            <div class="flex items-center justify-between gap-2">
+              <dt class="text-xs text-ink-muted">{t.postalCodeLabel}</dt>
+              <dd dir="ltr" class="font-semibold text-ink">{t.postalCode}</dd>
             </div>
           </dl>
         </div>

@@ -120,6 +120,7 @@ export const sharedCompany = {
   email: 'info@yektaenergykardo.ir',
   phoneHref: 'tel:+988733666711',
   mobileHref: 'tel:+98937702282',
+  postalCode: '6616875198',
 } as const;
 
 export const content = {
@@ -131,7 +132,9 @@ export const content = {
     nationalId: '۱۴۰۰۶۱۳۶۶۶۲',
     foundedYear: '۱۳۹۵',
     yearsActive: '۱۰',
-    address: 'سنندج، دوشان، خیابان مشاهیر کرد، جنب مدرسه ابتدایی',
+    address: 'کردستان، سنندج، شهرک صنعتی ۱، خیابان تعاون، خیابان ۱۴ متری، پلاک ۰، ساختمان یدالله رحمانی، طبقه همکف',
+    postalCode: '۶۶۱۶۸۷۵۱۹۸',
+    postalCodeLabel: 'کد پستی',
     phoneDisplay: '۰۸۷۳۳۶۶۶۷۱۱',
     mobileDisplay: '۰۹۳۷۷۰۲۲۸۲',
     copyrightYear: '۱۴۰۵',
@@ -726,7 +729,9 @@ export const content = {
     nationalId: '14006136662',
     foundedYear: '2016 (1395 SH)',
     yearsActive: '10',
-    address: 'Next to Elementary School, Mashahir-e Kord St., Dushan, Sanandaj, Kurdistan, Iran',
+    address: "Ground Floor, Yadollah Rahmani Building, No. 0, 14-Metri St., Ta'avon St., Industrial Town 1, Sanandaj, Kurdistan, Iran",
+    postalCode: '6616875198',
+    postalCodeLabel: 'Postal Code',
     phoneDisplay: '+98 87 3366 6711',
     mobileDisplay: '+98 937 702 282',
     copyrightYear: '2026',

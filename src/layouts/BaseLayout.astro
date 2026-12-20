@@ -89,10 +89,11 @@ const graphNodes: Array<Record<string, unknown>> = [
     address: {
       '@type': 'PostalAddress',
       streetAddress: isFa
-        ? 'دوشان، خیابان مشاهیر کرد، جنب مدرسه ابتدایی'
-        : 'Next to Elementary School, Mashahir-e Kord St., Dushan',
+        ? 'شهرک صنعتی ۱، خیابان تعاون، خیابان ۱۴ متری، پلاک ۰، ساختمان یدالله رحمانی، طبقه همکف'
+        : "Ground Floor, Yadollah Rahmani Building, No. 0, 14-Metri St., Ta'avon St., Industrial Town 1",
       addressLocality: isFa ? 'سنندج' : 'Sanandaj',
       addressRegion: isFa ? 'کردستان' : 'Kurdistan',
+      postalCode: sharedCompany.postalCode,
       addressCountry: 'IR',
     },
     contactPoint: [

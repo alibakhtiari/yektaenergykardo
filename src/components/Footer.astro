@@ -51,6 +51,10 @@ const t = getContent(locale);
         <h3 class="text-sm font-semibold text-ink-on-dark">{t.footer.contactTitle}</h3>
         <address class="mt-4 flex flex-col gap-3 text-sm not-italic text-ink-on-dark-muted">
           <p class="leading-7">{t.address}</p>
+          <p class="flex items-center gap-1.5 text-xs tabular-nums">
+            <span>{t.postalCodeLabel}:</span>
+            <span dir="ltr" class="font-semibold text-ink-on-dark">{t.postalCode}</span>
+          </p>
           <div class="flex flex-col gap-2 tabular-nums">
             <a href={sharedCompany.phoneHref} class="inline-flex min-h-[44px] items-center justify-between rounded-lg border border-white/10 bg-white/[0.02] px-3.5 hover:border-white/25 hover:bg-white/[0.05] hover:text-white">
               <span>{t.footer.phoneLabel}</span>

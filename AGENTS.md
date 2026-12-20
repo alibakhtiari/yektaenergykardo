@@ -28,7 +28,7 @@ Facts come strictly from `1.docx` in repo root and the official scans extracted 
 
 - **Legal Name:** شرکت یکتا انرژی سبز کاردو (Yekta Energy Sabz Kardo Co., LLC); domain `yektaenergykardo.ir`; email `info@yektaenergykardo.ir`
 - **Identifiers:** Registration no. `10528`; National ID `14006136662`; active continuously for 10 years since `1395 SH` (`2016`)
-- **Address:** سنندج، دوشان، خیابان مشاهیر کرد، جنب مدرسه ابتدایی
+- **Address:** کردستان، سنندج، شهرک صنعتی ۱، خیابان تعاون، خیابان ۱۴ متری، پلاک ۰، ساختمان یدالله رحمانی، طبقه همکف (کد پستی: `6616875198`)
 - **Phones:** Landline `۰۸۷۳۳۶۶۶۷۱۱` (`+98 87 3366 6711`); Mobile `۰۹۳۷۷۰۲۲۸۲` (`+98 937 702 282`)
 - **Pillar 1 — Wind & Hydro Turbines (`/turbines`):** Design, engineering, and domestic manufacturing of vertical-axis wind turbines (`WT-1K` through `WT-20K`, 1 kW to 20 kW, 3-phase AC permanent-magnet synchronous generator, `<40 dB`, `1.5 m/s` cut-in, `-40°C` to `+80°C`, 20-year design life; note `WT-5K`..`WT-20K` rated voltage is `110 V / 220 V / 240 V`) and Pelton hydro turbines (including 1 completed 30 kW hydro power project, 3 installed wind turbines, and 10 wind turbines in progress).
 - **Pillar 2 — Industrial & Power Electrical Engineering (`/power-engineering`):** Grounded in `1.docx` Item 2 and Article 2 of the registered Articles of Association (`doc-statute.jpg`): power system studies and generation, transmission, and distribution networks; industrial electrical equipment, protection/control panels, and power-plant electrical infrastructure; small-scale distributed generation (`DG`), combined heat and power (`CHP`), and energy recovery; industrial energy auditing, smart Building Management Systems (`BMS`), and wind/hydro farm feasibility and design.

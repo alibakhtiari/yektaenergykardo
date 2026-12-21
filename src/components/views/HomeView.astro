@@ -8,7 +8,9 @@ import { localizePath, type Locale } from '../../i18n/config';
 import { getContent, sharedCompany } from '../../i18n/content';
 import windMountainImg from '../../assets/images/project-wind-mountain.jpg';
 import hydroPeltonImg from '../../assets/images/project-hydro-pelton.jpg';
-import windRooftopImg from '../../assets/images/project-wind-rooftop.jpg';
+import serviceWindImg from '../../assets/images/service-wind-turbine.jpg';
+import servicePowerImg from '../../assets/images/service-power-systems.jpg';
+import serviceDgChpImg from '../../assets/images/service-dg-chp.jpg';
 
 interface Props {
   locale: Locale;
@@ -20,6 +22,12 @@ const ps = t.powerSection;
 const arrowDirClass =
   locale === 'fa' ? 'rotate-180 group-hover:-translate-x-0.5' : 'group-hover:translate-x-0.5';
 const contactBase = localizePath('/contact', locale);
+const serviceImages = [serviceWindImg, servicePowerImg, serviceDgChpImg];
+const serviceImageAlts = [
+  t.servicesSection.items[0]?.title ?? t.turbinesSection.title,
+  t.servicesSection.items[1]?.title ?? ps.homeTitle,
+  t.servicesSection.items[2]?.title ?? ps.bridgeTitle,
+];
 ---
 
 <BaseLayout
@@ -29,8 +37,29 @@ const contactBase = localizePath('/contact', locale);
   locale={locale}
 >
   <!-- Hero -->
-  <section class="hero-grid-surface border-b border-border bg-surface">
-    <div class="site-container py-12 md:py-16 lg:py-20">
+  <section class="relative overflow-hidden border-b border-border bg-surface">
+    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+      <Image
+        src={serviceWindImg}
+        alt=""
+        width={1600}
+        height={900}
+        class="h-full w-full object-cover object-center opacity-28"
+        loading="eager"
+        fetchpriority="high"
+        data-no-lightbox
+      />
+      <div
+        class:list={[
+          'absolute inset-0',
+          locale === 'fa'
+            ? 'bg-gradient-to-l from-surface/96 via-surface/86 to-surface/58'
+            : 'bg-gradient-to-r from-surface/96 via-surface/86 to-surface/58',
+        ]}
+      />
+      <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-surface to-transparent" />
+    </div>
+    <div class="site-container relative py-12 md:py-16 lg:py-20">
       <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
         <div class="lg:col-span-6">
           <h1 class="text-3xl font-bold leading-tight text-ink sm:text-4xl lg:text-[2.6rem] lg:leading-[1.28]">
@@ -76,40 +105,50 @@ const contactBase = localizePath('/contact', locale);
 
         <div class="lg:col-span-6">
           <div class="grid grid-cols-12 gap-3 sm:gap-4">
-            <figure class="media-zoom col-span-7 overflow-hidden rounded-[var(--radius-outer)] border border-border bg-surface-subtle">
+            <figure class="media-zoom col-span-12 overflow-hidden rounded-[var(--radius-outer)] border border-border bg-surface-subtle shadow-sm">
               <Image
-                src={windMountainImg}
-                alt={t.hero.photoCaption}
-                width={304}
+                src={servicePowerImg}
+                alt={ps.homeTitle}
+                width={960}
                 height={540}
-                class="h-full max-h-[460px] w-full object-cover"
+                class="aspect-[16/9] w-full object-cover"
                 loading="eager"
                 fetchpriority="high"
               />
             </figure>
 
-            <div class="col-span-5 flex flex-col gap-3 sm:gap-4">
-              <figure class="media-zoom flex-1 overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface-subtle">
-                <Image
-                  src={hydroPeltonImg}
-                  alt={t.projectsSection.hydroTitle}
-                  width={480}
-                  height={640}
-                  class="h-full max-h-[222px] w-full object-cover"
-                  loading="eager"
-                />
-              </figure>
-              <figure class="media-zoom flex-1 overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface-subtle">
-                <Image
-                  src={windRooftopImg}
-                  alt={t.projectsSection.windTitle}
-                  width={304}
-                  height={540}
-                  class="h-full max-h-[222px] w-full object-cover"
-                  loading="eager"
-                />
-              </figure>
-            </div>
+            <figure class="media-zoom col-span-6 overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface-subtle shadow-sm">
+              <Image
+                src={serviceDgChpImg}
+                alt={ps.domains[2]?.title ?? ps.homeTitle}
+                width={640}
+                height={360}
+                class="aspect-[16/10] w-full object-cover"
+                loading="eager"
+              />
+            </figure>
+
+            <figure class="media-zoom col-span-3 overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface-subtle shadow-sm">
+              <Image
+                src={hydroPeltonImg}
+                alt={t.projectsSection.hydroTitle}
+                width={480}
+                height={640}
+                class="h-full max-h-[180px] w-full object-cover"
+                loading="eager"
+              />
+            </figure>
+
+            <figure class="media-zoom col-span-3 overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface-subtle shadow-sm">
+              <Image
+                src={windMountainImg}
+                alt={t.projectsSection.windTitle}
+                width={304}
+                height={540}
+                class="h-full max-h-[180px] w-full object-cover object-top"
+                loading="eager"
+              />
+            </figure>
           </div>
           <p class="mt-3 text-xs text-ink-muted">{t.hero.photoCaption}</p>
         </div>
@@ -128,7 +167,6 @@ const contactBase = localizePath('/contact', locale);
       <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-12">
         {
           t.servicesSection.items.map((service, idx) => {
-            const colClass = idx === 2 ? 'md:col-span-2 lg:col-span-12' : 'lg:col-span-6';
             const barClass =
               service.tone === 'accent'
                 ? 'bg-accent'
@@ -145,55 +183,80 @@ const contactBase = localizePath('/contact', locale);
                 data-reveal
                 style={`--reveal-delay: ${idx * 70}ms`}
                 class:list={[
-                  'card-hover flex flex-col justify-between rounded-[var(--radius-outer)] border border-border bg-surface p-6 sm:p-8',
-                  colClass,
+                  'card-hover overflow-hidden rounded-[var(--radius-outer)] border border-border bg-surface',
+                  idx === 2
+                    ? 'grid grid-cols-1 md:col-span-2 lg:col-span-12 lg:grid-cols-12'
+                    : 'flex flex-col justify-between lg:col-span-6',
                 ]}
               >
-                <div>
-                  <div class="flex items-center gap-3">
-                    <span class:list={['inline-block h-3 w-3 shrink-0 rounded-xs', barClass]} aria-hidden="true" />
-                    <h3 class="text-xl font-bold text-ink">{service.title}</h3>
-                  </div>
-                  <p class="mt-2 text-sm font-medium text-ink-muted">{service.subtitle}</p>
-                  <p class="mt-4 text-sm leading-7 text-ink-muted sm:text-base">
-                    {service.description}
-                  </p>
+                <div
+                  class:list={[
+                    'media-zoom overflow-hidden bg-surface-subtle',
+                    idx === 2 ? 'aspect-[16/9] lg:col-span-5 lg:aspect-auto' : 'aspect-[16/9]',
+                  ]}
+                >
+                  <Image
+                    src={serviceImages[idx] ?? serviceWindImg}
+                    alt={serviceImageAlts[idx] ?? service.title}
+                    width={960}
+                    height={540}
+                    class="h-full w-full object-cover"
+                    loading="lazy"
+                  />
                 </div>
 
-                <div>
-                  <ul
-                    class:list={[
-                      'mt-6 grid gap-2.5 border-t border-border pt-5 text-sm text-ink',
-                      idx === 2 ? 'grid-cols-1 md:grid-cols-3' : 'grid-cols-1',
-                    ]}
-                  >
-                    {service.highlights.map((point) => (
-                      <li class="flex items-start gap-2.5">
-                        <svg
-                          class:list={['mt-1 h-4 w-4 shrink-0', service.tone === 'hydro' ? 'text-hydro' : 'text-accent']}
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="2.2"
-                          aria-hidden="true"
-                        >
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                        </svg>
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
+                <div
+                  class:list={[
+                    'flex flex-1 flex-col justify-between p-6 sm:p-8',
+                    idx === 2 ? 'lg:col-span-7' : '',
+                  ]}
+                >
+                  <div>
+                    <div class="flex items-center gap-3">
+                      <span class:list={['inline-block h-3 w-3 shrink-0 rounded-xs', barClass]} aria-hidden="true" />
+                      <h3 class="text-xl font-bold text-ink">{service.title}</h3>
+                    </div>
+                    <p class="mt-2 text-sm font-medium text-ink-muted">{service.subtitle}</p>
+                    <p class="mt-4 text-sm leading-7 text-ink-muted sm:text-base">
+                      {service.description}
+                    </p>
+                  </div>
 
-                  <div class="mt-5 border-t border-border/70 pt-4">
-                    <a
-                      href={service.ctaHref}
-                      class:list={['group inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold', linkColorClass]}
+                  <div>
+                    <ul
+                      class:list={[
+                        'mt-6 grid gap-2.5 border-t border-border pt-5 text-sm text-ink',
+                        idx === 2 ? 'grid-cols-1 md:grid-cols-3' : 'grid-cols-1',
+                      ]}
                     >
-                      <span>{service.ctaLabel}</span>
-                      <svg class:list={['h-4 w-4 transition-transform', arrowDirClass]} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                      </svg>
-                    </a>
+                      {service.highlights.map((point) => (
+                        <li class="flex items-start gap-2.5">
+                          <svg
+                            class:list={['mt-1 h-4 w-4 shrink-0', service.tone === 'hydro' ? 'text-hydro' : 'text-accent']}
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.2"
+                            aria-hidden="true"
+                          >
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                          </svg>
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div class="mt-5 border-t border-border/70 pt-4">
+                      <a
+                        href={service.ctaHref}
+                        class:list={['group inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold', linkColorClass]}
+                      >
+                        <span>{service.ctaLabel}</span>
+                        <svg class:list={['h-4 w-4 transition-transform', arrowDirClass]} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                        </svg>
+                      </a>
+                    </div>
                   </div>
                 </div>
               </article>
@@ -223,7 +286,30 @@ const contactBase = localizePath('/contact', locale);
         </a>
       </div>
 
-      <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-12" data-reveal>
+        <figure class="media-zoom overflow-hidden rounded-[var(--radius-outer)] border border-border bg-surface md:col-span-8">
+          <Image
+            src={serviceWindImg}
+            alt={t.turbinesSection.title}
+            width={1024}
+            height={576}
+            class="aspect-[16/9] h-full max-h-[340px] w-full object-cover"
+            loading="lazy"
+          />
+        </figure>
+        <figure class="media-zoom overflow-hidden rounded-[var(--radius-outer)] border border-border bg-surface md:col-span-4">
+          <Image
+            src={hydroPeltonImg}
+            alt={t.turbinesSection.hydroTitle}
+            width={712}
+            height={949}
+            class="aspect-[16/9] h-full max-h-[340px] w-full object-cover md:aspect-auto"
+            loading="lazy"
+          />
+        </figure>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {
           t.turbinesSection.advantages.map((adv, idx) => (
             <div
@@ -263,8 +349,32 @@ const contactBase = localizePath('/contact', locale);
         </a>
       </div>
 
+      <!-- Power Systems & CHP Visual Showcase -->
+      <div class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2" data-reveal>
+        <figure class="media-zoom overflow-hidden rounded-[var(--radius-outer)] border border-border bg-surface-subtle">
+          <Image
+            src={servicePowerImg}
+            alt={ps.domains[0]?.title ?? ps.homeTitle}
+            width={960}
+            height={540}
+            class="aspect-[16/9] w-full object-cover"
+            loading="lazy"
+          />
+        </figure>
+        <figure class="media-zoom overflow-hidden rounded-[var(--radius-outer)] border border-border bg-surface-subtle">
+          <Image
+            src={serviceDgChpImg}
+            alt={ps.domains[2]?.title ?? ps.homeTitle}
+            width={960}
+            height={540}
+            class="aspect-[16/9] w-full object-cover"
+            loading="lazy"
+          />
+        </figure>
+      </div>
+
       <!-- 3-Stage Power Integration Chain -->
-      <div class="mt-8 rounded-[var(--radius-outer)] border border-border bg-canvas p-5 sm:p-7" data-reveal>
+      <div class="mt-6 rounded-[var(--radius-outer)] border border-border bg-canvas p-5 sm:p-7" data-reveal>
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
           <div class="lg:col-span-5">
             <h3 class="text-lg font-bold text-ink">{ps.bridgeTitle}</h3>

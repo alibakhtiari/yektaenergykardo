@@ -1,8 +1,15 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CertificatesGallery from '../CertificatesGallery.astro';
 import { localizePath, type Locale } from '../../i18n/config';
 import { getContent } from '../../i18n/content';
+import serviceWindImg from '../../assets/images/service-wind-turbine.jpg';
+import servicePowerImg from '../../assets/images/service-power-systems.jpg';
+import serviceDgChpImg from '../../assets/images/service-dg-chp.jpg';
+import windMountainImg from '../../assets/images/project-wind-mountain.jpg';
+import windRooftopImg from '../../assets/images/project-wind-rooftop.jpg';
+import hydroPeltonImg from '../../assets/images/project-hydro-pelton.jpg';
 
 interface Props {
   locale: Locale;
@@ -11,6 +18,14 @@ interface Props {
 const { locale } = Astro.props;
 const t = getContent(locale);
 const a = t.aboutSection;
+const orgUnitImages = [
+  servicePowerImg,
+  serviceWindImg,
+  serviceDgChpImg,
+  windMountainImg,
+  windRooftopImg,
+  hydroPeltonImg,
+];
 ---
 
 <BaseLayout
@@ -86,19 +101,34 @@ const a = t.aboutSection;
         <p class="mt-2 text-base text-ink-muted">{a.orgSubtitle}</p>
       </div>
 
-      <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {
           a.orgUnits.map((unit, idx) => (
             <div
               data-reveal
               style={`--reveal-delay: ${idx * 55}ms`}
               class:list={[
-                'card-hover rounded-[var(--radius-card)] border border-border p-5',
+                'card-hover overflow-hidden rounded-[var(--radius-card)] border border-border',
                 idx === 0 ? 'bg-accent-tint/55' : 'bg-canvas',
               ]}
             >
-              <h3 class="text-base font-bold text-ink">{unit.title}</h3>
-              <p class="mt-2 text-sm leading-7 text-ink-muted">{unit.description}</p>
+              <div class="media-zoom aspect-[16/9] overflow-hidden border-b border-border bg-surface-subtle">
+                <Image
+                  src={orgUnitImages[idx] ?? servicePowerImg}
+                  alt={unit.title}
+                  width={640}
+                  height={360}
+                  class:list={[
+                    'h-full w-full object-cover',
+                    idx === 3 || idx === 4 ? 'object-top' : 'object-center',
+                  ]}
+                  loading="lazy"
+                />
+              </div>
+              <div class="p-5">
+                <h3 class="text-base font-bold text-ink">{unit.title}</h3>
+                <p class="mt-2 text-sm leading-7 text-ink-muted">{unit.description}</p>
+              </div>
             </div>
           ))
         }

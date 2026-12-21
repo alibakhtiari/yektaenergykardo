@@ -6,6 +6,7 @@ import { localizePath, type Locale } from '../../i18n/config';
 import { getContent, sharedCompany, windTurbineModels } from '../../i18n/content';
 import brochureImg from '../../assets/images/brochure-turbines-clean.jpg';
 import hydroPeltonImg from '../../assets/images/project-hydro-pelton.jpg';
+import serviceWindImg from '../../assets/images/service-wind-turbine.jpg';
 
 interface Props {
   locale: Locale;
@@ -52,9 +53,22 @@ const turbinesItemListJsonLd = {
 >
   <section class="hero-grid-surface border-b border-border bg-surface py-10 md:py-12">
     <div class="site-container">
-      <div class="mx-auto max-w-3xl text-center">
-        <h1 class="text-3xl font-bold text-ink sm:text-4xl">{ts.pageTitle}</h1>
-        <p class="mt-4 text-base leading-8 text-ink-muted">{ts.pageIntro}</p>
+      <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-6">
+          <h1 class="text-3xl font-bold text-ink sm:text-4xl">{ts.pageTitle}</h1>
+          <p class="mt-4 text-base leading-8 text-ink-muted">{ts.pageIntro}</p>
+        </div>
+        <figure class="media-zoom overflow-hidden rounded-[var(--radius-outer)] border border-border bg-surface-subtle lg:col-span-6">
+          <Image
+            src={serviceWindImg}
+            alt={ts.pageTitle}
+            width={960}
+            height={540}
+            class="aspect-[16/9] w-full object-cover"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </figure>
       </div>
 
       <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">

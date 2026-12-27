@@ -32,5 +32,11 @@
     "@cloudflare/workers-types": "^5.20261223.1",
     "wrangler": "^4.177.0",
     "@astrojs/ts-content-mapper": "^0.2.1"
-  }
+  },
+  "trustedDependencies": [
+    "esbuild",
+    "fsevents",
+    "sharp",
+    "workerd"
+  ]
 }

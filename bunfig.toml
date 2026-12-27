@@ -1,8 +1,5 @@
 [install]
 backend = "clonefile"
 
-[install.cache]
-dir = "/Volumes/MacWorkspace/.bun-cache"
-
 [fmt]
 ignorePatterns = [".cloudflare/**"]

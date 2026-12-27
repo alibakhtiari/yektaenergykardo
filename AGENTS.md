@@ -11,7 +11,8 @@ Stack: **Astro 7** + **Tailwind CSS v4** + **Cloudflare Workers** (`src/worker.t
 - `bun test` — run unit & security tests (`tests/*.test.ts`)
 - `bun run build` — build production client & Cloudflare Worker bundles
 - `bun run preview` — build and preview locally
-- `bun run deploy` — build and deploy to Cloudflare Workers (`astro build && wrangler deploy`)
+- `bun run deploy` — build and deploy to Cloudflare Workers (`cf deploy`)
+- `bun run deploy:dry-run` — validate Cloudflare build without uploading (`cf deploy --dry-run`)
 
 Always run `bun run quality` and `bun run build` and check console output before declaring done.
 
@@ -23,9 +24,9 @@ Always run `bun run quality` and `bun run build` and check console output before
 - Use logical CSS properties (`margin-inline`, `padding-inline`, `inset-inline-*`, `border-s/e`, `text-start/end`), never physical `left`/`right`.
 - Canonical URLs use `trailingSlash: 'never'` (`astro.config.mjs` and `normalizePathname` in `src/i18n/config.ts`).
 
-## Dual-Pillar Domain & Verified Facts (Source of Truth: `1.docx` & Official Scans)
+## Dual-Pillar Domain & Verified Facts (Source of Truth: Official Statute & Permits)
 
-Facts come strictly from `1.docx` in repo root and the official scans extracted from `1.docx` (`word/media/*` -> `src/assets/images/*`). Never invent or embellish facts, stats, testimonials, team bios, or certificates. If a fact isn't in `1.docx` or the official permits/statute, ask.
+Facts come strictly from the verified records documented below, `src/i18n/content.ts`, and the official scans in `src/assets/images/`. Never invent or embellish facts, stats, testimonials, team bios, or certificates.
 
 - **Legal Name:** شرکت یکتا انرژی سبز کاردو (Yekta Energy Sabz Kardo Co., LLC); domain `yektaenergykardo.ir`; email `info@yektaenergykardo.ir`
 - **Identifiers:** Registration no. `10528`; National ID `14006136662`; active continuously for 10 years since `1395 SH` (`2016`)

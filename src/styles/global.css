@@ -2,8 +2,11 @@
 @import "@fontsource-variable/vazirmatn";
 
 @theme {
-  --font-sans: "Vazirmatn Variable", "Vazirmatn", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+  --font-sans:
+    "Vazirmatn Variable", "Vazirmatn", system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono:
+    ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
 
   --color-canvas: #F7F9F8;
   --color-surface: #FFFFFF;
@@ -59,7 +62,10 @@
     color: var(--color-ink);
   }
 
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     text-wrap: balance;
     line-height: 1.32;
     letter-spacing: 0;
@@ -76,8 +82,10 @@
     border-radius: 4px;
   }
 
-  a, button {
-    transition-property: color, background-color, border-color, transform, opacity, box-shadow;
+  a,
+  button {
+    transition-property:
+      color, background-color, border-color, transform, opacity, box-shadow;
     transition-duration: 200ms;
     transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -109,7 +117,11 @@
   visibility: hidden;
   transform: translateY(10px);
   pointer-events: none;
-  transition: opacity 220ms ease, transform 220ms ease, visibility 220ms ease, background-color 200ms ease;
+  transition:
+    opacity 220ms ease,
+    transform 220ms ease,
+    visibility 220ms ease,
+    background-color 200ms ease;
 }
 
 .is-scrolled .back-to-top-btn {
@@ -292,7 +304,9 @@ dialog.cert-dialog::backdrop {
     transition: none;
   }
 
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

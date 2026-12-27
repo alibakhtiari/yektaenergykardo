@@ -37,3 +37,21 @@ Facts come strictly from `1.docx` in repo root and the official scans extracted 
   - Ministry of Industry, Mine & Trade Establishment License (`399/28785`, 100 wind turbines/year in Sanandaj)
   - Ministry of Petroleum / Supreme Energy Council Bronze Award in Energy Optimization (`146293`)
   - Registered Articles of Association (`doc-statute.jpg`, Reg. No. `10528`)
+
+<!-- bun-fleet:bun-optimization:start -->
+
+## Bun 1.5 Runtime & Optimization Rules
+
+- **Package Manager & Lockfile**: Use `bun install` and commit text `bun.lock` (never npm/pnpm/yarn or legacy binary `bun.lockb`).
+- **Quality Gate**: Run `bun check --no-script`, `bun lint --no-script`, and `bun fmt --no-script --check` (or `bun run quality`) before committing.
+
+### Detected Stack Guardrails
+
+- Astro: run `astro sync` before `bun check --no-script` when content collections change.
+- Tailwind CSS v4: use `@tailwindcss/vite` + `@import "tailwindcss";` on Vite apps, avoid mixing Sass with v4, add `@source` for monorepo UI packages, and remove unused `postcss`/`autoprefixer`/`tailwind.config.*`.
+
+### Platform & Deployment Requirements
+
+- Cloudflare Workers: run `cf migrate --dry-run` to adopt `cloudflare.config.ts` and the `cf` CLI, then add `.cloudflare/` to `.gitignore` and set `"type": "module"` in `package.json`.
+
+<!-- bun-fleet:bun-optimization:end -->

@@ -3,6 +3,7 @@ dist/
 
 # generated types & local wrangler state
 .astro/
+.cloudflare/
 .wrangler/
 
 # dependencies
@@ -21,3 +22,4 @@ pnpm-debug.log*
 
 # macOS-specific files
 .DS_Store
+*.tsbuildinfo

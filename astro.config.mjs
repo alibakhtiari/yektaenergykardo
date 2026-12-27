@@ -1,26 +1,26 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
-import cloudflare from '@astrojs/cloudflare';
-import sitemap from '@astrojs/sitemap';
-import tailwindcss from '@tailwindcss/vite';
+import { defineConfig } from "astro/config";
+import cloudflare from "@astrojs/cloudflare";
+import sitemap from "@astrojs/sitemap";
+import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
-  site: 'https://yektaenergykardo.ir',
-  trailingSlash: 'never',
+  site: "https://yektaenergykardo.ir",
+  trailingSlash: "never",
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/webmail') && !page.endsWith('/404'),
+      filter: (page) => !page.includes("/webmail") && !page.endsWith("/404"),
       i18n: {
-        defaultLocale: 'fa',
+        defaultLocale: "fa",
         locales: {
-          fa: 'fa-IR',
-          en: 'en-US',
+          fa: "fa-IR",
+          en: "en-US",
         },
       },
     }),
   ],
   adapter: cloudflare({
-    imageService: 'compile',
+    imageService: "compile",
   }),
   vite: {
     plugins: [tailwindcss()],

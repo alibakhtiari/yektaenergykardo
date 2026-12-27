@@ -1,5 +1,19 @@
 {
   "name": "yektaenergykardo",
+  "description": "Bilingual (FA/EN) corporate engineering platform for Yekta Energy Sabz Kardo — vertical-axis wind & Pelton hydro turbines, industrial power engineering, and Cloudflare D1/KV corporate webmail.",
+  "homepage": "https://yektaenergykardo.ir/",
+  "keywords": [
+    "astro",
+    "bun",
+    "cloudflare-workers",
+    "cloudflare-d1",
+    "tailwindcss",
+    "wind-turbines",
+    "hydro-turbines",
+    "power-engineering",
+    "webmail",
+    "bilingual-rtl"
+  ],
   "type": "module",
   "version": "1.1.0",
   "private": true,
@@ -8,10 +22,11 @@
     "build": "astro build",
     "preview": "astro build && astro preview",
     "test": "bun test --pass-with-no-tests",
-    "deploy": "astro build && wrangler deploy",
-    "cf-typegen": "wrangler types",
-    "db:migrate:local": "wrangler d1 migrations apply yektaenergykardo-mail --local",
-    "db:migrate:remote": "wrangler d1 migrations apply yektaenergykardo-mail --remote",
+    "deploy": "cf deploy",
+    "deploy:dry-run": "cf deploy --dry-run",
+    "cf-typegen": "cf workers types",
+    "db:migrate:local": "cf d1 migrations apply yektaenergykardo-mail --local",
+    "db:migrate:remote": "cf d1 migrations apply yektaenergykardo-mail",
     "astro": "astro",
     "check": "astro sync && bun check --no-script --runExternalCode -p tsconfig.check.json",
     "lint": "bun lint --no-script",
@@ -29,9 +44,9 @@
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
+    "@astrojs/ts-content-mapper": "^0.2.1",
     "@cloudflare/workers-types": "^5.20261223.1",
-    "wrangler": "^4.177.0",
-    "@astrojs/ts-content-mapper": "^0.2.1"
+    "cf": "^1.4.0"
   },
   "trustedDependencies": [
     "esbuild",

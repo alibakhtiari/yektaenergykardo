@@ -1,4 +1,4 @@
-import { bindings, defineConfig } from "@cloudflare/config/public";
+import { bindings, defineConfig } from "cf/config";
 
 export default defineConfig({
   accountId: "dbd1c03c79e062ef687c617f98ae5915",

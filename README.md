@@ -28,45 +28,45 @@ Bilingual corporate and technical engineering website for **Yekta Energy Sabz Ka
 - `src/lib/` — Web Crypto auth/rate-limiting (`webmail-auth.ts`), D1 storage & HTML sanitizer (`webmail-db.ts`), outbound mail (`webmail-email.ts`)
 - `src/worker.ts` — Cloudflare Worker entrypoint (`fetch` + `email`)
 - `migrations/` — Cloudflare D1 SQL schema migrations (`0001_webmail.sql`, `0002_webmail_settings.sql`)
-- `tests/` — Automated Node native TypeScript unit & security tests (`npm test`)
+- `tests/` — Automated Node native TypeScript unit & security tests (`bun test`)
 
 ## Prerequisites
 
-- Node.js `>= 22.23.4` (tested on Node 24)
+- Bun `>= 1.5` (and Node.js `>= 22.18` for `cloudflare.config.ts` / Astro sync)
 - Cloudflare account with `yektaenergykardo.ir` on Cloudflare DNS
 
 ## Local Development & Testing
 
 ```bash
-npm install
-npm run db:migrate:local
-npm test
-npm run build
-npm run dev
+bun install
+bun run db:migrate:local
+bun run quality
+bun run build
+bun run dev
 ```
 
 To test `/webmail` locally, create `.dev.vars` in the project root (gitignored) with `WEBMAIL_SESSION_SECRET` and `WEBMAIL_USERS`. Generate a PBKDF2 hash with:
 
 ```bash
-node scripts/hash-password.mjs "<your-password>"
+bun scripts/hash-password.mjs "<your-password>"
 ```
 
 ## Deploying to Cloudflare Workers
 
 1. **Apply remote D1 migrations** (first time or after schema updates):
    ```bash
-   npm run db:migrate:remote
+   bun run db:migrate:remote
    ```
 2. **Configure Worker secrets** (if not already set):
    ```bash
-   npx wrangler secret put WEBMAIL_SESSION_SECRET
-   npx wrangler secret put WEBMAIL_USERS
+   bunx wrangler secret put WEBMAIL_SESSION_SECRET
+   bunx wrangler secret put WEBMAIL_USERS
    # Optional:
-   npx wrangler secret put RESEND_API_KEY
-   npx wrangler secret put FORWARD_BACKUP_EMAIL
+   bunx wrangler secret put RESEND_API_KEY
+   bunx wrangler secret put FORWARD_BACKUP_EMAIL
    ```
 3. **Build and deploy**:
    ```bash
-   npm run deploy
+   bun run deploy
    ```
    Ensure `yektaenergykardo.ir` and `www.yektaenergykardo.ir` are attached to the `yektaenergykardo` Worker in Cloudflare (**Workers & Pages → yektaenergykardo → Settings → Domains & Routes**) and Email Routing sends `info@yektaenergykardo.ir` to the `yektaenergykardo` Worker.

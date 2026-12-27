@@ -6,13 +6,14 @@ Stack: **Astro 7** + **Tailwind CSS v4** + **Cloudflare Workers** (`src/worker.t
 
 ## Commands
 
-- `npm run dev` — start local Astro dev server
-- `npm test` — run Node native TypeScript unit & security tests (`tests/*.test.ts`)
-- `npm run build` — build production client & Cloudflare Worker bundles
-- `npm run preview` — build and preview locally
-- `npm run deploy` — build and deploy to Cloudflare Workers (`astro build && wrangler deploy`)
+- `bun run dev` — start local Astro dev server
+- `bun run quality` — run formatting, lint, Astro sync + `bun check`, and unit tests
+- `bun test` — run unit & security tests (`tests/*.test.ts`)
+- `bun run build` — build production client & Cloudflare Worker bundles
+- `bun run preview` — build and preview locally
+- `bun run deploy` — build and deploy to Cloudflare Workers (`astro build && wrangler deploy`)
 
-Always run `npm test` and `npm run build` and check console output before declaring done.
+Always run `bun run quality` and `bun run build` and check console output before declaring done.
 
 ## Language, Routes, and Direction
 
@@ -52,6 +53,6 @@ Facts come strictly from `1.docx` in repo root and the official scans extracted 
 
 ### Platform & Deployment Requirements
 
-- Cloudflare Workers: run `cf migrate --dry-run` to adopt `cloudflare.config.ts` and the `cf` CLI, then add `.cloudflare/` to `.gitignore` and set `"type": "module"` in `package.json`.
+- Cloudflare `cf` CLI: keep `.cloudflare/` gitignored, set `"type": "module"` in `package.json`, and use `cf dev` / `cf build` / `cf deploy`.
 
 <!-- bun-fleet:bun-optimization:end -->
